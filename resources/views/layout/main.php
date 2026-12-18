@@ -14,6 +14,7 @@ $currentUrl = (string)($_SERVER['REQUEST_URI'] ?? '');
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $this->getTitle() ? $this->getTitle() . ' - Scriptorium' : 'Scriptorium' ?></title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     
     <!-- Google Fonts: Inter & Merriweather -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

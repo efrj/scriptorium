@@ -5,11 +5,69 @@
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initFontSize();
-    initBookChapterSelector();
     initVerseNavigation();
-    initVersionModalPicker();
-    initBookModalPicker();
+    initLazyPickers();
 });
+
+// Picker modals are loaded on first use (see PickerController) so pages do
+// not embed all versions/books. After the fragment arrives, the regular
+// picker initializer runs and the original click is replayed.
+const LAZY_PICKERS = [
+    {
+        triggerSelector: '.version-picker-trigger',
+        modalId: 'versionPickerModal',
+        placeholderId: 'version-picker-placeholder',
+        init: () => initVersionModalPicker(),
+    },
+    {
+        triggerSelector: '.book-picker-trigger',
+        modalId: 'bookPickerModal',
+        placeholderId: 'book-picker-placeholder',
+        init: () => initBookModalPicker(),
+    },
+];
+
+function initLazyPickers() {
+    LAZY_PICKERS.forEach((picker) => {
+        const placeholder = document.getElementById(picker.placeholderId);
+        if (!placeholder) {
+            picker.init();
+            return;
+        }
+
+        let loading = false;
+        // Window-level capture runs before Bootstrap's document-level
+        // delegated handler, which would try (and fail) to open the modal
+        // before its fragment exists.
+        window.addEventListener('click', async (e) => {
+            const btn = e.target.closest(picker.triggerSelector);
+            if (!btn || document.getElementById(picker.modalId) || loading) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            loading = true;
+            btn.classList.add('disabled');
+
+            try {
+                const response = await fetch(placeholder.getAttribute('data-picker-url'), {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                placeholder.innerHTML = await response.text();
+                picker.init();
+                // Replay the click so the picker records this trigger
+                // and Bootstrap opens the freshly inserted modal.
+                btn.click();
+            } catch (error) {
+                placeholder.innerHTML =
+                    '<div class="alert alert-danger small m-2">Não foi possível carregar o seletor. Recarregue a página e tente novamente.</div>';
+            } finally {
+                loading = false;
+                btn.classList.remove('disabled');
+            }
+        }, true);
+    });
+}
 
 // 1. Theme Management (Light, Sepia, Dark)
 function initTheme() {
@@ -75,28 +133,7 @@ function setFontSize(remValue) {
     localStorage.setItem('bible_font_size', remValue.toString());
 }
 
-// 3. Dynamic Book -> Chapter dropdown updates
-function initBookChapterSelector() {
-    const bookSelect = document.getElementById('select-book');
-    const chapterSelect = document.getElementById('select-chapter');
-
-    if (!bookSelect || !chapterSelect) return;
-
-    bookSelect.addEventListener('change', async () => {
-        const selectedOption = bookSelect.options[bookSelect.selectedIndex];
-        const chaptersCount = parseInt(selectedOption.getAttribute('data-chapters') || '50', 10);
-        
-        chapterSelect.innerHTML = '';
-        for (let c = 1; c <= chaptersCount; c++) {
-            const opt = document.createElement('option');
-            opt.value = c;
-            opt.textContent = `Capítulo ${c}`;
-            chapterSelect.appendChild(opt);
-        }
-    });
-}
-
-// 4. Verse click / copy / highlight
+// 3. Verse click / copy / highlight
 function initVerseNavigation() {
     const verseSelect = document.getElementById('select-verse');
     if (verseSelect) {

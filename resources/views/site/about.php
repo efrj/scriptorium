@@ -29,7 +29,7 @@ $this->setTitle('Sobre o Projeto');
                     Projetado para oferecer uma experiência rápida, limpa e confortável em qualquer dispositivo, o Scriptorium reúne dezenas de traduções históricas e contemporâneas em um só lugar — permitindo alternar facilmente entre idiomas, comparar versões lado a lado e localizar passagens em segundos.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="/bible" class="btn btn-primary">
+                    <a href="<?= htmlspecialchars($urlGenerator->generate('bible.index')) ?>" class="btn btn-primary">
                         <i class="bi bi-book me-1"></i> Abrir Leitor
                     </a>
                     <a href="https://github.com/efrj/scriptorium" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary about-github-btn">

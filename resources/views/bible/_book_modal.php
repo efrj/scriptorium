@@ -26,13 +26,7 @@ $bookGroups = [
 ];
 
 foreach ($books as $b) {
-    if ($b->id >= 67 && $b->id <= 73) {
-        $bookGroups['dc']['books'][] = $b;
-    } elseif ($b->testamentId === 1 && $b->id <= 39) {
-        $bookGroups['at']['books'][] = $b;
-    } else {
-        $bookGroups['nt']['books'][] = $b;
-    }
+    $bookGroups[$b->canonGroup() === 'ot' ? 'at' : $b->canonGroup()]['books'][] = $b;
 }
 
 $totalBooksCount = count($books);

@@ -5,27 +5,37 @@ declare(strict_types=1);
 /** @var Yiisoft\View\WebView $this */
 /** @var App\Web\AssetHelper $asset */
 /** @var Yiisoft\Router\UrlGeneratorInterface $urlGenerator */
+/** @var Yiisoft\Router\CurrentRoute $currentRoute */
 /** @var string $content */
 
-$currentUrl = (string)($_SERVER['REQUEST_URI'] ?? '');
-$currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
+$routeName = $currentRoute->getName();
+$navActive = static fn(string $name): string => $routeName === $name ? 'active' : '';
+$url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" data-bs-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $this->getTitle() ? $this->getTitle() . ' - Scriptorium' : 'Scriptorium' ?></title>
+    <meta name="description" content="Scriptorium: leitura e estudos bíblicos com 75 traduções, comparação de até 3 versões lado a lado e busca textual.">
+    <title><?= htmlspecialchars($this->getTitle() ? $this->getTitle() . ' - Scriptorium' : 'Scriptorium') ?></title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    
+    <script>
+        // Apply the saved theme/font size before first paint (avoids a flash of the light theme).
+        try {
+            document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('bible_theme') || 'light');
+            document.documentElement.style.setProperty('--reader-font-size', (localStorage.getItem('bible_font_size') || '1.15') + 'rem');
+        } catch (e) { /* localStorage unavailable: defaults apply */ }
+    </script>
+
     <!-- Google Fonts: Inter & Merriweather -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
-    
+
     <!-- Bootstrap 5.3 & Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
     
     <!-- Custom CSS -->
     <link href="<?= $asset->url('/css/style.css') ?>" rel="stylesheet">
@@ -35,7 +45,7 @@ $currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
     <!-- Main Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-bible sticky-top">
         <div class="container-fluid px-lg-4">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="/bible">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="<?= $url('bible.index') ?>">
                 <i class="bi bi-book-half fs-4"></i>
                 <span>Scriptorium</span>
             </a>
@@ -47,22 +57,22 @@ $currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
             <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link <?= $currentPath === '/' || $currentPath === '/bible' ? 'active' : '' ?>" href="/bible">
+                        <a class="nav-link <?= $navActive('bible.index') ?: $navActive('home') ?>" href="<?= $url('bible.index') ?>">
                             <i class="bi bi-book me-1"></i> Leitor
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= str_starts_with($currentPath, '/bible/compare') ? 'active' : '' ?>" href="/bible/compare">
+                        <a class="nav-link <?= $navActive('bible.compare') ?>" href="<?= $url('bible.compare') ?>">
                             <i class="bi bi-columns-gap me-1"></i> Comparador (até 3 versões)
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= str_starts_with($currentPath, '/bible/search') ? 'active' : '' ?>" href="/bible/search">
+                        <a class="nav-link <?= $navActive('bible.search') ?>" href="<?= $url('bible.search') ?>">
                             <i class="bi bi-search me-1"></i> Buscar
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= str_starts_with($currentPath, '/about') ? 'active' : '' ?>" href="/about">
+                        <a class="nav-link <?= $navActive('site.about') ?>" href="<?= $url('site.about') ?>">
                             <i class="bi bi-info-circle me-1"></i> Sobre
                         </a>
                     </li>
@@ -104,7 +114,7 @@ $currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
             <div class="row g-4 pb-4">
                 <!-- Brand & Description -->
                 <div class="col-lg-5">
-                    <a class="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-2" href="/bible">
+                    <a class="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-2" href="<?= $url('bible.index') ?>">
                         <i class="bi bi-book-half fs-4"></i>
                         <span>Scriptorium</span>
                     </a>
@@ -122,16 +132,16 @@ $currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
                     <h6 class="footer-heading text-uppercase small fw-bold mb-3">Navegação</h6>
                     <ul class="list-unstyled small mb-0 footer-links">
                         <li class="mb-2">
-                            <a href="/bible"><i class="bi bi-book me-2"></i>Leitor Bíblico</a>
+                            <a href="<?= $url('bible.index') ?>"><i class="bi bi-book me-2"></i>Leitor Bíblico</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/bible/compare"><i class="bi bi-columns-gap me-2"></i>Comparador de Versões</a>
+                            <a href="<?= $url('bible.compare') ?>"><i class="bi bi-columns-gap me-2"></i>Comparador de Versões</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/bible/search"><i class="bi bi-search me-2"></i>Buscar nas Escrituras</a>
+                            <a href="<?= $url('bible.search') ?>"><i class="bi bi-search me-2"></i>Buscar nas Escrituras</a>
                         </li>
                         <li>
-                            <a href="/about"><i class="bi bi-info-circle me-2"></i>Sobre o Projeto</a>
+                            <a href="<?= $url('site.about') ?>"><i class="bi bi-info-circle me-2"></i>Sobre o Projeto</a>
                         </li>
                     </ul>
                 </div>
@@ -160,7 +170,7 @@ $currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
                     &copy; <?= date('Y') ?> <strong>Scriptorium</strong> &bull; Código aberto sob licença MIT
                 </div>
                 <div class="d-flex align-items-center gap-3">
-                    <a href="/about" class="footer-bottom-link text-decoration-none">Sobre</a>
+                    <a href="<?= $url('site.about') ?>" class="footer-bottom-link text-decoration-none">Sobre</a>
                     <a href="mailto:contato@scriptorium.sbs" class="footer-bottom-link text-decoration-none" title="E-mail de contato">
                         <i class="bi bi-envelope me-1"></i>Contato
                     </a>
@@ -174,7 +184,7 @@ $currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
     </footer>
 
     <!-- Bootstrap 5.3 Bundle JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="<?= $asset->url('/js/app.js') ?>"></script>
 </body>
 </html>

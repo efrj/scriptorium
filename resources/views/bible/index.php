@@ -19,51 +19,35 @@ declare(strict_types=1);
 $bookName = $currentBook->getDisplayName($currentVersion->language);
 $title = "{$bookName} {$chapter} - {$currentVersion->name}";
 $this->setTitle($title);
+$url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
 ?>
 
 <div class="container-xl">
     <!-- Top Control / Selector Bar -->
     <div class="reading-toolbar shadow-sm mb-4">
-        <form method="GET" action="/bible" class="row g-2 align-items-center">
+        <form method="GET" action="<?= $url('bible.index') ?>" class="row g-2 align-items-center">
             <!-- Version Selector Modal Trigger -->
             <div class="col-12 col-md-4">
                 <label class="form-label small text-muted mb-1"><i class="bi bi-translate me-1"></i>Versão /
                     Tradução:</label>
-                <div class="version-picker-wrapper position-relative">
-                    <input type="hidden" name="v" id="version-input-v" value="<?= $currentVersion->id ?>"
-                        class="version-field-input">
-                    <button type="button"
-                        class="form-select form-select-sm text-start d-flex justify-content-between align-items-center w-100 version-picker-trigger"
-                        data-bs-toggle="modal" data-bs-target="#versionPickerModal" data-target-input="version-input-v"
-                        data-auto-submit="true" title="Clique para escolher entre as <?= count($versions) ?> versões">
-                        <span class="text-truncate d-flex align-items-center gap-1.5 me-2">
-                            <span
-                                class="badge bg-primary text-white font-monospace version-badge-code"><?= htmlspecialchars($currentVersion->code) ?></span>
-                            <span
-                                class="text-truncate version-btn-name fw-medium ms-2"><?= htmlspecialchars($currentVersion->name) ?></span>
-                        </span>
-                        <span
-                            class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-2 py-0.5 small version-btn-lang flex-shrink-0"><?= strtoupper($currentVersion->language) ?></span>
-                    </button>
-                </div>
+                <?= $this->render('bible/_version_picker_button', [
+                    'inputName' => 'v',
+                    'inputId' => 'version-input-v',
+                    'version' => $currentVersion,
+                    'autoSubmit' => true,
+                    'title' => 'Clique para escolher entre as ' . count($versions) . ' versões',
+                ]) ?>
             </div>
 
             <!-- Book Selector Modal Trigger -->
             <div class="col-6 col-md-3">
                 <label class="form-label small text-muted mb-1"><i class="bi bi-bookmarks me-1"></i>Livro:</label>
-                <div class="book-picker-wrapper position-relative">
-                    <input type="hidden" name="b" id="book-input-b" value="<?= $currentBook->id ?>" class="book-field-input">
-                    <button type="button"
-                        class="form-select form-select-sm text-start d-flex justify-content-between align-items-center w-100 book-picker-trigger"
-                        data-bs-toggle="modal" data-bs-target="#bookPickerModal" data-target-input="book-input-b"
-                        data-auto-submit="true" title="Clique para escolher entre os <?= count($books) ?> livros">
-                        <span class="text-truncate d-flex align-items-center gap-1.5 me-2">
-                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle font-monospace book-badge-abbr"><?= htmlspecialchars($currentBook->getDisplayAbbreviation($currentVersion->language)) ?></span>
-                            <span class="text-truncate book-btn-name fw-medium ms-1"><?= htmlspecialchars($currentBook->getDisplayName($currentVersion->language)) ?></span>
-                        </span>
-                        <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-2 py-0.5 small book-btn-chapters flex-shrink-0"><?= $currentBook->chaptersCount ?> caps</span>
-                    </button>
-                </div>
+                <?= $this->render('bible/_book_picker_button', [
+                    'inputId' => 'book-input-b',
+                    'book' => $currentBook,
+                    'language' => $currentVersion->language,
+                    'title' => 'Clique para escolher entre os ' . count($books) . ' livros',
+                ]) ?>
             </div>
 
             <!-- Chapter Selector -->
@@ -93,7 +77,7 @@ $this->setTitle($title);
 
             <!-- Compare Shortcut -->
             <div class="col-12 col-md-1 d-flex align-items-end">
-                <a href="/bible/compare?b=<?= $currentBook->id ?>&c=<?= $chapter ?>&v1=<?= $currentVersion->id ?>"
+                <a href="<?= $url('bible.compare', ['b' => $currentBook->id, 'c' => $chapter, 'v1' => $currentVersion->id]) ?>"
                     class="btn btn-sm btn-outline-primary w-100" title="Comparar este capítulo com outras versões">
                     <i class="bi bi-columns-gap"></i>
                 </a>
@@ -105,7 +89,7 @@ $this->setTitle($title);
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <?php if ($prevLink): ?>
-                <a href="/bible?v=<?= $prevLink['v'] ?>&b=<?= $prevLink['b'] ?>&c=<?= $prevLink['c'] ?>"
+                <a href="<?= $url('bible.index', $prevLink) ?>"
                     class="btn btn-outline-secondary btn-sm px-3">
                     <i class="bi bi-chevron-left me-1"></i> Anterior
                 </a>
@@ -125,7 +109,7 @@ $this->setTitle($title);
 
         <div>
             <?php if ($nextLink): ?>
-                <a href="/bible?v=<?= $nextLink['v'] ?>&b=<?= $nextLink['b'] ?>&c=<?= $nextLink['c'] ?>"
+                <a href="<?= $url('bible.index', $nextLink) ?>"
                     class="btn btn-outline-secondary btn-sm px-3">
                     Próximo <i class="bi bi-chevron-right ms-1"></i>
                 </a>
@@ -158,7 +142,7 @@ $this->setTitle($title);
                                 data-ref="<?= htmlspecialchars($verseRef) ?>">
                                 <i class="bi bi-clipboard"></i>
                             </button>
-                            <a href="/bible/compare?b=<?= $currentBook->id ?>&c=<?= $chapter ?>&verse=<?= $verse->verse ?>"
+                            <a href="<?= $url('bible.compare', ['b' => $currentBook->id, 'c' => $chapter, 'verse' => $verse->verse]) ?>"
                                 class="btn btn-xs btn-outline-primary py-0 px-1 ms-1"
                                 title="Comparar este versículo em até 3 versões">
                                 <i class="bi bi-columns-gap"></i>
@@ -173,7 +157,7 @@ $this->setTitle($title);
     <!-- Bottom Navigation -->
     <div class="d-flex justify-content-between align-items-center mb-5">
         <?php if ($prevLink): ?>
-            <a href="/bible?v=<?= $prevLink['v'] ?>&b=<?= $prevLink['b'] ?>&c=<?= $prevLink['c'] ?>"
+            <a href="<?= $url('bible.index', $prevLink) ?>"
                 class="btn btn-outline-secondary">
                 <i class="bi bi-chevron-left me-1"></i> Capítulo Anterior
             </a>
@@ -187,7 +171,7 @@ $this->setTitle($title);
         </a>
 
         <?php if ($nextLink): ?>
-            <a href="/bible?v=<?= $nextLink['v'] ?>&b=<?= $nextLink['b'] ?>&c=<?= $nextLink['c'] ?>"
+            <a href="<?= $url('bible.index', $nextLink) ?>"
                 class="btn btn-outline-secondary">
                 Próximo Capítulo <i class="bi bi-chevron-right ms-1"></i>
             </a>
@@ -195,5 +179,5 @@ $this->setTitle($title);
     </div>
 </div>
 
-<?= $this->render('bible/_version_modal', ['versions' => $versions]) ?>
-<?= $this->render('bible/_book_modal', ['books' => $books, 'currentVersion' => $currentVersion]) ?>
+<div id="version-picker-placeholder" data-picker-url="<?= $urlGenerator->generate('api.pickers.version') ?>"></div>
+<div id="book-picker-placeholder" data-picker-url="<?= $urlGenerator->generate('api.pickers.book', [], ['v' => $currentVersion->id]) ?>"></div>

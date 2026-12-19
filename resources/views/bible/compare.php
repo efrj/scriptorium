@@ -28,12 +28,13 @@ $colWidthClass = match($numColumns) {
     2 => 'col-12 col-lg-6',
     default => 'col-12 col-lg-4',
 };
+$url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
 ?>
 
 <div class="container-fluid px-lg-4">
     <!-- Comparison Control Form -->
     <div class="reading-toolbar shadow-sm mb-4">
-        <form method="GET" action="/bible/compare" class="row g-2 align-items-center">
+        <form method="GET" action="<?= $url('bible.compare') ?>" class="row g-2 align-items-center">
             <!-- Columns count selector -->
             <div class="col-6 col-md-2">
                 <label class="form-label small text-muted mb-1"><i class="bi bi-layout-three-columns me-1"></i>Qtd. Versões:</label>
@@ -54,92 +55,31 @@ $ver2 = $versionMap[$v2] ?? ($versions[1] ?? $versions[0]);
 $ver3 = $versionMap[$v3] ?? ($versions[2] ?? $versions[0]);
 ?>
 
-            <!-- Version 1 Selector -->
-            <div class="col-6 col-md-2">
-                <label class="form-label small text-muted mb-1"><i class="bi bi-1-circle me-1"></i>Versão 1:</label>
-                <div class="version-picker-wrapper position-relative">
-                    <input type="hidden" name="v1" id="version-input-v1" value="<?= $ver1->id ?>" class="version-field-input">
-                    <button type="button" 
-                            class="form-select form-select-sm text-start d-flex justify-content-between align-items-center w-100 version-picker-trigger" 
-                            data-bs-toggle="modal" 
-                            data-bs-target="#versionPickerModal" 
-                            data-target-input="version-input-v1" 
-                            data-auto-submit="true"
-                            title="Escolher Versão 1">
-                        <span class="text-truncate d-flex align-items-center gap-1 me-1">
-                            <span class="badge bg-primary text-white font-monospace version-badge-code"><?= htmlspecialchars($ver1->code) ?></span>
-                            <span class="text-truncate version-btn-name fw-medium"><?= htmlspecialchars($ver1->name) ?></span>
-                        </span>
-                        <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-1.5 py-0.5 small version-btn-lang flex-shrink-0"><?= strtoupper($ver1->language) ?></span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Version 2 Selector -->
-            <?php if ($numColumns >= 2): ?>
-                <div class="col-6 col-md-2">
-                    <label class="form-label small text-muted mb-1"><i class="bi bi-2-circle me-1"></i>Versão 2:</label>
-                    <div class="version-picker-wrapper position-relative">
-                        <input type="hidden" name="v2" id="version-input-v2" value="<?= $ver2->id ?>" class="version-field-input">
-                        <button type="button" 
-                                class="form-select form-select-sm text-start d-flex justify-content-between align-items-center w-100 version-picker-trigger" 
-                                data-bs-toggle="modal" 
-                                data-bs-target="#versionPickerModal" 
-                                data-target-input="version-input-v2" 
-                                data-auto-submit="true"
-                                title="Escolher Versão 2">
-                            <span class="text-truncate d-flex align-items-center gap-1 me-1">
-                                <span class="badge bg-primary text-white font-monospace version-badge-code"><?= htmlspecialchars($ver2->code) ?></span>
-                                <span class="text-truncate version-btn-name fw-medium"><?= htmlspecialchars($ver2->name) ?></span>
-                            </span>
-                            <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-1.5 py-0.5 small version-btn-lang flex-shrink-0"><?= strtoupper($ver2->language) ?></span>
-                        </button>
+<?php foreach ([1 => $ver1, 2 => $ver2, 3 => $ver3] as $colNum => $colVersion): ?>
+                <?php if ($colNum <= $numColumns): ?>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small text-muted mb-1"><i class="bi bi-<?= $colNum ?>-circle me-1"></i>Versão <?= $colNum ?>:</label>
+                        <?= $this->render('bible/_version_picker_button', [
+                            'inputName' => 'v' . $colNum,
+                            'inputId' => 'version-input-v' . $colNum,
+                            'version' => $colVersion,
+                            'autoSubmit' => true,
+                            'title' => 'Escolher Versão ' . $colNum,
+                            'compact' => true,
+                        ]) ?>
                     </div>
-                </div>
-            <?php endif; ?>
-
-            <!-- Version 3 Selector -->
-            <?php if ($numColumns >= 3): ?>
-                <div class="col-6 col-md-2">
-                    <label class="form-label small text-muted mb-1"><i class="bi bi-3-circle me-1"></i>Versão 3:</label>
-                    <div class="version-picker-wrapper position-relative">
-                        <input type="hidden" name="v3" id="version-input-v3" value="<?= $ver3->id ?>" class="version-field-input">
-                        <button type="button" 
-                                class="form-select form-select-sm text-start d-flex justify-content-between align-items-center w-100 version-picker-trigger" 
-                                data-bs-toggle="modal" 
-                                data-bs-target="#versionPickerModal" 
-                                data-target-input="version-input-v3" 
-                                data-auto-submit="true"
-                                title="Escolher Versão 3">
-                            <span class="text-truncate d-flex align-items-center gap-1 me-1">
-                                <span class="badge bg-primary text-white font-monospace version-badge-code"><?= htmlspecialchars($ver3->code) ?></span>
-                                <span class="text-truncate version-btn-name fw-medium"><?= htmlspecialchars($ver3->name) ?></span>
-                            </span>
-                            <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-1.5 py-0.5 small version-btn-lang flex-shrink-0"><?= strtoupper($ver3->language) ?></span>
-                        </button>
-                    </div>
-                </div>
-            <?php endif; ?>
+                <?php endif; ?>
+            <?php endforeach; ?>
 
             <!-- Book Selector Modal Trigger -->
             <div class="col-6 col-md-2">
                 <label class="form-label small text-muted mb-1"><i class="bi bi-bookmarks me-1"></i>Livro:</label>
-                <div class="book-picker-wrapper position-relative">
-                    <input type="hidden" name="b" id="book-input-b" value="<?= $currentBook->id ?>" class="book-field-input">
-                    <button type="button" 
-                            class="form-select form-select-sm text-start d-flex justify-content-between align-items-center w-100 book-picker-trigger" 
-                            data-bs-toggle="modal" 
-                            data-bs-target="#bookPickerModal" 
-                            data-target-input="book-input-b" 
-                            data-auto-submit="true"
-                            title="Escolher Livro">
-                        <span class="text-truncate d-flex align-items-center gap-1.5 me-2">
-                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle font-monospace book-badge-abbr"><?= htmlspecialchars($currentBook->getDisplayAbbreviation($ver1->language ?? 'pt')) ?></span>
-                            <span class="text-truncate book-btn-name fw-medium ms-1"><?= htmlspecialchars($currentBook->getDisplayName($ver1->language ?? 'pt')) ?></span>
-                        </span>
-                        <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-1.5 py-0.5 small book-btn-chapters flex-shrink-0"><?= $currentBook->chaptersCount ?> caps</span>
-                    </button>
-                </div>
+                <?= $this->render('bible/_book_picker_button', [
+                    'inputId' => 'book-input-b',
+                    'book' => $currentBook,
+                    'language' => $ver1->language ?? 'pt',
+                    'title' => 'Escolher Livro',
+                ]) ?>
             </div>
 
             <!-- Chapter Selector -->
@@ -176,13 +116,13 @@ $ver3 = $versionMap[$v3] ?? ($versions[2] ?? $versions[0]);
 
         <div class="d-flex gap-2">
             <?php if ($chapter > 1): ?>
-                <a href="/bible/compare?cols=<?= $numColumns ?>&v1=<?= $v1 ?>&v2=<?= $v2 ?>&v3=<?= $v3 ?>&b=<?= $currentBook->id ?>&c=<?= $chapter - 1 ?>&mode=<?= $viewMode ?>" class="btn btn-outline-secondary btn-sm">
+                <a href="<?= $url('bible.compare', ['cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3, 'b' => $currentBook->id, 'c' => $chapter - 1, 'mode' => $viewMode]) ?>" class="btn btn-outline-secondary btn-sm">
                     <i class="bi bi-chevron-left me-1"></i> Cap. <?= $chapter - 1 ?>
                 </a>
             <?php endif; ?>
 
             <?php if ($chapter < $totalChapters): ?>
-                <a href="/bible/compare?cols=<?= $numColumns ?>&v1=<?= $v1 ?>&v2=<?= $v2 ?>&v3=<?= $v3 ?>&b=<?= $currentBook->id ?>&c=<?= $chapter + 1 ?>&mode=<?= $viewMode ?>" class="btn btn-outline-secondary btn-sm">
+                <a href="<?= $url('bible.compare', ['cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3, 'b' => $currentBook->id, 'c' => $chapter + 1, 'mode' => $viewMode]) ?>" class="btn btn-outline-secondary btn-sm">
                     Cap. <?= $chapter + 1 ?> <i class="bi bi-chevron-right ms-1"></i>
                 </a>
             <?php endif; ?>
@@ -270,6 +210,6 @@ $ver3 = $versionMap[$v3] ?? ($versions[2] ?? $versions[0]);
     <?php endif; ?>
 </div>
 
-<?= $this->render('bible/_version_modal', ['versions' => $versions]) ?>
-<?= $this->render('bible/_book_modal', ['books' => $books, 'currentVersion' => $ver1]) ?>
+<div id="version-picker-placeholder" data-picker-url="<?= $urlGenerator->generate('api.pickers.version') ?>"></div>
+<div id="book-picker-placeholder" data-picker-url="<?= $urlGenerator->generate('api.pickers.book', [], ['v' => $ver1->id]) ?>"></div>
 

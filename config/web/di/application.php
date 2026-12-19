@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Web\Middleware\SecurityHeadersMiddleware;
 use App\Web\NotFound\NotFoundHandler;
 use Yiisoft\Definitions\DynamicReference;
 use Yiisoft\Definitions\Reference;
@@ -21,6 +22,7 @@ return [
                 'withMiddlewares()' => [
                     [
                         // Read-only GET application: no session or CSRF state to protect.
+                        SecurityHeadersMiddleware::class,
                         ErrorCatcher::class,
                         RequestCatcherMiddleware::class,
                         Router::class,

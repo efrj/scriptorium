@@ -1,6 +1,6 @@
 # Scriptorium
 
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B%20%7C%208.4-777bb4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.5%2B-777bb4?logo=php&logoColor=white)](https://www.php.net/)
 [![Yii3](https://img.shields.io/badge/Framework-Yii%203-0073bb?logo=yii)](https://www.yiiframework.com/)
 [![Bootstrap](https://img.shields.io/badge/Frontend-Bootstrap%205.3-7952b3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%20%7C%20MySQL%20%7C%20SQLite-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)

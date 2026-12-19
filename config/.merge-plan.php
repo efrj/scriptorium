@@ -125,6 +125,9 @@ return [
             'yiisoft/cache' => [
                 'config/di.php',
             ],
+            'yiisoft/db' => [
+                'config/di.php',
+            ],
             'yiisoft/router' => [
                 'config/di.php',
             ],

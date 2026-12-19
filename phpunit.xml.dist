@@ -4,6 +4,7 @@
          bootstrap="vendor/autoload.php"
          colors="true"
          failOnWarning="true"
+         failOnDeprecation="true"
          failOnRisky="true">
     <testsuites>
         <testsuite name="unit">

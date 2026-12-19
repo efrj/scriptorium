@@ -69,7 +69,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
                         $verse = $item['verse'];
                         $book = $item['book'];
                         $bookName = $book->getDisplayName($currentVersion->language);
-                        $highlightedText = preg_replace('/(' . preg_quote($query, '/') . ')/iu', '<mark class="bg-warning-subtle fw-semibold px-1 rounded">$1</mark>', htmlspecialchars($verse->text));
+                        $highlightedText = preg_replace('/(' . App\Search\TextNormalizer::highlightPattern($query) . ')/iu', '<mark class="bg-warning-subtle fw-semibold px-1 rounded">$1</mark>', htmlspecialchars($verse->text));
                     ?>
                     <div class="verse-compare-row">
                         <div class="d-flex justify-content-between align-items-center mb-1">

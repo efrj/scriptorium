@@ -15,7 +15,6 @@ use Yiisoft\Db\Mysql\Driver as MysqlDriver;
 use Yiisoft\Db\Pgsql\Connection as PgsqlConnection;
 use Yiisoft\Db\Pgsql\Driver as PgsqlDriver;
 use Yiisoft\Db\Sqlite\Connection as SqliteConnection;
-use Yiisoft\Db\Sqlite\Driver as SqliteDriver;
 
 /**
  * Builds the Yii DB connection from the `db` params array.

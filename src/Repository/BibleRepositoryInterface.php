@@ -62,7 +62,8 @@ interface BibleRepositoryInterface
     public function getColumnsVerses(array $columnsConfig): array;
 
     /**
-     * Case-insensitive substring search. LIKE wildcards in $query are escaped.
+     * Accent- and case-insensitive substring search ("principio" finds
+     * "princípio"). LIKE wildcards in $query are escaped.
      *
      * @return array<int, array{verse: Verse, book: Book, version: Version}>
      */

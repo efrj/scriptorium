@@ -116,6 +116,16 @@ final class BibleRepositoryTest extends TestCase
         self::assertNotSame($page1[0]['verse']->id, $page2[0]['verse']->id);
     }
 
+    public function testSearchIsAccentInsensitive(): void
+    {
+        $texts = array_map(static fn(array $r) => $r['verse']->text, $this->repo->search(1, 'principio'));
+        self::assertContains('No princípio Deus criou', $texts);
+
+        $accented = array_map(static fn(array $r) => $r['verse']->text, $this->repo->search(1, 'PRINCÍPIO'));
+        self::assertSame($texts, $accented);
+        self::assertSame(count($texts), $this->repo->countSearch(1, 'principio'));
+    }
+
     public function testSearchEmptyQueryReturnsNoResults(): void
     {
         self::assertSame([], $this->repo->search(1, '   '));

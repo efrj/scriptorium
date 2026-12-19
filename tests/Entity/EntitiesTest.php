@@ -6,6 +6,7 @@ namespace App\Tests\Entity;
 
 use App\Entity\Book;
 use App\Entity\Verse;
+use App\Search\TextNormalizer;
 use PHPUnit\Framework\TestCase;
 
 final class EntitiesTest extends TestCase
@@ -16,6 +17,14 @@ final class EntitiesTest extends TestCase
         self::assertSame('ot', new Book(39, 1, 39, 'Malachi', 'Mal')->canonGroup());
         self::assertSame('dc', new Book(67, 1, 40, 'Tobit', 'Tob')->canonGroup());
         self::assertSame('nt', new Book(40, 2, 1, 'Matthew', 'Mat')->canonGroup());
+    }
+
+    public function testTextNormalizerFoldsAccentsAndCase(): void
+    {
+        self::assertSame('principio fe acao coracao', TextNormalizer::normalize('Princípio FÉ Ação Coração'));
+        [$from, $to] = TextNormalizer::postgresTranslateChars();
+        self::assertSame(mb_strlen($from), mb_strlen($to), 'PostgreSQL translate map must stay aligned');
+        self::assertSame(1, preg_match('/(' . TextNormalizer::highlightPattern('fe') . ')/iu', 'a Fé viva'));
     }
 
     public function testVerseDecodesLegacyEntitiesButKeepsPlainAmpersand(): void

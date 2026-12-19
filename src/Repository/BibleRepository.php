@@ -8,7 +8,9 @@ use App\Entity\Book;
 use App\Entity\Testament;
 use App\Entity\Verse;
 use App\Entity\Version;
+use App\Search\TextNormalizer;
 use Yiisoft\Db\Connection\ConnectionInterface;
+use Yiisoft\Db\Driver\Pdo\AbstractPdoConnection;
 use Yiisoft\Db\Expression\Expression;
 use Yiisoft\Db\Query\Query;
 
@@ -25,7 +27,20 @@ final class BibleRepository implements BibleRepositoryInterface
 
     public function __construct(
         private readonly ConnectionInterface $db,
-    ) {}
+    ) {
+        // SQLite has no unaccent function; provide the same folding PHP-side.
+        // Connections come from ConnectionFactory, whose Pdo\Sqlite instance
+        // offers the non-deprecated createFunction() API.
+        if ($db instanceof AbstractPdoConnection && $db->getDriverName() === 'sqlite') {
+            $normalize = static fn(?string $value) => $value === null ? null : TextNormalizer::normalize($value);
+            $pdo = $db->getActivePDO();
+            if ($pdo instanceof \Pdo\Sqlite) {
+                $pdo->createFunction('scriptorium_normalize', $normalize, 1);
+            } else {
+                $pdo->sqliteCreateFunction('scriptorium_normalize', $normalize, 1);
+            }
+        }
+    }
 
     public function getVersions(): array
     {
@@ -245,14 +260,36 @@ final class BibleRepository implements BibleRepositoryInterface
 
     private function searchQuery(int $versionId, string $term): Query
     {
-        // LOWER() on both sides gives the same case-insensitive behavior on
-        // PostgreSQL, MySQL and SQLite; user wildcards are escaped as literals.
-        $pattern = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term) . '%';
+        // Accent- and case-insensitive matching on every driver; user
+        // wildcards are escaped as literals.
+        $escape = static fn(string $value): string => '%' . str_replace(
+            ['\\', '%', '_'],
+            ['\\\\', '\\%', '\\_'],
+            $value,
+        ) . '%';
 
-        return $this->query()
+        $query = $this->query()
             ->from('verses')
-            ->where(['version_id' => $versionId])
-            ->andWhere(new Expression("LOWER([[text]]) LIKE LOWER(:term) ESCAPE '\\'"), [':term' => $pattern]);
+            ->where(['version_id' => $versionId]);
+
+        return match ($this->db->getDriverName()) {
+            'sqlite' => $query->andWhere(
+                new Expression("scriptorium_normalize([[text]]) LIKE :term ESCAPE '\\'"),
+                [':term' => $escape(TextNormalizer::normalize($term))],
+            ),
+            'mysql' => $query->andWhere(
+                new Expression("[[text]] LIKE :term COLLATE utf8mb4_unicode_ci ESCAPE '\\\\'"),
+                [':term' => $escape($term)],
+            ),
+            default => $query->andWhere(
+                new Expression("translate(lower([[text]]), :accentFrom, :accentTo) LIKE :term ESCAPE '\\'"),
+                [
+                    ':accentFrom' => TextNormalizer::postgresTranslateChars()[0],
+                    ':accentTo' => TextNormalizer::postgresTranslateChars()[1],
+                    ':term' => $escape(TextNormalizer::normalize($term)),
+                ],
+            ),
+        };
     }
 
     private function query(): Query

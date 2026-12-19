@@ -1,0 +1,9 @@
+parameters:
+    level: 5
+    paths:
+        - src
+        - migrations
+        - tests
+    excludePaths:
+        - src/Web/NotFound/template.php
+    reportUnmatchedIgnoredErrors: false

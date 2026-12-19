@@ -180,6 +180,18 @@ Most translations sourced from [open-bibles](https://github.com/seven1m/open-bib
 
 ---
 
+### Development
+
+```bash
+composer run check        # PHPUnit + PHPStan + code style (same gates as CI)
+php yii migrate:up        # Apply Yii DB migrations (alternative to the SQL dumps)
+php yii bible/audit       # Data-quality audit: duplicates, orphans, chapter counts
+```
+
+See [docs/data-quality.md](docs/data-quality.md) for known source-data issues.
+
+---
+
 ### 🤝 Contributing & Suggestions
 Contributions, feedback, and suggestions of any kind are very welcome!
 - 💡 Have ideas for new features, additional Bible translations, or UI enhancements?
@@ -355,6 +367,18 @@ php -S 127.0.0.1:8080 -t public
 # Ou:
 composer run serve
 ```
+
+---
+
+### Desenvolvimento
+
+```bash
+composer run check        # PHPUnit + PHPStan + estilo de código (mesmos gates do CI)
+php yii migrate:up        # Aplica as migrations do Yii DB (alternativa aos dumps SQL)
+php yii bible/audit       # Auditoria de dados: duplicados, órfãos, contagem de capítulos
+```
+
+Consulte [docs/data-quality.md](docs/data-quality.md) para os problemas conhecidos dos dados-fonte.
 
 ---
 

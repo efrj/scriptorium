@@ -17,16 +17,31 @@ RUN apk add --no-cache \
         pdo_sqlite \
         intl \
         zip \
-        opcache
+        opcache \
+    && { \
+        echo 'opcache.enable_cli=1'; \
+        echo 'opcache.validate_timestamps=0'; \
+        echo 'opcache.max_accelerated_files=20000'; \
+    } > /usr/local/etc/php/conf.d/opcache.ini
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
+
 COPY . .
-RUN composer install --no-interaction --prefer-dist
+RUN composer dump-autoload --no-dev --optimize --classmap-authoritative \
+    && mkdir -p data runtime \
+    && chown -R nobody:nogroup data runtime
+
+USER nobody
 
 EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
+    CMD php -r 'exit(@file_get_contents("http://127.0.0.1:8080/bible") === false ? 1 : 0);'
 
 CMD ["php", "-S", "0.0.0.0:8080", "-t", "public"]

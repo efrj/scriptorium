@@ -4,20 +4,22 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: holy_bible_yii3_app
+    restart: unless-stopped
     ports:
       - "8080:8080"
     volumes:
       - .:/var/www/html
       - /var/www/html/vendor
     environment:
-      - APP_ENV=dev
-      - APP_DEBUG=true
-      - DB_DRIVER=pgsql
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DB_NAME=holybible
-      - DB_USER=postgres
-      - DB_PASSWORD=postgres
+      # Development defaults; override via .env (Compose reads it automatically).
+      APP_ENV: ${APP_ENV:-dev}
+      APP_DEBUG: ${APP_DEBUG:-true}
+      DB_DRIVER: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-holybible}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
     depends_on:
       postgres:
         condition: service_healthy
@@ -27,13 +29,14 @@ services:
   postgres:
     image: postgres:16-alpine
     container_name: holy_bible_yii3_postgres
-    restart: always
+    restart: unless-stopped
     environment:
-      POSTGRES_DB: holybible
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${DB_NAME:-holybible}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
     ports:
-      - "5432:5432"
+      # Bound to localhost only: the database is not exposed to the network.
+      - "127.0.0.1:5432:5432"
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
       - ./resources/sql:/docker-entrypoint-initdb.d:ro

@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+vendor
+data
+runtime
+tests
+.phpunit.cache
+*.log
+*.sqlite
+.DS_Store
+.idea
+.vscode

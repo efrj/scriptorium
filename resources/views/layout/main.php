@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 /** @var Yiisoft\View\WebView $this */
+/** @var App\Web\AssetHelper $asset */
 /** @var Yiisoft\Router\UrlGeneratorInterface $urlGenerator */
 /** @var string $content */
 
@@ -27,7 +28,7 @@ $currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     
     <!-- Custom CSS -->
-    <link href="/css/style.css" rel="stylesheet">
+    <link href="<?= $asset->url('/css/style.css') ?>" rel="stylesheet">
 </head>
 <body>
 
@@ -174,6 +175,6 @@ $currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
 
     <!-- Bootstrap 5.3 Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/app.js"></script>
+    <script src="<?= $asset->url('/js/app.js') ?>"></script>
 </body>
 </html>

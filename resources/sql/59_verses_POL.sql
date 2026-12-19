@@ -10283,43 +10283,43 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1702738,59,14,1,15,'I złożył król w Jeruzalemie złota i srebra, jako kamienia, a cedrów złożył jako sykomorów, których na polu rośnie bardzo wiele.'),
 (1702739,59,14,1,16,'I przywodzono konie Salomonowi z Egiptu, i rozliczne towary; bo kupcy królewscy brali towary rozliczne za pewne pieniądze.'),
 (1702740,59,14,1,17,'A wychodzili i przywodzili z Egiptu cug woźników za sześć set srebrników, a konia za sto i za pięćdziesiąt. A tak wszyscy królowie Hetejscy, i królowie Syryjscy z rąk ich koni dostawali.'),
-(1702741,59,14,1,18,'A Arfachsad spłodził Selecha, a Selech spłodził Hebera.'),
-(1702742,59,14,1,19,'A Heberowi urodzili się dwaj synowie, z których jednemu imię było Faleg, przeto, że za jego czasów rozdzielona jest ziemia; a imię brata jego Jektan.'),
-(1702743,59,14,1,20,'A Jektan spłodził Elmodada, i Salefa, i Hassarmota, i Jarecha,'),
-(1702744,59,14,1,21,'I Adorama, i Uzala, i Dekla,'),
-(1702745,59,14,1,22,'I Hebala, i Abimaela, i Sebaja,'),
-(1702746,59,14,1,23,'I Ofira, i Hewila, i Jobaba. Ci wszyscy byli synowie Jektanowi.'),
-(1702747,59,14,1,24,'Sem, Arfachsad, Selech.'),
-(1702748,59,14,1,25,'Heber, Peleg, Rechu,'),
-(1702749,59,14,1,26,'Sarug, Nachor, Tare,'),
-(1702750,59,14,1,27,'Abram; ten jest Abraham.'),
-(1702751,59,14,1,28,'Synowie Abrahamowi: Izaak i Ismael.'),
-(1702752,59,14,1,29,'A teć są rodzaje ich: Pierworodny Ismaelowy Nebajot, i Kiedar, i Abdeel, i Mabsam.'),
-(1702753,59,14,1,30,'Masma, i Duma, Massa, Hadad, i Tema,'),
-(1702754,59,14,1,31,'Jetur, Nafis i Kiedma. Cić są synowie Ismaelowi.'),
-(1702755,59,14,1,32,'A synowie Cetury, założnicy Abrahamowej, których porodziła: Zamram i Joksan, i Madan, i Midyjan, i Jesbok, i Suach. A synowie Joksanowi; Saba i Dedan.'),
-(1702756,59,14,1,33,'Synowie też Madyjanowi: Hefa, i Hefer, i Henoch, i Abida, i Eldaa. Cić wszyscy są synowie Cetury.'),
-(1702757,59,14,1,34,'I spłodził Abraham Izaaka. A synowie Izaakowi byli: Ezaw i Izrael.'),
-(1702758,59,14,1,35,'A synowie Ezawowi: Elifas, Rehuel, i Jehus, i Jelom, i Kore.'),
-(1702759,59,14,1,36,'Synowie Elifasowi: Teman i Omar, Sefo i Gaatan, Kienaz i syn Tamny, to jest, Amalek.'),
-(1702760,59,14,1,37,'Synowie Rehuelowi: Nahat, Zara, Samma, i Meza.'),
-(1702761,59,14,1,38,'A synowie Seirowi: Lotan, i Sobal, i Sebeon, i Hana, i Dysson, i Eser, i Dysan.'),
-(1702762,59,14,1,39,'A synowie Lotanowi: Chory, i Heman; a siostra Lotanowa była Tamna.'),
-(1702763,59,14,1,40,'Synowie Sobalowi: Halman, i Manaat, i Hewal, Sefo, i Onam; a synowie Sebeonowi: Ajai Ana.'),
-(1702764,59,14,1,41,'Synowie Ana: Dyson; a synowie Dysona: Hamdan, i Eseban, i Jetran, i Charan.'),
-(1702765,59,14,1,42,'Synowie Eserowi: Balaan, i Zawan, Akan. Synowie Dysanowi: Hus i Aran.'),
-(1702766,59,14,1,43,'Cić są królowie, którzy królowali w ziemi Edomskiej, przedtem niż królował król nad synami Izraelskimi: Bela, syn Beorowy, a imię miasta jego Dynhaba.'),
-(1702767,59,14,1,44,'A gdy umarł Bela, królował miasto niego Jobab, syn Zerachowy z Bosry.'),
-(1702768,59,14,1,45,'A gdy umarł Jobab, królował miasto niego Chusam z ziemi Temańskiej.'),
-(1702769,59,14,1,46,'A gdy umarł Chusam, królował miasto niego Hadad, syn Badadowy, który poraził Madyjańczyków na polu Moabskiem; a imię miasta jego Hawid.'),
-(1702770,59,14,1,47,'A gdy umarł Hadad, królował miasto niego Samla z Masreki.'),
-(1702771,59,14,1,48,'A gdy umarł Samla, królował miasto niego Saul z Rechobot nad rzeką'),
-(1702772,59,14,1,49,'A gdy umarł Saul, królował miasto niego Balanan, syn Achoborowy.'),
-(1702773,59,14,1,50,'A gdy umarł Balanan, królował miasto niego Hadar; a imię miasta jego Pehu, imię też żony jego Mehetabel, córka Matredy, córki Mezaabowej.'),
-(1702774,59,14,1,51,'A gdy umarł Hadar, byli książętami w Edon: książę Tamna, książę Halwa, książę Jetet,'),
-(1702775,59,14,1,52,'Książę Oolibama, książę Ela, książę Pinon,'),
-(1702776,59,14,1,53,'Książę Kienaz, książę Teman, książę Mabsar,'),
-(1702777,59,14,1,54,'Książę Magdyjel, książę Hyram. Toć byli książęta Edomscy.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1702778,59,14,2,1,'Umyślił tedy Salomon budować dom imieniowi Pańskiemu, i pałac królewski dla siebie.'),
 (1702779,59,14,2,2,'I naliczył Salomon siedmdziesiąt tysięcy mężów, co nosili ciężary, a ośmdziesiąt tysięcy mężów, którzy rąbali drzewo na górze a do nich przystawów trzy tysiące i sześć set.'),
 (1702780,59,14,2,3,'Wyprawił też Salomon do Hirama, króla Tyrskiego, mówiąc, Jakoś się obchodził z Dawidem, ojcem moim, posyłając mu drzewo cedrowe, aby zbudował sobie dom do mieszkania, tak się obejdź ze mną.'),
@@ -10338,43 +10338,43 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1702793,59,14,2,16,'A my nawycinamy drzewa z Libanu, ileć go będzie potrzeba, i spuścimyć na tratwach po morzu do Joppy, a ty je każesz zwieść do Jeruzalemu.'),
 (1702794,59,14,2,17,'Obliczył tedy Salomon wszystkich cudzoziemców, którzy byli w ziemi Izraelskiej po onem policzeniu, którem ich policzył Dawid, ojciec jego, i znalazło się ich sto i pięćdziesiąt tysięcy, i trzy tysiące i sześć set.'),
 (1702795,59,14,2,18,'A postanowił z nich siedmdziesiąt tysięcy, co ciężary nosili, a ośmdziesiąt tysięcy tych, co wyrąbywali na górze, a trzy tysiące i sześć set przystawów nad robotami ludu.'),
-(1702796,59,14,2,19,'A gdy umarła Azuba, pojął sobie Kaleb Esratę, która mu urodziła Hura.'),
-(1702797,59,14,2,20,'A Hur spłodził Ury, a Ury spłodził Besaleela.'),
-(1702798,59,14,2,21,'Potem wszedł Hesron do córki Machyra, ojca Galaadowego, a pojął ją, będąc w sześćdizesiąt lat; która mu urodziła Seguba.'),
-(1702799,59,14,2,22,'A Segub spłodził Jaira, który miał dwadzieścia trzy miast w ziemi Galaadskiej.'),
-(1702800,59,14,2,23,'Bo wziął Giessurytom, i Assyryjczykom wsi Jairowe, i Kanat z miasteczkami jego, sześćdziesiąt miast. To wszystko pobrali synowie Machyra, ojca Galaadowego.'),
-(1702801,59,14,2,24,'A gdy umarł Hesron w Kaleb Efrata, tedy żona Hesronowa Abija porodziła mu Assura, ojca Tekui.'),
-(1702802,59,14,2,25,'Byli też synowie Jerameelowi, pierworodnego Hesronowego: Pierworodny Ram, po nim Buana, i Oren, i Osem z Abii.'),
-(1702803,59,14,2,26,'Miał także drugą żonę Jerameel, imieniem Atara; ta jest matka Onamowa.'),
-(1702804,59,14,2,27,'Ale synowie Ramowi, pierworodnego Jerameelowego, byli: Maas, i Jamin, i Achar.'),
-(1702805,59,14,2,28,'Byli też synowie Onamowi: Semaj, i Jada, a synowie Semejego: Nadad i Abisur;'),
-(1702806,59,14,2,29,'A imię żony Abisurowej Abihail, która mu urodziła Achobbana i Molida.'),
-(1702807,59,14,2,30,'Synowie Nadabowi: Saled i Affaim; lecz Saled umarł bez potomstwa.'),
-(1702808,59,14,2,31,'A synowie Affaimowi Jesy; a synowie Jesy Sesan, a córka Sesana Achialaj.'),
-(1702809,59,14,2,32,'A synowie Jady, brata Semejego, Jeter i Jonatan; ale Jeter umarł bez potomstwa.'),
-(1702810,59,14,2,33,'A synowie Jonatanowi: Falet i Zyza. Cić byli synowie Jerameelowi.'),
-(1702811,59,14,2,34,'Lecz nie miał Sesan synów, jedno córki; miał też Sesan sługę Egipczanina, imieniem Jeracha.'),
-(1702812,59,14,2,35,'I dał Sesan córkę Jerachowi, słudze swemu, za żonę, która mu urodziła Etaja.'),
-(1702813,59,14,2,36,'Etaj spłodził Natana, a Natan spłodził Zabada.'),
-(1702814,59,14,2,37,'A Zabad spłodził Efijala, a Efijal spłodził Obeda.'),
-(1702815,59,14,2,38,'A obed spłodził Jehu, a Jehu spłodził Azaryjasza.'),
-(1702816,59,14,2,39,'A Azaryjasz spłodził Helesa, a Heles spłodził Elasa.'),
-(1702817,59,14,2,40,'A Elas spłodził Sysmaja, a Sysmaj spłodził Selluma.'),
-(1702818,59,14,2,41,'A Sellum spłodził Ikamijasza, a Ikamijasz spłodził Elisama.'),
-(1702819,59,14,2,42,'A synowie Kaleba, brata Jerameelowego: Mesa pierworodny jego, który był ojcem Zyfejczyków i synów Maresy, ojca Hebrowowego.'),
-(1702820,59,14,2,43,'A synowie Hebronowi: Kore i Tafua, i Rechem, i Semma.'),
-(1702821,59,14,2,44,'A Semma spłodził Rahama, syna Jerkaamowego, a Rechem spłodził Sammajego.'),
-(1702822,59,14,2,45,'A Sammaj był synem Maonowym, a Maon był ojcem Betsurczyków.'),
-(1702823,59,14,2,46,'Efa też, założnica Kalebowa, urodziła Harana, i Moze, i Giezeza; a Haran spłodził Giezeza.'),
-(1702824,59,14,2,47,'A synowie Jachdajowi: Regiem, i Jotam, i Giesan, i Falet, i Efa, i Saaf,'),
-(1702825,59,14,2,48,'Założnica zaś druga Kalebowa Maacha urodziła Sabera, i Tyrchana.'),
-(1702826,59,14,2,49,'A żona Saafowa urodziła ojca Madmeńczyków, i Sewa, ojca Machbeńczyków, i ojca Gabaończyków; a córka Kalebowa była Achsa.'),
-(1702827,59,14,2,50,'Cić byli synowie Kaleba, syna Hurowego, pierworodnego Efraty: Sobal, ojciec Karyjatyjarymczyków.'),
-(1702828,59,14,2,51,'Salma, ojciec Betlehemczyków, Charef, ojciec Betgaderczyków.'),
-(1702829,59,14,2,52,'Miał też synów Sobal, ojciec Karyjatyjarymczyków, który doglądał połowy Menuchoty.'),
-(1702830,59,14,2,53,'A domy Karyjatyjarymskie były Jetrejczycy, i Futejczycy, i Sematejczycy, i Maserejczycy, z których też poszli Saraitowie, o Estaolitowie.'),
-(1702831,59,14,2,54,'A synowie Salmy: Betlehemczycy, i Netofatczycy, ozdoby domu Joabowego, i połowa Manachaty, ojca Sorygo.'),
-(1702832,59,14,2,55,'A domy pisarzów mieszkających w Jabez: Tyryjatejczycy, Symatejczycy, Suchatejczycy. Cić są Cynejczycy, którzy poszli z Hemata, ojca domu Rechabowego.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1702833,59,14,3,1,'Począł tedy Salomon budować dom Pański w Jeruzalemie na górze Moryja, która była ukazana Dawidowi, ojcu jego, na miejscu, które zgotował Dawid na bojewisku Ornana Jebuzejczyka.'),
 (1702834,59,14,3,2,'A począł go budować miesiąca wtórego, dnia wtórego, roku czwartego królestwa swego.'),
 (1702835,59,14,3,3,'Tenci jest pomiar Salomonowy, według którego budował dom Boży, wdłuż łokci sześćdziesiąt, łokci podług miary pierwszej, wszerz łokci dwadzieścia.'),
@@ -10392,13 +10392,13 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1702847,59,14,3,15,'Uczynił też przed domem dwa słupy na trzydzieści i na pięć łokci wzwyż, a gałka, która była na wierzchu ich, każda była na pięć łokci.'),
 (1702848,59,14,3,16,'Sprawił też łańcuszki, jako w świątnicy, a przyprawił je na wierzch onych słupów; sprawił też sto jabłek granatowych, które wprawił między one łańcuszki.'),
 (1702849,59,14,3,17,'I postawił one słupy przed kościołem, jeden po prawej a drugi po lewej stronie; i nazwał imię tego, co był na prawej stronie, Jachyn, a imię tego, co był na lewej stronie, Boaz.'),
-(1702850,59,14,3,18,'A salatyjelowi: Malchiram, i Fadajasz, i Seneser, Jekiemija, Hosama, i Nadabija.'),
-(1702851,59,14,3,19,'A synowie Fadajaszowi: Zorobabel, i Semej; a syn Zorobabelowy Mesollam, i Hananijasz, i Selomit, siostra ich.'),
-(1702852,59,14,3,20,'A Mesollamowi: Hasuba, i Ohol, i Barachyjasz, i Hazadyjasz Josabchesed, pięć synów.'),
-(1702853,59,14,3,21,'A syn Hananijaszowy: Faltyjasz, i Jesajasz; synowie Rafajaszowi, synowie Arnanaszowi, synowie Obadyjaszowi, synowie Sechenijaszowi.'),
-(1702854,59,14,3,22,'A synowie Sechenijaszowi: Semejasz; a synowie Semejaszowi: Chattus, i Igal, i Baryja, i Naaryjasz, i Safat; sześć synów.'),
-(1702855,59,14,3,23,'A synowie Naaryjaszowi: Elijenaj, i Ezechyjasz, i Esrykam, trzej synowie.'),
-(1702856,59,14,3,24,'A synowie Elijenajego: Hodawijasz i Elijasub, i Felejasz, i Akkub, i Jochanan, i Dalajasz, i Anani, siedm synów.'),
+
+
+
+
+
+
+
 (1702857,59,14,4,1,'Uczynił też ołtarz miedziany na dwadzieścia łokci wdłuż, i na dwadzieścia łokci wszerz, a na dziesięć łokci wzwyż.'),
 (1702858,59,14,4,2,'Dał też urobić i morze odlewane na dziesięć łokci od jednego brzegu aż do drugiego brzegu, okrągłe w około, a na pięć łokci wysokość jego, a okrąg jego był na trzydzieści łokci w około.'),
 (1702859,59,14,4,3,'A pod niem zewsząd w około były podobieństwa wołów, których było dziesięć w łokciu, a otaczały morze w około; a były dwa rzędy tych wołów odlanych pospołu z morzem.'),
@@ -10421,27 +10421,27 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1702876,59,14,4,20,'Także świeczniki, i lampy ich z szczerego złota, aby je rozświecano według obyczaju przed świątnicą;'),
 (1702877,59,14,4,21,'I kwiaty, i lampy, i nożyczki złote, które złoto było wyborne;'),
 (1702878,59,14,4,22,'Naczynia też muzyczne, i miednice, i łyżki, i kadzielnice ze złota szczerego, i bramę do domu, drzwi wnętrzne do świątnicy najświętszej, i drzwi do domu, to jest do kościoła ze złota.'),
-(1702879,59,14,4,23,'Cić są garncarze, którzy mieszkali w sadach i między płotami, którzy tam przy królu dla robót jego mieszkali.'),
-(1702880,59,14,4,24,'Synowie Symeonowi: Namuel, i Jamin, i Jaryb, Zera, Saul.'),
-(1702881,59,14,4,25,'Sallum syn jego, Mabsam syn jego, Misma syn jego.'),
-(1702882,59,14,4,26,'A synowie Mismy: Hamuel syn jego, Zachur syn jego, Semej syn jego.'),
-(1702883,59,14,4,27,'Ten Semej miał synów szesnaście, i córek sześć; ale bracia jego nie mieli wiele synów, tak, że wszystkiej rodziny ich nie było tak wiele, jako synów Judowych.'),
-(1702884,59,14,4,28,'I mieszkali w Beerseba i w Molada, i w Hasersual,'),
-(1702885,59,14,4,29,'I w Bela, i w Asem, i w Etolad,'),
-(1702886,59,14,4,30,'I w Betul, i w Horma, i w Sycelegu,'),
-(1702887,59,14,4,31,'I w Bet Marchabot, i w Hasersusa, i w Betbirze, i w Saaraim. Te miasta ich były, póki królował Dawid.'),
-(1702888,59,14,4,32,'A wsi ich były: Etam, i Hain, Remnon, i Tochen i Asan przy tych pięciu miastach;'),
-(1702889,59,14,4,33,'I wszystkie wsi ich, które były około tych miast aż do Baal; teć były mieszkaniem ich według narodu ich.'),
-(1702890,59,14,4,34,'A Mosobab, i Jamlech, i Josa, syn Amazyjaszowy;'),
-(1702891,59,14,4,35,'I Joel, i Jehu, syn Josabijasza, syna Serajaszowego, syna Asyjelowego;'),
-(1702892,59,14,4,36,'I Elichenaj, i Jakóba, i Jesochaja, i Asaja, i Adyjel, i Jesymijel, i Banajas;'),
-(1702893,59,14,4,37,'I Sysa, syn Syfy, syna Allonowego, syna Jodajaszowego, syna Symry, i syna Semajaszowego.'),
-(1702894,59,14,4,38,'Ci mianowani postanowieni są za książęta w narodach swych, a domy ojców ich rozmnożyły się bardzo.'),
-(1702895,59,14,4,39,'Przetoż ruszyli się, aby szli do Gador, aż na wschód słońca onej doliny, aby szukali paszy bydłu swemu.'),
-(1702896,59,14,4,40,'I znaleźli obfite i wyborne pasze, a ziemię przestronną i spokojną i rodzajną; bo tam naród Chamów mieszkał przedtem.'),
-(1702897,59,14,4,41,'Przetoż przyszedłszy ci z imienia opisani za dni Ezechyjasza, króla Judzkiego, poburzyli namioty ich i przybytki ich, które tam były znalezione; a wymordoealiich, i nie masz ich aż do dnia tego, i osiedli miejsce ich; bo tam mieli paszy dla bydeł swoich.'),
-(1702898,59,14,4,42,'A z onych synów Symeonowych niektórzy szli na górę Seir, pięć set mężów, a Faltyjasz, i Necharyjasz, i Rafajasz, i Husel, synowie Isy, byli wodzami ich.'),
-(1702899,59,14,4,43,'I wymordowali ostatki, które były uszły z Amalekitów, a mieszkali tam aż po dziś dzień.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1702900,59,14,5,1,'A tak dokończona jest wszystka robota, którą sprawił Salomon do domu Pańskiego, i wniósł tam Salomon rzeczy, które był poświęcił Dawid ojciec jego, srebro, i złoto, i wszystkie naczynia włożył do skarbów domu Bożego.'),
 (1702901,59,14,5,2,'Tedy zebrał Salomon starszych z Izraela, i wszystkich przedniejszych z każdego pokolenia, i przedniejszych z ojców synów Izraelskich, do Jeruzalemu, aby przenieśli skrzynię przymierza Pańskiego z miasta Dawidowego, które jest Syon.'),
 (1702902,59,14,5,3,'I zebrali się do króla wszyscy mężowie Izraelscy w święto uroczyste, które bywa miesiąca siódmego.'),
@@ -10456,18 +10456,18 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1702911,59,14,5,12,'Stali Lewitowie śpiewacy, i wszyscy, którzy byli przy Asafie, Hemmanie, i Jedytunie, i synowie ich, i bracia ich, obleczeni będąc w szaty bisiorowe, z cymbałami i z harfami i z cytrami, stali mówię na wschodniej stronie ołtarza, a przy nich kapłanów sto i dwadzieścia trąbiących w trąby.'),
 (1702912,59,14,5,13,'I stało się, gdy jednostajnie trąbili, i śpiewali, i wydawali jednaki głos, chwaląc i sławiąc Pana, i gdy podnosili głos na trąbach, i na cymbałach, i na innych instrumentach muzycznych, i chwalili Pana, że dobry, że na wieki miłosierdzie jego, tedy dom on napełniony jest obłokiem, to jest dom Pański.'),
 (1702913,59,14,5,14,'Tak iż się nie mogli kapłani ostać, i służyć dla onego obłoku; albowiem napełniła była chwała Pańska dom Boży.'),
-(1702914,59,14,5,15,'Achy, syn Abdyjela, syna Gunowego, książę w domu ojców ich.'),
-(1702915,59,14,5,16,'I mieszkali w Galaad, w Bazan, i w miasteczkach jego, i po wszystkich przedmieściach Saron aż do ich granic.'),
-(1702916,59,14,5,17,'Wszyscy ci policzeni byli za dni Jotama, króla Judzkiego, i za dni Jeroboama, króla Izraelskiego.'),
-(1702917,59,14,5,18,'Synów Rubenowych, i Gadowych, i połowy pokolenia Manasesowego, ludzi walecznych, mężów noszących tarczę i miecz, i ciągnących łuk, i ćwiczonych ku bojowi, czterdzieści i cztery tysiące, siedm set i sześćdziesiąt, wychodzących do bitwy.'),
-(1702918,59,14,5,19,'Ci wiedli wojnę z Agareńczykami, z Jeturejczykami, i z Nafejczykami, i Nodabczykami,'),
-(1702919,59,14,5,20,'A mieli pomoc przeciwko nim. I podani są w rękę ich Agareńczycy ze wszystkim, co mieli, przeto iż do Boga wołali w bitwie, a on ich wysłuchał, iż ufali w nim.'),
-(1702920,59,14,5,21,'I zabrali dobytki ich, wielbłądów ich pięćdziesiąt tysięcy, a owiec dwieście i pięćdziesiąt tysięcy, osłów dwa tysiące, a ludzi sto tysięcy.'),
-(1702921,59,14,5,22,'Albowiem rannych wiele poległo, iż od Boga była ona porażka. I mieszkali na miejscu ich, aż ich zabrano w niewolę.'),
-(1702922,59,14,5,23,'Ale synowie połowy pokolenia Manasesowego mieszkali w onej ziemi od Bazan aż do Baal-Hermon i Sanir, które jest góra Hermon; bo i oni rozmnożeni byli.'),
-(1702923,59,14,5,24,'A cić są książęta domów ojców ich: Efer i Jesy, i Elijel, i Azryjel, i Jeremijasz, i Hodawijasz, i Jachdyjel, mężowie bardzo mocni, mężowie sławni, książęta domu ojców swoich.'),
-(1702924,59,14,5,25,'Ale gdy zgrzeszyli przeciw Bogu ojców swych i cudzołożyli naśladując bogów narodów onej ziemi, które wykorzenił Bóg przed twarzą ich:'),
-(1702925,59,14,5,26,'Wzbudził Bóg Izraelski ducha Fula króla Assyryjskiego, i ducha Teglat Falasera, króla Assyryjskiego, i przeniósł ich: Rubenitów, i Gadydtów, i połowę pokolenia Manasesowego, a zawiódł ich do Hela, i Haboru, i do Ara, i do rzeki Gozan, aż do dnia tego.'),
+
+
+
+
+
+
+
+
+
+
+
+
 (1702926,59,14,6,1,'Tedy rzekł Salomon, Pan powiedział, iż mieszkać miał we mgle.'),
 (1702927,59,14,6,2,'A jam zbudował dom na mieszkanie tobie, o Panie! i miejsce, gdziebyś miał mieszkać na wieki.'),
 (1702928,59,14,6,3,'A obróciwszy król oblicze swe błogosławił wszystkiemu zgromadzeniu Izraelskiemu, (a wszystko zgromadzenie Izraelskie stało.)'),
@@ -10510,45 +10510,45 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1702965,59,14,6,40,'A tak teraz, o Boże! proszę, niech będą oczy twoje otworzone, i uszy twoje nakłonione ku modlitwie, uczynionej na tem miejscu.'),
 (1702966,59,14,6,41,'Teraz tedy powstań, o Panie Boże! ku odpocznieniu twemu, ty i skrzynia mocy twojej; kapłani twoi, o Panie Boże! niech będą obleczeni zbawieniem, a święci twoi niechaj się w dobrach radują.'),
 (1702967,59,14,6,42,'O Panie Boże! nie odwracaj oblicza od pomazańca twego; pamiętaj na miłosierdzie obiecane Dawidowi, słudze twemu.'),
-(1702968,59,14,6,43,'Syna Semejowego, syna Jachatowego, syna Giersonowego, syna Lewiego.'),
-(1702969,59,14,6,44,'A synowie Merarego i bracia ich stawali po lewej stronie: Etan, syn Kuzego, syna Abdego, syna Malluchowego,'),
-(1702970,59,14,6,45,'Syna Hasabijaszowego, syna Amazyjaszowego, syna Helkijaszowego.'),
-(1702971,59,14,6,46,'Syna Amsego, syna Banego, syna Semmerowego,'),
-(1702972,59,14,6,47,'Syna Moholi, syna Musego, syna Merarego, syna Lewiego.'),
-(1702973,59,14,6,48,'A bracia ich Lewitowie postawieni są ku wszelakiej posłudze przybytku domu Bożego.'),
-(1702974,59,14,6,49,'Ale Aaron i synowie jego palili na ołtarzu całopalenia, i na ołtarzu kadzenia przy każdej posłudze świątyni świętych, i ku oczyszczaniu Izraela podług wszystkiego, jako był przykazał Mojżesz, sługa Boży.'),
-(1702975,59,14,6,50,'A ci są synowie Aaronowi: Eleazar syn jego, Finees syn jego,'),
-(1702976,59,14,6,51,'Abisua syn jego, Bokki syn jego, Uzy syn jego, Zerachyjasz syn jego,'),
-(1702977,59,14,6,52,'Merajot syn jego, Amaryjasz syn jego, Achytob syn jego,'),
-(1702978,59,14,6,53,'Sadok syn jego, Achymaas syn jego.'),
-(1702979,59,14,6,54,'A te są mieszkania ich, według pałaców ich w granicy ich, to jest, synów Aaronowych według rodzaju Kaatytów: bo to był ich los.'),
-(1702980,59,14,6,55,'Przetoż dali im Hebron w ziemi Judzkiej, i przedmieścia jego około niego;'),
-(1702981,59,14,6,56,'Ale pole miejskie i wsi ich dali Kalebowi, synowie Jefunowemu.'),
-(1702982,59,14,6,57,'Synom zaś Aaronowym dali z miast Judzkich miasta ucieczki Hebron, i Lobne i przedmieścia jego, i Jeter, i Estemoa, i z przedmieściami jego;'),
-(1702983,59,14,6,58,'I Holon i przedmieścia jego, i Dabir i przedmieścia jego;'),
-(1702984,59,14,6,59,'I Asan i przedmieścia jego, i Betsemes i przedmieścia jego.'),
-(1702985,59,14,6,60,'A z pokolenia Benjaminowego: Gabae i przedmieścia jego, i Almat i przedmieścia jego, i Anatot i przedmieścia jego. Wszystkich miast ich trzynaście miast według domów ich.'),
-(1702986,59,14,6,61,'A synom Kaatowym, pozostałym z rodzaju tegoż pokolenia, dostało się w połowie pokolenia Manasesowego losem miast dziesięć.'),
-(1702987,59,14,6,62,'A synom Giersonowym według domów ich dostało się w pokoleniu Isascharowem, i w pokoleniu Aserowem, i w pokoleniu Neftalimowem, i w pokoleniu Manasesowem w Bazan miast trzynaście.'),
-(1702988,59,14,6,63,'Synom Merarego według domów ich dostało się w pokoleniu Rubenowem, i w pokoleniu Gadowem, i w pokoleniu Zabulonowem losem miast dwanaście.'),
-(1702989,59,14,6,64,'Dali też synowie Izraelscy Lewitom miasta i przedmieścia ich;'),
-(1702990,59,14,6,65,'A dali je losem w pokoleniu synów Judowych, i w pokoleniu synów Symeonowych, i w pokoleniu synów Benjaminowych, miasta te, które nazwali imiony swemi.'),
-(1702991,59,14,6,66,'A tym, którzy byli z rodu synów Kaatowych, (a były miasta i granice ich w pokoleniu Efraim.)'),
-(1702992,59,14,6,67,'Tym dali z miast ucieczki Sychem i przedmieścia jego na górze Efraim, i Gazer i przedmieścia jego.'),
-(1702993,59,14,6,68,'I Jekmaan i przedmieścia jego, i Betoron i przedmieścia jego;'),
-(1702994,59,14,6,69,'I Ajalon i przedmieścia jego, i Gatrymon i przedmieścia jego.'),
-(1702995,59,14,6,70,'A w połowie pokolenia Manasesowego: Aner i przedmieścia jego, Balam i przedmieścia jego. To dali rodzajowi pozostałemu synów Kaatowych.'),
-(1702996,59,14,6,71,'Synom też Giersonowym z rodu połowy pokolenia Manasesowego dali Golan w Bazan i przedmieścia jego, i Astarot i przedmieścia jego;'),
-(1702997,59,14,6,72,'A w pokoleniu Isascharowem Kades i przedmieścia jego, Daberet i przedmieścia jego.'),
-(1702998,59,14,6,73,'I Ramot i przedmieścia jego, i Anam i przedmieścia jego.'),
-(1702999,59,14,6,74,'A w pokoleniu Aserowem Masal i przedmieścia jego, i Abdon i przedmieścia jego,'),
-(1703000,59,14,6,75,'I Hukok i przedmiescia jego, i Rohob i przedmieścia jego.'),
-(1703001,59,14,6,76,'A w pokoleniu Neftalimowem: Kades w Galilei, i przedmieścia jego, i Hammon i przedmieścia jego, i Kiryjataim i przedmieścia jego.'),
-(1703002,59,14,6,77,'Synom Merarego, pozostałym z pokolenia Zabulon, dane są Remmon i przedmieścia jego, Tabor i przedmieścia jego.'),
-(1703003,59,14,6,78,'A za Jordanem u Jerycha na wschód słońca od Jordanu, dane są w pokoleniu Rubenowem: Besor na puszczy, i przedmieścia jego, i Jahasa i przedmieścia jego.'),
-(1703004,59,14,6,79,'I Kiedemot i przedmieścia jego, i Mefaat i przedmieścia jego.'),
-(1703005,59,14,6,80,'A w pokoleniu Gadowem Ramot w Galaad i przedmieścia jego; i Mahanaim i przedmieścia jego.'),
-(1703006,59,14,6,81,'Hesebon i przedmieścia jego, i Jazer i przedmieścia jego.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1703007,59,14,7,1,'A gdy dokończył Salomon modlitwy, tedy ogień zstąpił z nieba, i pożarł całopalenie i inne ofiary, a chwała Pańska napełniła on dom.'),
 (1703008,59,14,7,2,'I nie mogli kapłani wnijść do domu Pańskiego, przeto, że chwała Pańska napełniła dom Pański.'),
 (1703009,59,14,7,3,'I wszyscy synowie Izraelscy, widząc, gdy zstępował ogień, i chwała Pańska na dom, upadli twarzą swą na ziemię, na tło, a kłaniając się chwalili Pana, że dobry, że na wieki miłosierdzie jego.'),
@@ -10571,24 +10571,24 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703026,59,14,7,20,'Tedy ich wykorzenię z ziemi mojej, którąm im dał; a ten dom, którym poświęcił imieniowi memu, odrzucę od oblicza mego, i podam go na przypowieść, i na baśń między wszystkie narody.'),
 (1703027,59,14,7,21,'Nadto i ten dom, który był sławny, każdemu mimo idącemu będzie na podziw, i rzecze, Przeczże tak uczynił Pan tej ziemi i temu domowi?'),
 (1703028,59,14,7,22,'Tedy odpowiedzą, Przeto, iż opuścili Pana, Boga ojców swoich, który ich wywiódł z ziemi Egipskiej, a chwycili się bogów cudzych, i kłaniali się im, i służyli im, dlategoż przywiódł na nich to wszystko złe.'),
-(1703029,59,14,7,23,'Potem wszedł do żony swej, która poczęła i porodziła syna, i nazwał imię jego Beryja, przeto iż się urodził w utrapieniu domu jego.'),
-(1703030,59,14,7,24,'Córkę też jego Seerę, która pobudowała Betoron niższe i wyższe, i Uzenzeera;'),
-(1703031,59,14,7,25,'I Refacha syna jego, i Resefa, i Telacha syna jego, i Techena syna jego;'),
-(1703032,59,14,7,26,'I Laadana syna jego, Ammiuda syna jego, Elisama syna jego;'),
-(1703033,59,14,7,27,'Nuna syna jego, Jozuego syna jego.'),
-(1703034,59,14,7,28,'A osiadłość ich i mieszkania ich, Betel i wsi jego; a na wschód słońca Naaran; a na zachód słońca Gazer i wsi jego, i Sychem i wsi jego, aż do Aza i wsi jego.'),
-(1703035,59,14,7,29,'A podle miejsc synów Manasesowych: Betsan, i wsi jego, Tanach i wsi jego, Magieddon i wsi jego, Dor i wsi jego. W tych mieszkali synowie Józefowi, syna Izraelowego.'),
-(1703036,59,14,7,30,'Synowie Aserowi: Jemna i Jesua, Iswy i Beryja, i Sera, siostra ich.'),
-(1703037,59,14,7,31,'A synowie Beryjaszowi: Heber i Melchyjel; ten jest ojciec Birsawitów,'),
-(1703038,59,14,7,32,'A Heber spłodził Jafleta, i Somera, i Hotama, i Suę, siostrę ich.'),
-(1703039,59,14,7,33,'A synowie Jafletowi: Pasach i Bimhal i Aswat. Cić są synowie Jafletowi.'),
-(1703040,59,14,7,34,'A synowie Somerowi: Ahy i Rohaga, Jechuba i Aram.'),
-(1703041,59,14,7,35,'A synowie Helema, brata jego: Sofach, Jemna, i Seles, i Amal.'),
-(1703042,59,14,7,36,'Synowie Sofachowi: Suach, Harnefer, i Sual, i Bery, i Imra.'),
-(1703043,59,14,7,37,'Beser, i Hod, i Sema, i Silsa, i Jetram, i Bera.'),
-(1703044,59,14,7,38,'A synowie Jeterowi: Jefone, i Fispa, i Ara, i Ulla.'),
-(1703045,59,14,7,39,'A synowie Ullowi: Arach, i Haniel, i Rysyjasz.'),
-(1703046,59,14,7,40,'Ci wszyscy są synowie Aserowi, książęta domów rodzajów swych, wybrani i duży mężowie, przedniejsi z książąt, którzy policzeni są na wojnę do bitwy; poczet tych mężów dwadzieścia i sześć tysięcy.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1703047,59,14,8,1,'A po wyjściu dwudziestu lat, w których budował Salomon dom Pański i dom swój,'),
 (1703048,59,14,8,2,'Pobudował też miasta, które był wrócił Hiram Salomonowi, a dał tam mieszkanie synom Izraelskim.'),
 (1703049,59,14,8,3,'Potem ciągnął Salomon do Emat Soby, i wziął ją.'),
@@ -10607,28 +10607,28 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703062,59,14,8,16,'A tak dogotowano wszystkiego dzieła Salomonowego, od onego dnia, którego założony był dom Pański, aż do wystawienia jego; i tak dokończony był dom Pański.'),
 (1703063,59,14,8,17,'Tedy jechał Salomon do Asyjongaber i do Elot, które jest nad brzegiem morskim w ziemi Edomskiej.'),
 (1703064,59,14,8,18,'I posłał mu Hiram przez rękę sług swoich okręty i żeglarzy świadomych morza, którzy jechali z sługami Salomonowymi do Ofir, a wziąwszy stamtąd czterysta i pięćdziesiąt talentów złota, przynieśli je do króla Salomona.'),
-(1703065,59,14,8,19,'A Jakim, i Zychry, i Zabdy,'),
-(1703066,59,14,8,20,'I Elienaj, i Selataj, i Eliel,'),
-(1703067,59,14,8,21,'I Adajasz, i Berajasz, i Symrat, synowie Synchy.'),
-(1703068,59,14,8,22,'A Isfan, i Eber, i Eliel,'),
-(1703069,59,14,8,23,'I Abdon, i Zychry, i Chanan,'),
-(1703070,59,14,8,24,'I Hananijasz, i Eleam, i Anatotyjasz,'),
-(1703071,59,14,8,25,'I Ifdajasz, i Fanuel, synowie Sesakowi.'),
-(1703072,59,14,8,26,'I Samseraj, i Zecharyjasz, i Atalijasz,'),
-(1703073,59,14,8,27,'I Jaresyjasz, i Elijasz, i Zychry, synowie Jerochamowi.'),
-(1703074,59,14,8,28,'Ci są książęta domów ojcowskich według rodzajów swych, a ci książęta mieszkali w Jeruzalemie.'),
-(1703075,59,14,8,29,'A w Gabaonie mieszkał ojciec Gabaończyków, a imię żony jego było Maacha.'),
-(1703076,59,14,8,30,'A syn jego pierworodny Abdon; po nim Sur, i Cys, i Baal, i Nadab.'),
-(1703077,59,14,8,31,'I Giedor, i Achyjo, i Zechar.'),
-(1703078,59,14,8,32,'Ale Michlot spłodził Symejasza; a ci także naprzeciwko braci swych mieszkali w Jeruzalemie z braćmi swymi.'),
-(1703079,59,14,8,33,'A Ner spłodził Cysa, a Cys spłodził Saula; Saul zaś spłodził Jonatana i Melchisuego, i Abinadaba i Esbaala.'),
-(1703080,59,14,8,34,'A syn Jonatanowy był Merybbaal, a Merybbaal spłodził Michasa.'),
-(1703081,59,14,8,35,'A synowie Michasowi: Fiton i Melech i Tarea i Achaz.'),
-(1703082,59,14,8,36,'A Achaz spłodził Joada, a Joada spłodził Alemeta i Asmaweta i Zymrego, a Zymry spłodził Mose;'),
-(1703083,59,14,8,37,'A Mosa spłodził Binę; Refajasz syn jego, Elasa syn jego, Asel syn jego.'),
-(1703084,59,14,8,38,'Ten Asel miał sześć synów, a teć imiona ich: Asrykam, Bochru, i Ismael, i Searyjasz, i Obadyjasz, i Hanan; ci wszyscy synowie Aselowi.'),
-(1703085,59,14,8,39,'A syowie Eseka, brata jego: Ulam pierworodny jego. Jehus wtóry, i Elifelet trzeci.'),
-(1703086,59,14,8,40,'A synowie Ulamowi byli mężowie duży, i mocno łuk ciągnący, którzy mieli wiele synów i wnuków, aż do stu i pięćdziesiąt. Ci wszyscy poszli z synów Benjaminowych.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1703087,59,14,9,1,'Tedy królowa z Saby słysząc sławę Salomonową, przyjechała do Jeruzalemu, aby doświadczała Salomona w zagadkach, z wielkim bardzo pocztem, i z wielbłądami niosącemi rzeczy wonne, i złota bardzo wiele, i kamienia drogiego, a przyszedłszy do Salomo na, mówiła z nim o wszystkiem, co miała w sercu swojem.'),
 (1703088,59,14,9,2,'Ale jej odpowiedział Salomon na wszystkie jej słowa, a nie było nic skrytego przed Salomonem, na coby jej nie odpowiedział.'),
 (1703089,59,14,9,3,'Przetoż widząc królowa z Saby mądrość Salomonową, i dom, który zbudował;'),
@@ -10660,19 +10660,19 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703115,59,14,9,29,'A ostatek spraw Salomonowych pierwszych i ostatnich zapisano w księdze Natana proroka, i w proroctwie Achyjasza Sylonitczyka, i w widzeniach Jaddy widzącego, który prorokował przeciw Jeroboamowi, synowi Nabatowemu.'),
 (1703116,59,14,9,30,'I królował Salomon w Jeruzalemie nad wszystkim Izraelem czterdzieści lat.'),
 (1703117,59,14,9,31,'Zasnął potem Salomon z ojcami swymi, a pochowano go w mieście Dawida, ojca jego, a Roboam syn jego, królował miasto niego.'),
-(1703118,59,14,9,32,'A z synów Kaatowych z braci ich, byli niektórzy przełożonymi nad chlebami pokładnemi, aby je gotowali na każdy sabat.'),
-(1703119,59,14,9,33,'A z tych byli śpiewacy, przedniejsi z domów ojcowskich, między Lewitami mieszkający w gmachach, od inszych prac wolni; bo we dnie i w nocy powinności swej pilnować musieli.'),
-(1703120,59,14,9,34,'Ci przedniejsi z domów ojcowskich między Lewitami, według narodów swych przedniejsi; ci mieszkali w Jeruzalemie.'),
-(1703121,59,14,9,35,'A w Gabaonie mieszkali ojciec Gabaończyków Jehyjel, a imię żony jego Maacha;'),
-(1703122,59,14,9,36,'A syn jego pierworodny Abdon, po nim Sur, i Cys, i Baal, i Neer, i Nadab,'),
-(1703123,59,14,9,37,'I Giedeor, i Achyjo, i Zacharyjasz, i Michlot;'),
-(1703124,59,14,9,38,'(A Michlot spłodził Symmama) a ci także przweciw braci swych mieszkali w Jeruzalemie z braćmi swymi.'),
-(1703125,59,14,9,39,'A Neer spłodził Cysa, a Cys spłodził Saula, a Saul spłodził Jonatana, i Melchisuego, i Abidanaba, i Esbaala.'),
-(1703126,59,14,9,40,'A syn Jonatana Merybbaal; a Merybbaal spłodził Michasa.'),
-(1703127,59,14,9,41,'Synowie zaś Michasowi: Fiton, i Melech, i Tarea, i Achaz.'),
-(1703128,59,14,9,42,'A Achaz spłodził Jarę; a Jara spłodził Alemeta, i Asmaweta, i Zynrego; a Zymry spłodził Mosę.'),
-(1703129,59,14,9,43,'A Mosa spłodził Binę; a Refajasz syn jego, Elasa syn jego, Asel syn jego.'),
-(1703130,59,14,9,44,'A Asel miał sześć synów; a teć imiona ich: Asrykam, i Bochru, i Ismael, i Searyjasz, i Obadyjasz, i Hanan. Cić są synowie Aselowi.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1703131,59,14,10,1,'Tedy jechał Roboam do Sychem; bo w Sychem zebrał się był wszystek Izrael, aby go postanowił królem.'),
 (1703132,59,14,10,2,'A gdy to usłyszał Jeroboam, syn Nabatowy, który był w Egipcie, gdzie był uciekł przed królem Salomonem, wrócił się Jeroboam z Egiptu;'),
 (1703133,59,14,10,3,'Bo posłali i wezwali go. Tedy przyszedł Jeroboam i wszystek Izrael, i rzekli do Roboama, mówiąc,'),
@@ -10715,30 +10715,30 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703170,59,14,11,21,'I miłował Roboam Maachę, córkę Absalomową, nad wszystkie żony swoje, i nad założnice swoje. Albowiem pojął był żon ośmnaście, a założnic sześćdziesiąt, i spłodził dwadzieścia i ośm synów i sześćdziesiąt córek.'),
 (1703171,59,14,11,22,'I postanowił Roboam Abijasza, syna Maachy, za księcia, za hetmana między braćmi jego; albowiem zamyślał go uczynić królem.'),
 (1703172,59,14,11,23,'A roztropnie sobie postępując, rozsadził wszystkich innych synów swych po wszystkich krainach Judzkich i Benjaminowych, po wszystkich miastach obronnych, i opatrzył ich dostatkiem żywności, i nadał im wiele żon.'),
-(1703173,59,14,11,24,'To uczynił Banajas, syn Jojady, który także sławnym został między onymi trzema mocarzami.'),
-(1703174,59,14,11,25,'A choć był między onymi trzydziestoma sławnym, wszakże nie doszedł onych trzech. I postanowił go Dawid nad drabantami swymi.'),
-(1703175,59,14,11,26,'A w wojsku co mocniejsi byli: Asael, brat Joabowy, Elkanan, syn Dodonowy z Betlehem;'),
-(1703176,59,14,11,27,'Sammot Harodczyk, Heles Felonitczyk;'),
-(1703177,59,14,11,28,'Hyra, syn Ikkiesowy, Tekuitczyk, Abiezer Anatotczyk;'),
-(1703178,59,14,11,29,'Sybbechaj Husatczyk, Ilaj Ahohytczyk;'),
-(1703179,59,14,11,30,'Maharaj Netofatczyk, Heled, syn Baamy, Netofatczyk;'),
-(1703180,59,14,11,31,'Itaj, syna Rybajego, z Gabaat synów Benjaminowych, Banajas Faratończyk;'),
-(1703181,59,14,11,32,'Hutaj od potoku Gaas; Abiel Arbatczyk;'),
-(1703182,59,14,11,33,'Asmawet Bacharomczyk; Elijachba Salabończyk.'),
-(1703183,59,14,11,34,'Synowie Asema Gisończyka: Jonatan, syn Sagii, Hororczyk;'),
-(1703184,59,14,11,35,'Ahijam, syn Zacharowy, Ararytczyk, Elifal, syn Urowy;'),
-(1703185,59,14,11,36,'Hefer Mecheratczyk, Achijas Felonitczyk;'),
-(1703186,59,14,11,37,'Hesro Karmelczyk, Naaraj, syn Ezbajowy;'),
-(1703187,59,14,11,38,'Joel, brat Natanowy, Michbar, syn Gierego.'),
-(1703188,59,14,11,39,'Selek Ammonitczyk, Nacharaj Berotczyk, który nosił broń Koaba, syna Sarwii;'),
-(1703189,59,14,11,40,'Hyra Itrejczyk, Gareb Itrejczyk;'),
-(1703190,59,14,11,41,'Uryjasz Hetejczyk, Zabad, syn Achalajego.'),
-(1703191,59,14,11,42,'Adyna, syn Sysy, Rubenitczyk, książę Rubenitów, a z nim trzydzieści mężów.'),
-(1703192,59,14,11,43,'Hanan, syn Maachy, i Jozafat Mitnitczyk.'),
-(1703193,59,14,11,44,'Uzyjasz Asteratczyk, Sama i Jehijel, synowie Hotamy Aroerytczyka.'),
-(1703194,59,14,11,45,'Jedinael, syn Symry, i Jocha, brat jego, Tysytczyk.'),
-(1703195,59,14,11,46,'Eliel Machawimczyk, i Jerybaj, i Josawijasz, synowie Elnaamowi, i Itma Moabczyk.'),
-(1703196,59,14,11,47,'Eliel, i Obed, i Jaasyjel z Mezobaj.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1703197,59,14,12,1,'A gdy utwierdził królestwo swoje Roboam i zmocnił je, opuścił zakon Pański, i wszystek Izrael z nim.'),
 (1703198,59,14,12,2,'I stało się roku piątego panowania Roboamowego, że wyciągnął Sesak, król Egipski, przeciw Jeruzalemowi (albowiem byli zgrzeszyli przeciw Panu.)'),
 (1703199,59,14,12,3,'Z tysiącem i dwoma stami wozów, i z sześćdziesiąt tysięcy jezdnych, a nie było liczby ludu, który przyciągnął z nim z Egiptu, Lubimczyków, Suchymczyków, i Chusymczyków.'),
@@ -10755,30 +10755,30 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703210,59,14,12,14,'Ten czynił złe; bo nie przygotował serca swego, aby szukał Pana.'),
 (1703211,59,14,12,15,'Ale sprawy Roboamowe pierwsze i poślednie zapisane są w księdze Semejasza proroka, i Jaddy widzącego; gdzie się opisuje porządek rodzajów, także wojny między Roboamem i Jeroboamem po wszystkie dni.'),
 (1703212,59,14,12,16,'I zasnął Roboam z ojcami swymi, i pochowan jest w mieście Dawidowem, a królował Abijasz, syn jego, miasto niego.'),
-(1703213,59,14,12,17,'I wyszedł Dawid przeciwko nim a odpowiadając, rzekł im: Jeźliście spokojnie przyszli do mnie, abyście mię ratowali, serce też moje złączy się z wami; ale jeźliście przyszli, abyście mię wydali nieprzyjaciołom moim, (choć nie masz nieprawości przy mnie) niech w to wejrzy Bóg ojców naszych, a niech sądzi.'),
-(1703214,59,14,12,18,'Tedy Duch przyoblekł Amazyjasza, przedniejszego między hetmanami, i rzekł: Twoiśmy, o Dawidzie! a z tobą przestajemy, synu Isajego. Pokój, pokój tobie, i pokój pomocnikom twoim! gdyż ci pomaga Bóg twój. A tak przyjął ich Dawid, i postanowił ich hetmanami wojska.'),
-(1703215,59,14,12,19,'A z pokolenia Manasesowego odpadli niektórzy do Dawida, gdy ciągnął z Filistynami przeciwko Saulowi na wojnę; ale im nie byli na pomocy, gdyż naradziwszy się książęta Filistyńscy odesłali go, mówiąc: Ten z niebezpieczeństwem głów naszych odpadnie do Saula, pana swego.'),
-(1703216,59,14,12,20,'Gdy tedy szedł do Syceleu, uciekli do niego niektórzy z pokolenia Manasesowego: Adnach i Josabad, i Jediael, i Michael, i Jozabad i Elihu, i Sylletaj, i hetmani nad tysiącami w pokoleniu Manasesowem.'),
-(1703217,59,14,12,21,'A ci posiłkowali Dawida przeciw onemu hufowi; bo mężni byli wszyscy, przetoż byli hetmanami w wojsku jego.'),
-(1703218,59,14,12,22,'Nawet na każdy dzień ściągali się do Dawida na pomoc jemu, aż było wojsko wielkie jako wojsko Boże.'),
-(1703219,59,14,12,23,'A tać jest liczba przedniejszych gotowych do boju, którzy przyszli do Dawida do Hebronu, aby przenieśli królestwo Saulowe do niego według słowa Pańskiego.'),
-(1703220,59,14,12,24,'Z synów Judowych, noszących tarcz i włócznię, sześć tysięcy i ośm set gotowych do boju.'),
-(1703221,59,14,12,25,'Z synów Symeonowych, mężnych do boju, siedm tysięcy i sto.'),
-(1703222,59,14,12,26,'Z synów Lewiego cztery tysiące i sześć set.'),
-(1703223,59,14,12,27,'Jojada także przedniejszy z synów Aaronowych, a z nim trzy tysiące i siedm set.'),
-(1703224,59,14,12,28,'A Sadok młodzieniec, rycerz mężny, i z domu ojca jego książąt dwadzieścia i dwóch.'),
-(1703225,59,14,12,29,'A z synów Benjaminowych, braci Saulowych, trzy tysiące; bo jeszcze wielka część ich przestawała z domem Saulowym.'),
-(1703226,59,14,12,30,'A z synów Efraimowych dwadzieścia tysięcy i ośm set, ludzi mężnych, mężów sławnych w domach ojców ich.'),
-(1703227,59,14,12,31,'A z połowy pokolenia Manasesowego ośmnaście tysięcy, którzy byli mianowani według imion, aby przyszli i postanowili Dawida królem.'),
-(1703228,59,14,12,32,'A z synów Isascharowych, umiejących rozeznawać czasy, tak iż wiedzieli, co kiedy czynić miał Izrael, książąt ich dwieście; a wszyscy bracia ich przestawali na radzie ich.'),
-(1703229,59,14,12,33,'Z pokolenia Zabulonowego, którzy wychodzili na wojnę, gotowych do boju z każdym orężem wojennym, pięćdziesiąt tysięcy, stawających w szyku jednostajnem sercem.'),
-(1703230,59,14,12,34,'A z pokolenia Neftalimowego książąt tysiąc, a z nimi z tarczami i z kopijami trzydzieści i siedm tysięcy.'),
-(1703231,59,14,12,35,'A z pokolenia Danowego, gotowych do boju, dwadzieścia i ośm tysięcy i sześć set.'),
-(1703232,59,14,12,36,'A z pokolenia Aserowego, którzy wychodzili na wojnę, i umieli się szykować do bitwy, czterdzieści tysięcy.'),
-(1703233,59,14,12,37,'A z Za-Jordania z pokolenia Rubenowego i Gadowego, i z połowy pokolenia Manasesowego ze wszystkim orężemwojennym sto i dwadzieścia tysięcy.'),
-(1703234,59,14,12,38,'Ci wszyscy mężowie waleczni sprawni ku bitwie, sercem uprzejmem przyszl do Hebronu, aby postanowili Dawida królem nad wszystkim Izraelem. Nadto i wszyscy inni z Izraela jednego serca byli, aby postanowili królem Dawida.'),
-(1703235,59,14,12,39,'I byli tam z Dawidem przez trzy dni jedząc i pijąc: bo im byli nagotowali bracia ich.'),
-(1703236,59,14,12,40,'Także i którzy blisko ich byli aż do Isaschar i Zabulon i Neftalim, przynosili chleby na osłach, i na wielbłądach, i na mułach, i na wołach, potrawy, mąki, figi, rodzynki, i wino, i oliwę, i wołów, i owiec wielkim dostatkiem; bo była radość w Izraelu.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1703237,59,14,13,1,'Roku ośmnastego króla Jeroboama, królował Abijasz nad Judą.'),
 (1703238,59,14,13,2,'Trzy lata królował w Jeruzalemie, a imię matki jego było Michaja, córka Uryjelowa z Gabaa. I była wojna między Abijaszem i między Jeroboamem.'),
 (1703239,59,14,13,3,'Przetoż Abijasz uszykował wojsko ludzi bardzo walecznych cztery kroć sto tysięcy mężów przebranych; Jeroboam także uszykował się przeciwko niemu, mając ośm kroć sto tysięcy mężów przebranych bardzo walecznych.'),
@@ -10816,8 +10816,8 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703271,59,14,14,13,'A gonił ich Aza i lud, który był z nim, aż do Gierary. I polegli Etyjopczycy, tak, że nie mogli wskórać, bo starci są przed obliczem Pańskiem i przed wojskiem jego. I nabrali łupów bardzo wiele.'),
 (1703272,59,14,14,14,'Nadto poburzyli wszystkie miasta około Gierary; albowiem przypadł strach Pański na nich, i splundrowali one wszystkie miasta; bo w nich była wielka korzyść.'),
 (1703273,59,14,14,15,'Także i obory trzód poburzyli; a zająwszy owiec i wielbłądów bardzo wiele, wrócili się do Jeruzalemu.'),
-(1703274,59,14,14,16,'I uczynił Dawid, jako mu był rozkazał Bóg; i porazili wojska Filistyńskie od Gabaon aż do Gazer.'),
-(1703275,59,14,14,17,'A tak rozsławiło się imię Dawidowe po wszystkich ziemiach: i sprawił to Pan, że był straszny wszystkim narodom.'),
+
+
 (1703276,59,14,15,1,'Tedy na Azaryjasza, syna Obedowego, przypadł Duch Boży.'),
 (1703277,59,14,15,2,'Który wyszedłszy przeciw Azie rzekł mu, Słuchajcie mię, Aza i wszystko pokolenie Judowe i Benjaminowe! Pan był z wami, pókiście byli z nim, a jeźli go szukać będziecie, znajdziecie go, ale jeźli go opuścicie, opuści was.'),
 (1703278,59,14,15,3,'Przez wiele dni był Izrael bez Boga prawdziwego, i bez kapłana, nauczyciela, i bez zakonu,'),
@@ -10837,16 +10837,16 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703292,59,14,15,17,'A choć wyżyny nie były zniesione z Izraela, przecież serce Azy było doskonałe po wszystkie dni jego.'),
 (1703293,59,14,15,18,'Wniósł też, co był poświęcił ojciec jego, i co sam poświęcił, do domu Bożego, srebro i złoto i naczynia.'),
 (1703294,59,14,15,19,'A nie było wojny aż do roku trzydziestego i piątego królowania Azy.'),
-(1703295,59,14,15,20,'A Zacharyjasz, i Jazyjel, i Semiramot, i Jechyjel, i Unni, i Elijab, i Maasejasz, i Benajasz grali na lutniach przy śpiewaniu wysokiem.'),
-(1703296,59,14,15,21,'A Matytyjasz, i Elifele, i Miknejasz, i Obededom, i Jechyjel, i Azazyjasz grali na cytrach przy śpiewaniu niskiem.'),
-(1703297,59,14,15,22,'A Kienanijasz, przedniejszy z Lewitów, którzy nieśli skrzynię, rozrządzał, jakoby nieść miano; bo był roztropny.'),
-(1703298,59,14,15,23,'Ale Bacharyjasz i Elkana byli odźwiernymi u skrzyni.'),
-(1703299,59,14,15,24,'A Sebanijasz i Jozafat, i Natanael, i Amasaj, i Zacharyjasz, i Benajasz, i Eliezer, kapłani, trąbili w trąby przed skrzynią Bożą; ale Obededom i Jechyjasz byli odźwiernymi u skrzyni.'),
-(1703300,59,14,15,25,'A tak Dawid i starsi Izraelscy, i hetmani nad tysiącami szli, aby przeprowadzili skrzynię przymierza Pańskiego z domu Obededomowego z weselem.'),
-(1703301,59,14,15,26,'I stało się, gdy Bóg wspomógł Lewitów, niosących skrzynię przymierza Pańskiego, że ofiarowali siedm wołów, i siedm baranów.'),
-(1703302,59,14,15,27,'A Dawid był obleczony w szatę bisiorową, także i wszyscy Lewitowie, którzy nieśli skrzynię, i śpiewacy, i Kienanijasz, rządca tych, co nieśli między śpiewakami; a Dawid miał na sobie efod lniany.'),
-(1703303,59,14,15,28,'A tak wszystek Izrael prowadził skrzynię przymierza PaOskiego z weselem, i z hukiem kornetu, i trąby, i cymbałów, grając na lutniach i na cytrach.'),
-(1703304,59,14,15,29,'I stało się, gdy skrzynia przymierza Pańskiego wchodziła do miasta Dawidowego, że Michol, córka Saulowa, wyglądając oknem ujrzała króla Dawida skaczącego, i grającego, i wzgardziła go w sercu swojem.'),
+
+
+
+
+
+
+
+
+
+
 (1703305,59,14,16,1,'Roku trzydziestego i szóstego królowania Azy, wyciągnął Baaza, król Izraelski, przeciwko Judzie, i zbudował Ramę, aby nie dopuścił wychodzić i wchodzić nikomu do Azy, króla Judzkiego.'),
 (1703306,59,14,16,2,'Tedy wziąwszy Aza srebro i złoto ze skarbów domu Pańskiego i domu królewskiego, posłał je do Benadada, króla Syryjskiego, który mieszkał w Damaszku, mówiąc,'),
 (1703307,59,14,16,3,'Przymierze jest między mną i między tobą, i między ojcem moim i między ojcem twoim, otoć posyłam srebro i złoto. Idźże, a wzrusz przymierze twoje z Baazą, królem Izraelskim, aby odciągnął odemnie.'),
@@ -10861,35 +10861,35 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703316,59,14,16,12,'Potem rozniemógł się Aza roku trzydziestego i dziewiątego królowania swego, na nogi swoje, chorobą bardzo ciężką; a wszakże w onej chorobie swej nie szukał Pana, ale lekarzy.'),
 (1703317,59,14,16,13,'A tak zasnął Aza z ojcami swymi, a umarł roku czterdziestego i pierwszego królowania swego.'),
 (1703318,59,14,16,14,'I pochowano go w grobie jego, który sobie był wykopał w mieście Dawidowem; i położono go na łożu, które był napełnił rzeczami wonnemi, i rozmaitemi maściami aptekarską robotą przygotowanemi. I palili mu zapał wonny bardzo wielki.'),
-(1703319,59,14,16,15,'Pamiętajcie aż na wieki na przymierze jego, na słowow, które przykazał do tysiącznego pokolenia;'),
-(1703320,59,14,16,16,'Które postanowił z Abrahamem, i na przysięgę jego z Izaakiem;'),
-(1703321,59,14,16,17,'I postanowił to Jakóbowi za prawo, a Izraelowi za przymierze wieczne,'),
-(1703322,59,14,16,18,'Mówiąc: Tobie dam ziemię Chananejską za sznur dziedzictwa waszego.'),
-(1703323,59,14,16,19,'Choć was była mała liczba, a przez krótki czas byliście przychodniami w niej;'),
-(1703324,59,14,16,20,'I przechodzili od narodu do narodu, i od królestwa do innego ludu:'),
-(1703325,59,14,16,21,'Nie dopuścił nikomu, aby ich uciskać miał, i karał dla nich królów,'),
-(1703326,59,14,16,22,'Mówiąc:Nie tykajcie pomazańców moich, a prorokom moim nie czyńcie nic złego.'),
-(1703327,59,14,16,23,'Śpiewajcie Panu wszystka ziemio; opowiadajcie ode dnia do dnia zbawienie jego.'),
-(1703328,59,14,16,24,'Opowiadajcie między narodami chwałę jego, i między wszystkimi ludźmi dziwne sprawy jego;'),
-(1703329,59,14,16,25,'Bo wielki jest Pan, i chwalebny bardzo, i straszniejszy nad wszystkich bogów;'),
-(1703330,59,14,16,26,'Gdyż bogowie pogańscy są bałwanami; ale Pan niebiosa uczynił.'),
-(1703331,59,14,16,27,'Sława i zacność przed nim, moc i wesele na miejscu jego.'),
-(1703332,59,14,16,28,'Przynieście Panu pokolenia narodów, przynieście Panu chwałę i moc.'),
-(1703333,59,14,16,29,'Przynieście Panu chwałę imienia jego, przynieście dary, a przychodźcie przed obliczności jego; kłaniajcie się Panu w ozdobie świętobliwości.'),
-(1703334,59,14,16,30,'Bójcie się oblicza jego wszystka ziemio, a będzie utwierdzony okrąg ziemi, aby się nie poruszył.'),
-(1703335,59,14,16,31,'Niech się rozradują niebiosa, a niech się rozweseli ziemia, a niech mówią w narodach: Pan króluje!'),
-(1703336,59,14,16,32,'Niech zaszumi morze, i ze wszystkiem, co w niem jest; niech się rozraduje pole, i wszystko, co na niem jest.'),
-(1703337,59,14,16,33,'Tedy się rozweselą drzewa leśne przed Panem; albowiem przyszedł sądzić ziemię.'),
-(1703338,59,14,16,34,'Wysłwiajcie Pana; albowiem dobry, bo na wieki trwa miłosierdzie jego.'),
-(1703339,59,14,16,35,'A mówcie: Zachowaj nas, Boże zbawienia naszego! i zgromadź nas, a wyrwij nas od pogan, abyśmy wielbili imię święte twoje, i chlubili się w chwale twojej.'),
-(1703340,59,14,16,36,'Błogosławiony Pan, Bóg Izraelski, od wieków aż na wieki. I rzekł wszystek lud Amen, i chwalił Pana.'),
-(1703341,59,14,16,37,'I zostawił tam Dawid przed skrzynią przymierza Pańskiego Asafa i braci jego, aby służyli przed skrzynią ustawicznie według potrzeby dnia każdego.'),
-(1703342,59,14,16,38,'Lecz Obededoma i braci ich sześdziesiąt i ośm, Obededoma mówię, syna Jedytunowego, i Hosę, uczynił odźwiernymi.'),
-(1703343,59,14,16,39,'A Sadoka kapłana, i braci jego kapłanów postawił przed przybytkiem Pańskim na wyżynie, która była w Gabaon,'),
-(1703344,59,14,16,40,'Aby ofiarowali całopalenia Panu na ołtarzu całopalenia ustawicznie rano i w wieczór, a to według wszystkiego, co napisano w zakonie Pańskim, który przykazał Izraelowi.'),
-(1703345,59,14,16,41,'A z nimi Hemana i Jedytuna, i innych na to obranych, którzy byli z imienia mianowani, aby chwalili Pana, przeto iż na wieki trwa miłosierdzie jego.'),
-(1703346,59,14,16,42,'A między nimi Heman i Jedytun, trąbili i grali na trąbach, na cymbałach, i na innych instrumentach muzycznych Bogu; ale synów Jedytunowych postawił u wrót.'),
-(1703347,59,14,16,43,'A tak rozszedł się wszystek lud, każdy do domu swego. Dawid się też wrócił, aby błogosławił domowi swemu.'),
+(1703319,59,13,16,15,'Pamiętajcie aż na wieki na przymierze jego, na słowow, które przykazał do tysiącznego pokolenia;'),
+(1703320,59,13,16,16,'Które postanowił z Abrahamem, i na przysięgę jego z Izaakiem;'),
+(1703321,59,13,16,17,'I postanowił to Jakóbowi za prawo, a Izraelowi za przymierze wieczne,'),
+(1703322,59,13,16,18,'Mówiąc: Tobie dam ziemię Chananejską za sznur dziedzictwa waszego.'),
+(1703323,59,13,16,19,'Choć was była mała liczba, a przez krótki czas byliście przychodniami w niej;'),
+(1703324,59,13,16,20,'I przechodzili od narodu do narodu, i od królestwa do innego ludu:'),
+(1703325,59,13,16,21,'Nie dopuścił nikomu, aby ich uciskać miał, i karał dla nich królów,'),
+(1703326,59,13,16,22,'Mówiąc:Nie tykajcie pomazańców moich, a prorokom moim nie czyńcie nic złego.'),
+(1703327,59,13,16,23,'Śpiewajcie Panu wszystka ziemio; opowiadajcie ode dnia do dnia zbawienie jego.'),
+(1703328,59,13,16,24,'Opowiadajcie między narodami chwałę jego, i między wszystkimi ludźmi dziwne sprawy jego;'),
+(1703329,59,13,16,25,'Bo wielki jest Pan, i chwalebny bardzo, i straszniejszy nad wszystkich bogów;'),
+(1703330,59,13,16,26,'Gdyż bogowie pogańscy są bałwanami; ale Pan niebiosa uczynił.'),
+(1703331,59,13,16,27,'Sława i zacność przed nim, moc i wesele na miejscu jego.'),
+(1703332,59,13,16,28,'Przynieście Panu pokolenia narodów, przynieście Panu chwałę i moc.'),
+(1703333,59,13,16,29,'Przynieście Panu chwałę imienia jego, przynieście dary, a przychodźcie przed obliczności jego; kłaniajcie się Panu w ozdobie świętobliwości.'),
+(1703334,59,13,16,30,'Bójcie się oblicza jego wszystka ziemio, a będzie utwierdzony okrąg ziemi, aby się nie poruszył.'),
+(1703335,59,13,16,31,'Niech się rozradują niebiosa, a niech się rozweseli ziemia, a niech mówią w narodach: Pan króluje!'),
+(1703336,59,13,16,32,'Niech zaszumi morze, i ze wszystkiem, co w niem jest; niech się rozraduje pole, i wszystko, co na niem jest.'),
+(1703337,59,13,16,33,'Tedy się rozweselą drzewa leśne przed Panem; albowiem przyszedł sądzić ziemię.'),
+(1703338,59,13,16,34,'Wysłwiajcie Pana; albowiem dobry, bo na wieki trwa miłosierdzie jego.'),
+(1703339,59,13,16,35,'A mówcie: Zachowaj nas, Boże zbawienia naszego! i zgromadź nas, a wyrwij nas od pogan, abyśmy wielbili imię święte twoje, i chlubili się w chwale twojej.'),
+(1703340,59,13,16,36,'Błogosławiony Pan, Bóg Izraelski, od wieków aż na wieki. I rzekł wszystek lud Amen, i chwalił Pana.'),
+(1703341,59,13,16,37,'I zostawił tam Dawid przed skrzynią przymierza Pańskiego Asafa i braci jego, aby służyli przed skrzynią ustawicznie według potrzeby dnia każdego.'),
+(1703342,59,13,16,38,'Lecz Obededoma i braci ich sześdziesiąt i ośm, Obededoma mówię, syna Jedytunowego, i Hosę, uczynił odźwiernymi.'),
+(1703343,59,13,16,39,'A Sadoka kapłana, i braci jego kapłanów postawił przed przybytkiem Pańskim na wyżynie, która była w Gabaon,'),
+(1703344,59,13,16,40,'Aby ofiarowali całopalenia Panu na ołtarzu całopalenia ustawicznie rano i w wieczór, a to według wszystkiego, co napisano w zakonie Pańskim, który przykazał Izraelowi.'),
+(1703345,59,13,16,41,'A z nimi Hemana i Jedytuna, i innych na to obranych, którzy byli z imienia mianowani, aby chwalili Pana, przeto iż na wieki trwa miłosierdzie jego.'),
+(1703346,59,13,16,42,'A między nimi Heman i Jedytun, trąbili i grali na trąbach, na cymbałach, i na innych instrumentach muzycznych Bogu; ale synów Jedytunowych postawił u wrót.'),
+(1703347,59,13,16,43,'A tak rozszedł się wszystek lud, każdy do domu swego. Dawid się też wrócił, aby błogosławił domowi swemu.'),
 (1703348,59,14,17,1,'Tedy królował Jozafat, syn jego miasto niego, a zmocnił się przeciw Izraelowi.'),
 (1703349,59,14,17,2,'I osadził żołnierzem wszystkie miasta Judzkie obronne; osadził też i ziemię Judzką, także miasta Efraimskie, które był pobrał Aza, ojciec jego.'),
 (1703350,59,14,17,3,'A był Pan z Jozafatem, przeto, iż chodził drogami pierwszemi Dawida, ojca swego, a nie szukał Baalów;'),
@@ -10909,14 +10909,14 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703364,59,14,17,17,'Przytem z synów Benjaminowych, mąż duży Elijada, a z nim ludu zbrojnego z łukami i z tarczami dwa kroć sto tysięcy.'),
 (1703365,59,14,17,18,'A po nim Jozabad, a z nim sto i ośmdziesięt tysięcy gotowych do boju.'),
 (1703366,59,14,17,19,'Ci służyli królowi, oprócz tych, którymi był król osadził miasta obronne po wszystkiej ziemi Judzkiej.'),
-(1703367,59,14,17,20,'Panie! nie masz podobnego tobie, i nie masz Boga oprócz ciebie, wedle wszystkiego, cośmy słyszeli w uszy nasze.'),
-(1703368,59,14,17,21,'I któż jest jako lud twój, jako Izrael, naród jedyny na ziemi, dla któregoby Bóg szedł, aby go sobie odkupił za lud, a uczynił sobie imię, czyniąc wielkie rzeczy i straszne, wyganiając pogany przed twarzą ludu twego, któryś wykupił z Egiptu?'),
-(1703369,59,14,17,22,'I uczyniłeś lud twój Izraelski sobie za lud aż na wieki, a ty Panie! stałeś się im za Boga.'),
-(1703370,59,14,17,23,'Przetoż teraz, o Panie! słowo, któreś powiedział o słudze twoim, i o domu jego, niech będzie stwierdzone aż na wieki, a uczyń, jakoś powiedział.'),
-(1703371,59,14,17,24,'Niechajże się tak stanie, i niechaj będzie uwielbione imię twoje aż na wieki, aby mówiono: Pan zastępów, Bóg Izraelski, Bogiem jest nad Izraelem; a dom Dawida, sługi twego, niechaj umocniony będzie przed twarzą twoją.'),
-(1703372,59,14,17,25,'Albowiemeś ty, Boże mój! objawił słudze twemu, iż mu zbudujesz dom; przetoż znalazł sługa twój u siebie, aby się modlił przed tobą.'),
-(1703373,59,14,17,26,'A tak o Panie! tyś sam Bóg, a mówiłeś to dobre o słudze swym.'),
-(1703374,59,14,17,27,'Teraz tedy począłeś błogosławić domowi sługi twego, aby trwał na wieki przed tobą; boś ty Panie! jemu błogosławił, a będzie ubłogosławiony na wieki.'),
+(1703367,59,13,17,20,'Panie! nie masz podobnego tobie, i nie masz Boga oprócz ciebie, wedle wszystkiego, cośmy słyszeli w uszy nasze.'),
+(1703368,59,13,17,21,'I któż jest jako lud twój, jako Izrael, naród jedyny na ziemi, dla któregoby Bóg szedł, aby go sobie odkupił za lud, a uczynił sobie imię, czyniąc wielkie rzeczy i straszne, wyganiając pogany przed twarzą ludu twego, któryś wykupił z Egiptu?'),
+(1703369,59,13,17,22,'I uczyniłeś lud twój Izraelski sobie za lud aż na wieki, a ty Panie! stałeś się im za Boga.'),
+(1703370,59,13,17,23,'Przetoż teraz, o Panie! słowo, któreś powiedział o słudze twoim, i o domu jego, niech będzie stwierdzone aż na wieki, a uczyń, jakoś powiedział.'),
+(1703371,59,13,17,24,'Niechajże się tak stanie, i niechaj będzie uwielbione imię twoje aż na wieki, aby mówiono: Pan zastępów, Bóg Izraelski, Bogiem jest nad Izraelem; a dom Dawida, sługi twego, niechaj umocniony będzie przed twarzą twoją.'),
+(1703372,59,13,17,25,'Albowiemeś ty, Boże mój! objawił słudze twemu, iż mu zbudujesz dom; przetoż znalazł sługa twój u siebie, aby się modlił przed tobą.'),
+(1703373,59,13,17,26,'A tak o Panie! tyś sam Bóg, a mówiłeś to dobre o słudze swym.'),
+(1703374,59,13,17,27,'Teraz tedy począłeś błogosławić domowi sługi twego, aby trwał na wieki przed tobą; boś ty Panie! jemu błogosławił, a będzie ubłogosławiony na wieki.'),
 (1703375,59,14,18,1,'I miał Jozafat bogactw i sławy bardzo wiele, a spowinowacił się z Achabem.'),
 (1703376,59,14,18,2,'I przyjechał po kilku latach do Achaba do Samaryi; i nabił Achab owiec i wołów wiele dla niego, i dla ludu, który był z nim, i namawiał go, aby ciągnął do Ramot Galaad.'),
 (1703377,59,14,18,3,'I rzekł Achab, król Izraelski, do Jozafata, króla Judzkiego, Pociągnijże ze mną do Ramot Galaad? A on mu odpowiedział, Jako ja, tak i ty, a jako lud twój, tak lud mój, i będziemy z tobą na wojnie.'),
@@ -10962,14 +10962,14 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703417,59,14,19,9,'I przykazał im, mówiąc, Tak czyńcie w bojaźni Pańskiej, wiernie, i sercem doskonałem.'),
 (1703418,59,14,19,10,'A przy wszystkich sporach, któreby przyszły przed was od braci waszych, którzy mieszkają w miastach swych, między krwią a krwią, między zakonem a przykazaniem, ustawami i sądami, napominajcie ich, aby nie grzeszyli przeciwko Panu, aby nie przyszedł gniew na was, i na braci waszych. Tak czyńcie, a nie zgrzeszycie.'),
 (1703419,59,14,19,11,'A oto Amaryjasz, kapłan najwyższy, będzie między wami we wszystkich sprawach Pańskich; a Zabadyjasz'),
-(1703420,59,14,19,12,'I rzekł Joab: Jeźli mi będą silnymi Syryjczycy, przyjdziesz mi na pomoc, i jeźli tobie synowie Ammonowi będą silnymi, ja tobie dam pomoc.'),
-(1703421,59,14,19,13,'Zmacniej się, a bądźmy mążnymi za lud nasz, i za miasta Boga naszego, a Pan, co dobrego jest w oczach jego, niech uczyni.'),
-(1703422,59,14,19,14,'Nastąpił tedy Joab, i lud, który z ni był, do bitwy przeciwko Syryjczykom; ale oni uciekli przed nim.'),
-(1703423,59,14,19,15,'Tedy synowie Ammonowi ujrzawszy, że uciekali Syryjczycy, uciekli i oni przed Abisaim, bratem jego, i uszli do miasta; a Joab wrócił się do Jeruzalemu.'),
-(1703424,59,14,19,16,'A tak widząc Syryjczycy, iż byli porażeni od Izraela, wyprawili posłów, i wywiedli Syryjczyków, którzy byli za rzeką, a Sobach, hetman wojska Hadarezerowego, prowadził ich.'),
-(1703425,59,14,19,17,'I oznajmiono to Dawidowi, który zebrawszy wszystkiego Izraela przeprawił się przez Jordan, a przyciągnąwszy do nich uszykował wojsko przeciwko nim; a gdy uszykował wojsko Dawid przeciwko Syryjczykom ku bitwie, zwiedli z nim bitwę.'),
-(1703426,59,14,19,18,'Tedy uciekli Syryjczycy przed Izraelem, i poraził Dawid z Syryjczyków siedm tysięcy wozów, i czterdzieści tysięcy mężów pieszych, i Sobacha, hetmana wojska onego, zabił.'),
-(1703427,59,14,19,19,'Przetoż gdy ujrzeli słudzy Hadarezerowi, iż byli porażeni od Izraela, uczynili pokój z Dawidem, i służyli mu. I nie chcieli napotem Syryjczycy dawać pomocy synom Ammonowym.'),
+(1703420,59,13,19,12,'I rzekł Joab: Jeźli mi będą silnymi Syryjczycy, przyjdziesz mi na pomoc, i jeźli tobie synowie Ammonowi będą silnymi, ja tobie dam pomoc.'),
+(1703421,59,13,19,13,'Zmacniej się, a bądźmy mążnymi za lud nasz, i za miasta Boga naszego, a Pan, co dobrego jest w oczach jego, niech uczyni.'),
+(1703422,59,13,19,14,'Nastąpił tedy Joab, i lud, który z ni był, do bitwy przeciwko Syryjczykom; ale oni uciekli przed nim.'),
+(1703423,59,13,19,15,'Tedy synowie Ammonowi ujrzawszy, że uciekali Syryjczycy, uciekli i oni przed Abisaim, bratem jego, i uszli do miasta; a Joab wrócił się do Jeruzalemu.'),
+(1703424,59,13,19,16,'A tak widząc Syryjczycy, iż byli porażeni od Izraela, wyprawili posłów, i wywiedli Syryjczyków, którzy byli za rzeką, a Sobach, hetman wojska Hadarezerowego, prowadził ich.'),
+(1703425,59,13,19,17,'I oznajmiono to Dawidowi, który zebrawszy wszystkiego Izraela przeprawił się przez Jordan, a przyciągnąwszy do nich uszykował wojsko przeciwko nim; a gdy uszykował wojsko Dawid przeciwko Syryjczykom ku bitwie, zwiedli z nim bitwę.'),
+(1703426,59,13,19,18,'Tedy uciekli Syryjczycy przed Izraelem, i poraził Dawid z Syryjczyków siedm tysięcy wozów, i czterdzieści tysięcy mężów pieszych, i Sobacha, hetmana wojska onego, zabił.'),
+(1703427,59,13,19,19,'Przetoż gdy ujrzeli słudzy Hadarezerowi, iż byli porażeni od Izraela, uczynili pokój z Dawidem, i służyli mu. I nie chcieli napotem Syryjczycy dawać pomocy synom Ammonowym.'),
 (1703428,59,14,20,1,'I stało się po roku tego czasu, gdy królowie zwykli wyjeżdżać na wojnę, iż wywiódł Joab co mężniejsze rycerstwo, i pustoszył ziemię synów Ammonowych, a przyciągnąwszy obległ Rabbę; (lecz Dawid zostawał w Jeruzalemie) i dobył Joab Rabby, i zburzył ją.'),
 (1703429,59,14,20,2,'I wziął Dawid koronę króla ich z głowy jego, a znalazł w niej talent złota, i kamienie bardzo drogie. I włożono ją na głowę Dawidową, i wywiózł łupów z miasta bardzo wiele.'),
 (1703430,59,14,20,3,'Lud też, który był w nim, wywiódł, i dał ich potrzeć piłami i wozami żelaznemi, i porąbać siekierami. Takci uczynił Dawid wszystkim miastom synów Ammonowych, i wrócił się Dawid ze wszystkim ludem do Jeruzalemu.'),
@@ -10998,16 +10998,16 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703453,59,14,21,18,'Zatem Anioł Pański rzekł do Gada, aby mówił Dawidowi, żeby szedł i zbudował ołtarz Panu na bojewisku Ornana Jebuzejczyka.'),
 (1703454,59,14,21,19,'A tak szedł Dawid według słowa Gadowego, które mówił imieniem Pańskiem.'),
 (1703455,59,14,21,20,'Tedy obejrzawszy się Ornan ujrzał onego Anioła; a czterej synowie jego, którzy byli z nim, skryli się; a Ornan młócił pszenicę.'),
-(1703456,59,14,21,21,'Wtem przyszedł Dawid do Ornana; a spojrzawszy Ornan obaczył Dawida, i wyszedłszy z bojewiska, pokłonił się Dawidowi twarzą do ziemi.'),
-(1703457,59,14,21,22,'I rzekł Dawid do Ornana: Daj mi plac tego bojewiska, abym zbudował na nim ołtarz Panu; za słuszne pieniądze spuść mi je, a będzie odwrócona ta plaga od ludu.'),
-(1703458,59,14,21,23,'I rzekł Ornan do Dawida: Weźmij je sobie, a niech uczyni król, pan mój, co mu się dobrego widzi; otoć przydaję i woły na całopalenia, i wóz na drwa, i pszenicę na ofiarę śniedną: toć to wszystko daję.'),
-(1703459,59,14,21,24,'I rzekł król Dawid do Ornana: Nie tak, ale raczej kupię za słuszne pieniądze; bo nie wezmę co twego jest, ani będę ofiarował Panu całopalenia darowanego.'),
-(1703460,59,14,21,25,'A tak Dawid dał Ornanowi za on plac sześć syklów złota dobrej wagi.'),
-(1703461,59,14,21,26,'I zbudował tam Dawid ołtarz Panu, a ofiarował całopalenia i ofiary spokojne, i wzywał Pana, który go wysłuchał, spuściwszy ogień z nieba na ołtarz całopalenia.'),
-(1703462,59,14,21,27,'I rzekł Pan do Anioła, aby obrócił miecz swój w pochwy swoje.'),
-(1703463,59,14,21,28,'Onego czasu widząc Dawid, iż go wysłuchał Pan na bojewisku Ornana Jebuzejczyka, ofiarował tam ofiary.'),
-(1703464,59,14,21,29,'Albowiem przybytek Pański, który uczynił Mojżesz na puszczy, i ołtarz całopalenia, naonczas był na wyżynie w Gabaonie.'),
-(1703465,59,14,21,30,'A nie mógł Dawid iść do niego, aby się radził Boga; bo przestraszony był mieczem Anioła Pańskiego.'),
+(1703456,59,13,21,21,'Wtem przyszedł Dawid do Ornana; a spojrzawszy Ornan obaczył Dawida, i wyszedłszy z bojewiska, pokłonił się Dawidowi twarzą do ziemi.'),
+(1703457,59,13,21,22,'I rzekł Dawid do Ornana: Daj mi plac tego bojewiska, abym zbudował na nim ołtarz Panu; za słuszne pieniądze spuść mi je, a będzie odwrócona ta plaga od ludu.'),
+(1703458,59,13,21,23,'I rzekł Ornan do Dawida: Weźmij je sobie, a niech uczyni król, pan mój, co mu się dobrego widzi; otoć przydaję i woły na całopalenia, i wóz na drwa, i pszenicę na ofiarę śniedną: toć to wszystko daję.'),
+(1703459,59,13,21,24,'I rzekł król Dawid do Ornana: Nie tak, ale raczej kupię za słuszne pieniądze; bo nie wezmę co twego jest, ani będę ofiarował Panu całopalenia darowanego.'),
+(1703460,59,13,21,25,'A tak Dawid dał Ornanowi za on plac sześć syklów złota dobrej wagi.'),
+(1703461,59,13,21,26,'I zbudował tam Dawid ołtarz Panu, a ofiarował całopalenia i ofiary spokojne, i wzywał Pana, który go wysłuchał, spuściwszy ogień z nieba na ołtarz całopalenia.'),
+(1703462,59,13,21,27,'I rzekł Pan do Anioła, aby obrócił miecz swój w pochwy swoje.'),
+(1703463,59,13,21,28,'Onego czasu widząc Dawid, iż go wysłuchał Pan na bojewisku Ornana Jebuzejczyka, ofiarował tam ofiary.'),
+(1703464,59,13,21,29,'Albowiem przybytek Pański, który uczynił Mojżesz na puszczy, i ołtarz całopalenia, naonczas był na wyżynie w Gabaonie.'),
+(1703465,59,13,21,30,'A nie mógł Dawid iść do niego, aby się radził Boga; bo przestraszony był mieczem Anioła Pańskiego.'),
 (1703466,59,14,22,1,'I rzekł Dawid: Toć jest miejsce domu Pana Boga, i to ołtarz na całopalenie Izraelowi.'),
 (1703467,59,14,22,2,'Przetoż rozkazał Dawid, aby zgromadzono cudzoziemców, którzy byli w ziemi Izraelskiej; i postanowił z nich kamienników, aby ciosali kamienie czworograniaste na budowanie domu Bożego.'),
 (1703468,59,14,22,3,'Żelaza taż bardzo wiele na gwoździe, i na drzwi w bramach, i na spajanie nagotował Dawid, i miedzi wagę niezliczoną.'),
@@ -11021,13 +11021,13 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703475,59,14,22,10,'On zbuduje dom imieniowi memu; on mi będzie za syna, a ja mu będę za ojca, i utwierdzę stolicę królestwa jego nad Izraelem aż na wieki.'),
 (1703476,59,14,22,11,'Przetoż Pan będzie z tobą, synu mój! I będzieć się szczęściło, i zbudujesz dom Pana, Boga twego, jako mówił o tobie.'),
 (1703477,59,14,22,12,'Wszakże niech ci da Pan roztropność, i zmysł, a niech cię postanowi nad Izraelem, abyś strzegł zakonu Pana Boga twego.'),
-(1703478,59,14,22,13,'Tedy szczęśliwym będziesz, jeźli strzedz i czynić będziesz przykazania i sądy, które rozkazał Pan przez Mojżesza Izraelowi. Zmacniajże się, a bądź mężem, nie bój się ani się lękaj.'),
-(1703479,59,14,22,14,'A otom ja w utrapieniu mojem nagotował na dom Pański złota sto tysięcy talentów, i srebra tysiąc tysięcy talentów do tego miedzi i żelaza bez wagi, bo tego wiele jest: drzewa także, i kamienia nagotowałem, a ty do tego przyczynisz.'),
-(1703480,59,14,22,15,'Masz też u siebie wiele rzemieślników, kamiennikówi i murarzy, i cieśli, i wszelkich biegłych w każdem rzemieśle.'),
-(1703481,59,14,22,16,'Złota, srebra, i miedzi, i żelaza niemasz liczby; wstańże a czyń, a Pan będzie z tobą.'),
-(1703482,59,14,22,17,'I przykazał Dawid wszystkim książętom Izraelakim, aby pomagali Salomonowi synowi jego;'),
-(1703483,59,14,22,18,'Mówiąc: Izali Pan Bóg wasz nie jest z wami, który wam dał odpocznienie zewsząd? Bo dał w rękę moję obywateli tej ziemi, i poddane jest ta ziemia Panu i ludowi jego.'),
-(1703484,59,14,22,19,'Teraz tedy oddajcie serce swe i duszę swoję, abyście szukali Pana, Boga waszego; i wstańcie, a budujcie świątnicę Panu Bogu, żebyście tam wnieśżli skrzynię przymierza Pańskiego, i naczynia święte Boże, do domu, który będzie zbudowany imieniowi Pańskiemu.'),
+(1703478,59,13,22,13,'Tedy szczęśliwym będziesz, jeźli strzedz i czynić będziesz przykazania i sądy, które rozkazał Pan przez Mojżesza Izraelowi. Zmacniajże się, a bądź mężem, nie bój się ani się lękaj.'),
+(1703479,59,13,22,14,'A otom ja w utrapieniu mojem nagotował na dom Pański złota sto tysięcy talentów, i srebra tysiąc tysięcy talentów do tego miedzi i żelaza bez wagi, bo tego wiele jest: drzewa także, i kamienia nagotowałem, a ty do tego przyczynisz.'),
+(1703480,59,13,22,15,'Masz też u siebie wiele rzemieślników, kamiennikówi i murarzy, i cieśli, i wszelkich biegłych w każdem rzemieśle.'),
+(1703481,59,13,22,16,'Złota, srebra, i miedzi, i żelaza niemasz liczby; wstańże a czyń, a Pan będzie z tobą.'),
+(1703482,59,13,22,17,'I przykazał Dawid wszystkim książętom Izraelakim, aby pomagali Salomonowi synowi jego;'),
+(1703483,59,13,22,18,'Mówiąc: Izali Pan Bóg wasz nie jest z wami, który wam dał odpocznienie zewsząd? Bo dał w rękę moję obywateli tej ziemi, i poddane jest ta ziemia Panu i ludowi jego.'),
+(1703484,59,13,22,19,'Teraz tedy oddajcie serce swe i duszę swoję, abyście szukali Pana, Boga waszego; i wstańcie, a budujcie świątnicę Panu Bogu, żebyście tam wnieśżli skrzynię przymierza Pańskiego, i naczynia święte Boże, do domu, który będzie zbudowany imieniowi Pańskiemu.'),
 (1703485,59,14,23,1,'A tak Dawid będąc stary i pełen dni, postanowił królem Salomona, syna swego nad Izraelem.'),
 (1703486,59,14,23,2,'I zgromadził wszystkich książąt Izraelskich, i kapłanów, i Lewitów;'),
 (1703487,59,14,23,3,'A policzono Lewitów od trzydziestu lat i wyżej; i był poczet ich według głów ich osób trzydzieści i ośm tysięcy.'),
@@ -11049,17 +11049,17 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703503,59,14,23,19,'Synowie Hebronowi: Jeryjasz pierwszy, Amaryjasz wtóry, Jehazyjel trzeci, a Jekmaan czwarty.'),
 (1703504,59,14,23,20,'Synowie Husyjelowi: Micha pierwszy, a Jesyjasz wtóry.'),
 (1703505,59,14,23,21,'Synowie Merarego: Mahelin i Musy; a synowie Mahelego: Eleazar i Cys.'),
-(1703506,59,14,23,22,'I umarł Eleazar, a nie miał synów, tylko córki, które pojmowali synowie Cysowi, bracia ich.'),
-(1703507,59,14,23,23,'Synowie Musy: Maheli, i Eder, i Jerymot, trzej.'),
-(1703508,59,14,23,24,'Cić są synowie Lewiego według domów ojców swych, przedniejsi domów ojcowskich, którzy policzeni byli według pocztu imion i osób swych z osobna, którzy odprawowali prace usługiwania w domu Pańskim od dwudziestu lat i wyżej.'),
-(1703509,59,14,23,25,'Albowiem rzekł Dawid: Dał odpocznienie Pan, Bóg Izraelski, ludowi swemu, i będzie mieszkał w Jeruzalemie aż na wieki.'),
-(1703510,59,14,23,26,'Do tego i Lewitowie nie będą więcej nosić przybytku i wszystkiego naczynia jego ku posługiwaniu jego;'),
-(1703511,59,14,23,27,'Ale według postanowienia Dawidowego ostatniego, byli policzeni synowie Lewiego od dwudziestu lat i wyżej;'),
-(1703512,59,14,23,28,'Aby zostawali pod ręką synów Aaronowych ku usłudze domu Pańskiego w przysionkach i w gmachach, i ku oczyszczaniu wszelkich rzeczy poświęconych, i ku pracy około usługi domu Bożego;'),
-(1703513,59,14,23,29,'I około chleba pokładnego, i około mąki na ofiarę, i około placków niekwaszonych, i około panewek, i około rzeczy smażonych, i około wszelkiej miary i odmierzania;'),
-(1703514,59,14,23,30,'A iżby stali na każdy poranek ku wysławianiu, i ku chwaleniu Pana, także i w wieczór;'),
-(1703515,59,14,23,31,'Nadto, przy każdem ofiarowaniu całopalenia Panu w sabaty, na nowiu miesiąca, i w uroczyste święta, według liczby i porządku ich ustawicznie przed Panem;'),
-(1703516,59,14,23,32,'A tak aby pilnowali straży namiotu zgromadzenia, i straży świątnicy, i straży synów Aaronowych, braci swych, w usłudze domu Pańskiego.'),
+(1703506,59,13,23,22,'I umarł Eleazar, a nie miał synów, tylko córki, które pojmowali synowie Cysowi, bracia ich.'),
+(1703507,59,13,23,23,'Synowie Musy: Maheli, i Eder, i Jerymot, trzej.'),
+(1703508,59,13,23,24,'Cić są synowie Lewiego według domów ojców swych, przedniejsi domów ojcowskich, którzy policzeni byli według pocztu imion i osób swych z osobna, którzy odprawowali prace usługiwania w domu Pańskim od dwudziestu lat i wyżej.'),
+(1703509,59,13,23,25,'Albowiem rzekł Dawid: Dał odpocznienie Pan, Bóg Izraelski, ludowi swemu, i będzie mieszkał w Jeruzalemie aż na wieki.'),
+(1703510,59,13,23,26,'Do tego i Lewitowie nie będą więcej nosić przybytku i wszystkiego naczynia jego ku posługiwaniu jego;'),
+(1703511,59,13,23,27,'Ale według postanowienia Dawidowego ostatniego, byli policzeni synowie Lewiego od dwudziestu lat i wyżej;'),
+(1703512,59,13,23,28,'Aby zostawali pod ręką synów Aaronowych ku usłudze domu Pańskiego w przysionkach i w gmachach, i ku oczyszczaniu wszelkich rzeczy poświęconych, i ku pracy około usługi domu Bożego;'),
+(1703513,59,13,23,29,'I około chleba pokładnego, i około mąki na ofiarę, i około placków niekwaszonych, i około panewek, i około rzeczy smażonych, i około wszelkiej miary i odmierzania;'),
+(1703514,59,13,23,30,'A iżby stali na każdy poranek ku wysławianiu, i ku chwaleniu Pana, także i w wieczór;'),
+(1703515,59,13,23,31,'Nadto, przy każdem ofiarowaniu całopalenia Panu w sabaty, na nowiu miesiąca, i w uroczyste święta, według liczby i porządku ich ustawicznie przed Panem;'),
+(1703516,59,13,23,32,'A tak aby pilnowali straży namiotu zgromadzenia, i straży świątnicy, i straży synów Aaronowych, braci swych, w usłudze domu Pańskiego.'),
 (1703517,59,14,24,1,'A synowie Aaronowi tym sposobem rozdzieleni byli: Synowie Aaronowi byli Nedab i Abiju, Eleazar i Itamar;'),
 (1703518,59,14,24,2,'Ale iż Nadab i Abiju umarli przed obliczem ojca swego, a synów nie mieli: przetoż odprawowali urząd kapłański Eleazar i Itamar.'),
 (1703519,59,14,24,3,'I podzielił ich Dawid, to jest Sadoka z synów Eleazarowych, i Achimelecha z synów Itamarrowych, według urzędu ich w usługach ich.'),
@@ -11087,10 +11087,10 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703541,59,14,24,25,'Brat Michasowy Jesyjasz; z synów Jesyjaszowych Zacharyjasz.'),
 (1703542,59,14,24,26,'Synowie Merarego: Maheli i Musy: synowie Jahasyjaszowi Beno.'),
 (1703543,59,14,24,27,'Sunowie Merarego z Jahasyjasza: Beno, i Soam, i Zachur, i Hybry.'),
-(1703544,59,14,24,28,'Z Mahalego Eleazar, który nie miał synów.'),
-(1703545,59,14,24,29,'Z Cysa, synowie Cysowi Jerahmeel.'),
-(1703546,59,14,24,30,'A synowie Musy: Maheli i Eder, i Jerymot. Cić byli synowie Lewitów według domów ojców ich.'),
-(1703547,59,14,24,31,'I ci też miotali losy naprzeciwko braci swoich, synom Aaronowym, przed Dawidem królem, i Sadokiem, i Achimelechem, i przedniejszymi domów ojcowskich, z kapłanów i Lewitów, z domów ojcowskich, każdy przedniejszy przeciwko bratu swemu młodszemu.'),
+(1703544,59,13,24,28,'Z Mahalego Eleazar, który nie miał synów.'),
+(1703545,59,13,24,29,'Z Cysa, synowie Cysowi Jerahmeel.'),
+(1703546,59,13,24,30,'A synowie Musy: Maheli i Eder, i Jerymot. Cić byli synowie Lewitów według domów ojców ich.'),
+(1703547,59,13,24,31,'I ci też miotali losy naprzeciwko braci swoich, synom Aaronowym, przed Dawidem królem, i Sadokiem, i Achimelechem, i przedniejszymi domów ojcowskich, z kapłanów i Lewitów, z domów ojcowskich, każdy przedniejszy przeciwko bratu swemu młodszemu.'),
 (1703548,59,14,25,1,'I odłączył Dawid i hetmani wojska na posługiwanie synów Asafowych i Hemanowych, i Jedytunowych, którzy prorokowali przy cytrach, i przy harfach, i przy cymbałach. A była liczba ich, to jest mążów pracujących w usłudze swej:'),
 (1703549,59,14,25,2,'Z synów Asafowych: Zachur, i Józef, i Natanijasz, i Asarela. Synowie Asafowi byli pod ręką Asafową, który prorokował na rozkazanie królewskie.'),
 (1703550,59,14,25,3,'Z Jedytuna: Synowie Jedytunowi: Godolijasz, i Zery, i Jesajasz, Hasabijasz, i Matytyjasz, i Symej, sześć, pod ręką ojca ich Jedytuna, który prorokował przy harfie, wyznawając i chwaląc Pana.'),
@@ -11119,9 +11119,9 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703573,59,14,25,26,'Dziewiętnasty na Mallotego, na synów jego i na braci jego dwanaście.'),
 (1703574,59,14,25,27,'Dwudziesty na Elijata, na synów jego i na braci jego dwanaście.'),
 (1703575,59,14,25,28,'Dwudziesty i pierwszy na Hotyra, na synów jego i na braci jego dwanaście.'),
-(1703576,59,14,25,29,'Dwudziesty i wtóry na Gieddaltego, na synów jego i na braci jego dwanaście.'),
-(1703577,59,14,25,30,'Dwudziesty i trzeci na Machazyjota, na synów jego i na braci jego dwanaście.'),
-(1703578,59,14,25,31,'Dwudziesty i czwarty na Romantyjesera, na synów jego i na braci jego dwanaście.'),
+(1703576,59,13,25,29,'Dwudziesty i wtóry na Gieddaltego, na synów jego i na braci jego dwanaście.'),
+(1703577,59,13,25,30,'Dwudziesty i trzeci na Machazyjota, na synów jego i na braci jego dwanaście.'),
+(1703578,59,13,25,31,'Dwudziesty i czwarty na Romantyjesera, na synów jego i na braci jego dwanaście.'),
 (1703579,59,14,26,1,'Roździały zaś odźwiernych były z Korejczyków: Meselemijasz, syn Korego, z synów Asafowych.'),
 (1703580,59,14,26,2,'A z Meselemijaszowych synów: Zacharyjasz pierworodny, Jadyjael wtóry, Zabadyjasz trzeci, Jatnijel czwarty.'),
 (1703581,59,14,26,3,'Elam piąty, Jachanan szósty, a Elienaj siódmy.'),
@@ -11145,15 +11145,15 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703599,59,14,26,21,'Synowie Laadanowi, którzy byli z synów Giersonickich: z Laadana Giersończyka przedniejsi w domach ojcowskich, Jehyjel.'),
 (1703600,59,14,26,22,'A synowie Jehyjlowi byli Zetam, i Joel, brat jego; ci byli nad skarbami domu Pańskiego.'),
 (1703601,59,14,26,23,'Z Amramczyków, i z Izaarczyków, z Hebrończyków, i Hysyjelczyków.'),
-(1703602,59,14,26,24,'Był Sebuel, syn Giersona, syna Mojżeszowego, przełożony nad skarbami.'),
-(1703603,59,14,26,25,'Ale bracia jego z Eleazara byli Rechabijasz syn jego, i Jesajasz syn jego, i Joram syn jego, i Zychry syn jego, i Salomit syn jego.'),
-(1703604,59,14,26,26,'Ten Salomit i bracia jego byli na wszystkiemi skarbami rzeczy poświęconych, które był poświęcił Dawid król, i przedniejsi z domów ojcowskich, i półkownicy, i rotmistrze, i hetmani wojska.'),
-(1703605,59,14,26,27,'Bo z wojen i z łupów poświęcali na poprawę domu Pańskiego;'),
-(1703606,59,14,26,28,'I wszystko, co był poświęcił Samuel widzący, i Saul, syn Cysowy, i Abner, syn Nera, i Joab, syn Sarwii, i ktokolwiek co poświęcał, oddawał do rąk Salomitowych i braci jego.'),
-(1703607,59,14,26,29,'Z Izaarytów: Kienanijasz i synowie jego nad robotą zewnętrzną w Izraelu, byli za urzędników i za sędziów.'),
-(1703608,59,14,26,30,'Z Hebrończyków: Hasabijasz i braci jego, mężów dużych, było tysiąc i siedm set przełożonych nad Izraelem za Jordanem na zachód słońca, w każdej robocie Pańskiej i w posłudze królewskiej.'),
-(1703609,59,14,26,31,'A z Hebrończyków był Jeryjasz przedniejszy nad Hebrończykami według narodów ich i domów ojcowskich. Bo roku czterdziestego królestwa Dawidowego szukano i znaleziono między nimi mężów bardzo mocnych w Jazer Galaadskiem.'),
-(1703610,59,14,26,32,'A braci jego, mężów godnych, było dwa tysiące i siedm set przedniejszych w domach ojcowskich. I postanowił ich Dawid król nad Rubeńczykami, i nad Gadczykami, i nad połową pokolenia Manasesowego, nad wszystkiemi sprawami Bożemi i sprawami królewskiemi.'),
+(1703602,59,13,26,24,'Był Sebuel, syn Giersona, syna Mojżeszowego, przełożony nad skarbami.'),
+(1703603,59,13,26,25,'Ale bracia jego z Eleazara byli Rechabijasz syn jego, i Jesajasz syn jego, i Joram syn jego, i Zychry syn jego, i Salomit syn jego.'),
+(1703604,59,13,26,26,'Ten Salomit i bracia jego byli na wszystkiemi skarbami rzeczy poświęconych, które był poświęcił Dawid król, i przedniejsi z domów ojcowskich, i półkownicy, i rotmistrze, i hetmani wojska.'),
+(1703605,59,13,26,27,'Bo z wojen i z łupów poświęcali na poprawę domu Pańskiego;'),
+(1703606,59,13,26,28,'I wszystko, co był poświęcił Samuel widzący, i Saul, syn Cysowy, i Abner, syn Nera, i Joab, syn Sarwii, i ktokolwiek co poświęcał, oddawał do rąk Salomitowych i braci jego.'),
+(1703607,59,13,26,29,'Z Izaarytów: Kienanijasz i synowie jego nad robotą zewnętrzną w Izraelu, byli za urzędników i za sędziów.'),
+(1703608,59,13,26,30,'Z Hebrończyków: Hasabijasz i braci jego, mężów dużych, było tysiąc i siedm set przełożonych nad Izraelem za Jordanem na zachód słońca, w każdej robocie Pańskiej i w posłudze królewskiej.'),
+(1703609,59,13,26,31,'A z Hebrończyków był Jeryjasz przedniejszy nad Hebrończykami według narodów ich i domów ojcowskich. Bo roku czterdziestego królestwa Dawidowego szukano i znaleziono między nimi mężów bardzo mocnych w Jazer Galaadskiem.'),
+(1703610,59,13,26,32,'A braci jego, mężów godnych, było dwa tysiące i siedm set przedniejszych w domach ojcowskich. I postanowił ich Dawid król nad Rubeńczykami, i nad Gadczykami, i nad połową pokolenia Manasesowego, nad wszystkiemi sprawami Bożemi i sprawami królewskiemi.'),
 (1703611,59,14,27,1,'A synów Izraelskich według liczby ich, przedniejszych w domach ojcowskich, i półkowników, i rotmistrzów, i przełożonych nad tymi, którzy służyli królowi we wszelkiej potrzebie, w podziałach swoich, przychodzących i odchodzących na każdy miesiąc przez wszystkie miesiące w roku; w każdym podziale było dwadzieścia i cztery tysiące.'),
 (1703612,59,14,27,2,'Nad hufem pierwszego miesiąca był Jasobeam, syn Sabdyjelowy, a w podziele jego było dwadzieścia i cztery tysiące.'),
 (1703613,59,14,27,3,'Ten był z synów Faresowych przedniejszym nad wszystkiemi przełożonymi w wojsku miesiąca pierwszego.'),
@@ -11163,31 +11163,31 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703617,59,14,27,7,'Czwarty czwartego miesiąca był Asael, brat Joabowy, a po nim Zabadyjasz, syn jego, a w podziale jego dwadzieścia i cztery tysiące.'),
 (1703618,59,14,27,8,'Piąty miesiąca piątego był przełożonym Samut Jezrahytczyk, a w podziale jego dwadzieścia i cztery tysiące.'),
 (1703619,59,14,27,9,'Szósty miesiąca szóstego był Hyra, syn Ikkiessa Tekuitczyka, a w podziale jego dwadzieścia i cztery tysiące.'),
-(1703620,59,14,27,10,'Siódmy miesiąca siódmego był Heles Felonitczyk z synów Efraimowych, a w podziale jego dwadzieścia i cztery tysiące.'),
-(1703621,59,14,27,11,'Osmy miesiąca ósmego był Sobochaj Husatczyk z Zarchejczyków, a w podziale jego dwadzieścia i cztery tysiące.'),
-(1703622,59,14,27,12,'Dziewiąty miesiąca dziewiątego był Abijezer Anatotczyk z synów Jemini, a w podziale jego dwadzieścia i cztery tysiące.'),
-(1703623,59,14,27,13,'Dziesiąty miesiąca dziesiątego był Mahary Netofatczyk z Zarchejczyków, a w podziale jego dwadzieścia i cztery tysiące.'),
-(1703624,59,14,27,14,'Jedenasty miesiąca jedenastego był Banajas Faratońszyk z synów Efraimowych, a w podziale jego dwadzieścia i cztery tysiące.'),
-(1703625,59,14,27,15,'Dwunasty miesiąca dwunastego był Haldaj Netofatczyk z Otonijela, a w podziale jego dwadzieścia i cztery tysiące.'),
-(1703626,59,14,27,16,'Nadto nad pokoleniem Izraelskiem byli: Nad Rubeńczykami był książęciem Elijezer, syn Zychrego; nad Symeończykami Sefatyjasz, syn Maachowy;'),
-(1703627,59,14,27,17,'Nad pokoleniem Lewiego Chasabijasz, syn Chemuelowy; nad Aaronowem Sadok;'),
-(1703628,59,14,27,18,'Nad Judowem Elihu z braci Dawidowych; nad Isascharowem Amry, syn Michaelowy;'),
-(1703629,59,14,27,19,'Nad Zabulonowem Jesmajasz, syn Abdyjaszowy; nad Neftalimowem Jerymot, syn Asryjelowy;'),
-(1703630,59,14,27,20,'Nad synami Efraimowymi Hosejasz, syn Azazyjaszowy; nad połową pokolenia Manasesowego Joel, syn Fadajaszowy;'),
-(1703631,59,14,27,21,'Nad drugą połową pokolenia Manasesowego w Galaadzie Iddo, syn Zacharyjaszowy; nad Benjaminowem Jaasyjel, syn Abnerowy.'),
-(1703632,59,14,27,22,'Nad Danowem Azraeel, syn Jerohamowy. Cić są książęta pokoleń Izraelskich.'),
-(1703633,59,14,27,23,'A nie włożył Dawid w liczbę ich żadnego, co miał dwadzieścia lat i niżej; albowiem Pan był powiedział, iż miał rozmnożyć Izraela jako gwiazdy niebieskie.'),
-(1703634,59,14,27,24,'A Joab, syn Sarwii, począł był liczyć, ale nie dokończył, dlatego że był gniew przypadł na Izraela. I nie weszła ta liczba w liczbę kronik o sprawach króla Dawida.'),
-(1703635,59,14,27,25,'A nad skarbami królewskiemi był Asmawet, syn Abdyjelowy; a nad dochodami z pól, z miast, i ze wsi i z zamków był Jonatan, syn Uzyjaszowy;'),
-(1703636,59,14,27,26,'A nad oraczami, którzy uprawiali ziemię, był Ezer, syn Chalubowy.'),
-(1703637,59,14,27,27,'A nad winnicami był Semejasz Ramatczyk; a nad urodzajami winnic i nad piwnicami winnemi Zabdyjasz Zyfmejczyk.'),
-(1703638,59,14,27,28,'A nad oliwnicami, i nad drzewami figowemi, które są w polach, był Balanan Giedertczyk, a nad piwnicami oliwnemi Joas.'),
-(1703639,59,14,27,29,'A nad bydłem, które paszono w Saron, Sytraj Saronitczyk; a nad bydłem po dolinach Safat, syn Adlajego.'),
-(1703640,59,14,27,30,'A nad wielbłądami był Obil Ismaelitczyk, a nad oślicami był Jechdejasz Merończyk.'),
-(1703641,59,14,27,31,'A nad drobnem bydłem Jazys Agiertczyk. Cić wszysct byli przełożonymi nad majętnościami króla Dawida.'),
-(1703642,59,14,27,32,'Ale Jonatan, stryj Dawidowy, był radcą, mąż mądry, i nauczony; ten, i Jehijel, syn Chachmonowy, był z synami królewskimi.'),
-(1703643,59,14,27,33,'Achitofel też był radcą królewskim, a Chusaj Archytczyk przyjacielem królewsskim.'),
-(1703644,59,14,27,34,'A po Achitofelu był Jojada, syn Banajasowy, i Abujatar. A Joab był hetmanem wojska królewskiego.'),
+(1703620,59,13,27,10,'Siódmy miesiąca siódmego był Heles Felonitczyk z synów Efraimowych, a w podziale jego dwadzieścia i cztery tysiące.'),
+(1703621,59,13,27,11,'Osmy miesiąca ósmego był Sobochaj Husatczyk z Zarchejczyków, a w podziale jego dwadzieścia i cztery tysiące.'),
+(1703622,59,13,27,12,'Dziewiąty miesiąca dziewiątego był Abijezer Anatotczyk z synów Jemini, a w podziale jego dwadzieścia i cztery tysiące.'),
+(1703623,59,13,27,13,'Dziesiąty miesiąca dziesiątego był Mahary Netofatczyk z Zarchejczyków, a w podziale jego dwadzieścia i cztery tysiące.'),
+(1703624,59,13,27,14,'Jedenasty miesiąca jedenastego był Banajas Faratońszyk z synów Efraimowych, a w podziale jego dwadzieścia i cztery tysiące.'),
+(1703625,59,13,27,15,'Dwunasty miesiąca dwunastego był Haldaj Netofatczyk z Otonijela, a w podziale jego dwadzieścia i cztery tysiące.'),
+(1703626,59,13,27,16,'Nadto nad pokoleniem Izraelskiem byli: Nad Rubeńczykami był książęciem Elijezer, syn Zychrego; nad Symeończykami Sefatyjasz, syn Maachowy;'),
+(1703627,59,13,27,17,'Nad pokoleniem Lewiego Chasabijasz, syn Chemuelowy; nad Aaronowem Sadok;'),
+(1703628,59,13,27,18,'Nad Judowem Elihu z braci Dawidowych; nad Isascharowem Amry, syn Michaelowy;'),
+(1703629,59,13,27,19,'Nad Zabulonowem Jesmajasz, syn Abdyjaszowy; nad Neftalimowem Jerymot, syn Asryjelowy;'),
+(1703630,59,13,27,20,'Nad synami Efraimowymi Hosejasz, syn Azazyjaszowy; nad połową pokolenia Manasesowego Joel, syn Fadajaszowy;'),
+(1703631,59,13,27,21,'Nad drugą połową pokolenia Manasesowego w Galaadzie Iddo, syn Zacharyjaszowy; nad Benjaminowem Jaasyjel, syn Abnerowy.'),
+(1703632,59,13,27,22,'Nad Danowem Azraeel, syn Jerohamowy. Cić są książęta pokoleń Izraelskich.'),
+(1703633,59,13,27,23,'A nie włożył Dawid w liczbę ich żadnego, co miał dwadzieścia lat i niżej; albowiem Pan był powiedział, iż miał rozmnożyć Izraela jako gwiazdy niebieskie.'),
+(1703634,59,13,27,24,'A Joab, syn Sarwii, począł był liczyć, ale nie dokończył, dlatego że był gniew przypadł na Izraela. I nie weszła ta liczba w liczbę kronik o sprawach króla Dawida.'),
+(1703635,59,13,27,25,'A nad skarbami królewskiemi był Asmawet, syn Abdyjelowy; a nad dochodami z pól, z miast, i ze wsi i z zamków był Jonatan, syn Uzyjaszowy;'),
+(1703636,59,13,27,26,'A nad oraczami, którzy uprawiali ziemię, był Ezer, syn Chalubowy.'),
+(1703637,59,13,27,27,'A nad winnicami był Semejasz Ramatczyk; a nad urodzajami winnic i nad piwnicami winnemi Zabdyjasz Zyfmejczyk.'),
+(1703638,59,13,27,28,'A nad oliwnicami, i nad drzewami figowemi, które są w polach, był Balanan Giedertczyk, a nad piwnicami oliwnemi Joas.'),
+(1703639,59,13,27,29,'A nad bydłem, które paszono w Saron, Sytraj Saronitczyk; a nad bydłem po dolinach Safat, syn Adlajego.'),
+(1703640,59,13,27,30,'A nad wielbłądami był Obil Ismaelitczyk, a nad oślicami był Jechdejasz Merończyk.'),
+(1703641,59,13,27,31,'A nad drobnem bydłem Jazys Agiertczyk. Cić wszysct byli przełożonymi nad majętnościami króla Dawida.'),
+(1703642,59,13,27,32,'Ale Jonatan, stryj Dawidowy, był radcą, mąż mądry, i nauczony; ten, i Jehijel, syn Chachmonowy, był z synami królewskimi.'),
+(1703643,59,13,27,33,'Achitofel też był radcą królewskim, a Chusaj Archytczyk przyjacielem królewsskim.'),
+(1703644,59,13,27,34,'A po Achitofelu był Jojada, syn Banajasowy, i Abujatar. A Joab był hetmanem wojska królewskiego.'),
 (1703645,59,14,28,1,'Tedy zgromadził Dawid wszystkich książęt Izraelskich, i przedniejszych z każdego pokolenia, i przełożonych nad hyfcami, którzy służyli królowi, i półkowników, i rotmistrzów, i przełożonych nad wszystką majętnością i osiadłością królewską; synów też swoich z komornikami, i z innymi możnymi, i ze wszystkim ludem rycerskim do Jeruzalemu.'),
 (1703646,59,14,28,2,'A powstawszy król Dawid na nogi swoje, rzekł: Słuchajcie mię, bracia moi, i ludu mój! Jam był umyślił w sercu swem, budować dom, gdzieby odpoczywała skrzynia przymierza Paćskiego, i na podnóżek nóg Boga naszego, i zgotowałem był potrzeby ku budowaniu;'),
 (1703647,59,14,28,3,'Ale Bóg rzekł do mnie: Nie będziesz budował domu imieniowi memu, przeto żeś mąż waleczny, i rozlewałeś krew.'),
@@ -11239,117 +11239,117 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1703693,59,14,29,28,'I umarł w starości dobrej, pełen dni, bogactw i sławy: a królował Salomon, syn jego, miasto niego.'),
 (1703694,59,14,29,29,'A sprawy króla Dawida pierwsze i ostatnie, oto są zapisane w księgach Samuela widzącego, i w księdze Natana proroka, i w skiędze Gada widzącego;'),
 (1703695,59,14,29,30,'Ze wszystkiem królowaniem jego, i możnością jego, i z czasami, które za niego i za Izraela, i za wszystkich królestw ziemskich przeszły.'),
-(1703702,59,14,1,7,'Onejże nocy ukazał się Bóg Salomonowi, i rzekł do niego: Proś czego chcesz, a dam ci.'),
-(1703703,59,14,1,8,'Tedy rzekł Salomon do Boga: Tyś uczynił z Dawidem, ojcem moim, miłosierdzie wielkie, i postanowiłeś mię królem miasto niego.'),
-(1703705,59,14,1,10,'Przetoż daj mi mądrość i umiejętność, abym wychodził i wchodził przed tym ludem: albowiem któż jest, coby mógł sądzić ten lud twój tak wielki.'),
-(1703706,59,14,1,11,'Tedy rzekł Bóg do Salomona: Dlatego, iżeś to miał w sercu swem, a nie prosiłeś o bogactwa, o majętności, i o sławę, aniś prosił o wytracenie tych, co cię nienawidzą, aniś też prosił o długie życie, aleś sobie prosił o mądrość i umiejętność, abyś sądził lud mój, nad którymem cię postanowił królem:'),
-(1703715,59,14,2,3,'Wyprawił też Salomon do Hirama, króla Tyrskiego, mówiąc: Jakoś się obchodził z Dawidem, ojcem moim, posyłając mu drzewo cedrowe, aby zbudował sobie dom do mieszkania, tak się obejdź ze mną.'),
-(1703723,59,14,2,11,'Tedy odpowiedział Hiram, król Tyrski, przez pisanie, które posłał do Salomona: Iż umiłował Pan lud swój, postanowił cię nad nim królem.'),
-(1703724,59,14,2,12,'I przydał Hiram mówiąc: Błogosławiony Pan, Bóg Izraelski, który uczynił niebo i ziemię, który dał Dawidowi królowi syna mądrego, i umiejętnego, rozumnego, i roztropnego, aby budował dom Panu, i pałac królewski dla siebie.'),
-(1703770,59,14,5,1,'A tak dokończona jest wszystka robota, którą sprawił Salomon do domu Pańskiego, i wniósł tam Salomon rzeczy, które był poświęcił Dawid ojciec jego: srebro, i złoto, i wszystkie naczynia włożył do skarbów domu Bożego.'),
-(1703782,59,14,5,13,'I stało się, gdy jednostajnie trąbili, i śpiewali, i wydawali jednaki głos, chwaląc i sławiąc Pana: i gdy podnosili głos na trąbach, i na cymbałach, i na innych instrumentach muzycznych, i chwalili Pana, że dobry, że na wieki miłosierdzie jego, tedy dom on napełniony jest obłokiem, to jest dom Pański.'),
-(1703784,59,14,6,1,'Tedy rzekł Salomon: Pan powiedział, iż mieszkać miał we mgle.'),
-(1703787,59,14,6,4,'I rzekł: Błogosławiony Pan, Bóg Izraelski, który mówił usty swemi do Dawida, ojca mego, i wypełnił to skutecznie, mówiąc:'),
-(1703791,59,14,6,8,'Ale rzekł Pan do Dawida, ojca mego: Aczkolwiekeś był postanowił w sercu swem, zbudować dom imieniowi memu, i dobrześ uczynił, żeś to umyślił w sercu swem:'),
-(1703797,59,14,6,14,'I rzekł: Panie, Boże Izraelski! nie masz tobie podobnego Boga na niebie i na ziemi, który chowasz umowę i miłosierdzie nad sługami twymi, którzy chodzą przed tobą całem sercem swem;'),
-(1703799,59,14,6,16,'Przetoż teraz, o Panie, Boże Izraelski! spełń słudze twemu Dawidowi, ojcu memu, coś mu był powiedział, mówiąc: Nie będzie odjęty mąż z narodu twego przed twarzą moją, aby nie miał siedzieć na stolicy Izraelskiej, jeźli tylko przestrzegać będą syno wie twoi drogi swej chodząc w zakonie moim, jakoś ty chodził przed oblicznością moją.'),
-(1703803,59,14,6,20,'Aby były oczy twoje otworzone nad tym domem we dnie i w nocy; nad tem miejscem, o któremeś powiedział, że tu przebywać będzie imię twoje: abyś wysłuchiwał modlitwę, którą się będzie modlił sługa twój na tem miejscu.'),
-(1703805,59,14,6,22,'Gdyby człowiek zgrzeszył przeciwko bliźniemu swemu, a przywiódłby go do przysięgi, tak żeby przysięgać musiał, a przyszłaby przysięga ona przed ołtarz twój w tym domu:'),
-(1703807,59,14,6,24,'Gdyby też był porażony lud twój Izraelski od nieprzyjaciela, przeto, iż zgrzeszyli przeciwko tobie, a nawróciliby się, wyznawając imię twoje, i modląc się przepraszaliby cię w tym domu:'),
-(1703809,59,14,6,26,'Także gdyby zawarte było niebo, i nie byłoby deszczu, przeto, że zgrzeszyli tobie, a modliliby się na tem miejscu, wyznawając imię twoje, i od grzechu swego odwróciliby się, gdybyś ich utrapił:'),
-(1703811,59,14,6,28,'Byłliby głód na ziemi, byłliby mór, susza, i rdza, szarańcza i chrząszcze; jeźliby go ścisnął nieprzyjaciel jego w ziemi mieszkania jego, albo jakakolwiek plaga, albo jakakolwiek niemoc:'),
-(1703812,59,14,6,29,'Wszelką modlitwę, i wszelką prośbę, którąby czynił którykolwiek człowiek, albo wszystek lud twój Izraelski, poznawszy każdy z nich karanie swoje, i boleść swoję, i podniósłby ręce swe w tym domu:'),
-(1703815,59,14,6,32,'Nadto i cudzoziemiec, który nie jest z ludu twego Iraelskiego, i ten przyjdzieli z ziemi dalekiej dla imienia twego wielkiego, i ręki twej możnej, i dla ramienia twego wyciągnionego; przyjdąli a modlić się będą w tym domu:'),
-(1703817,59,14,6,34,'Gdyby wyszedł lud twój na wojnę przeciwko nieprzyjaciołom swoim, drogą, którąbyś ich posłał, i modlilićby się, obróciwszy się ku temu miastu, któreś obrał, i ku domowi, którym zbudował imieniowi twemu:'),
-(1703820,59,14,6,37,'A upamiętaliby się w sercu swojem w onej ziemi, do której są zaprowadzeni w niewolę, a nawróciwszy się modliliby się w ziemi niewoli swojej, mówiąc: Zgrzeszyliśmy źleśmy uczynili, i niepobożnieśmy się sprawowali;'),
-(1703821,59,14,6,38,'A nawróciliby się do ciebie z całego serca swego, i z całej duszy swej w ziemi niewoli swojej, do której będąc pojmani zaprowadzeni byli, a modliliby się, obróciwszy się ku ziemi swej, którąś dał ojcom ich, i ku miastu, któreś obrał, i ku domowi, którym zbudował imieniowi twemu:'),
-(1703831,59,14,7,6,'Ale kapłani stali w rzędach swych: Lewitowie także z instrumentami muzyki Pańskiej, które był sprawił Dawid król ku chwaleniu Pana, (że na wieki miłosierdzie jego) pieśnią Dawidową, którą im podał. Inni też kapłani trąbili przeciwko nim, a wszyscy Izraelczycy stali.'),
-(1703837,59,14,7,12,'Potem ukazał się Pan Salomonowi w nocy, i rzekł do niego: Wysłuchałem modlitwę twoję, i obrałem to miejsce sobie za dom do ofiary.'),
-(1703839,59,14,7,14,'A jeźliby się upokorzył lud mój, nad którym wzywano imienia mego, a modliłby się, i szukałby twarzy mojej, odwróciwszy się od dróg swoich złych: tedy Ja wysłucham z nieba, i odpuszczę grzech ich, a uzdrowię ziemię ich.'),
-(1703842,59,14,7,17,'A ty będzieszli chodził przede mną, jako chodził Dawid, ojciec twój, a będziesz się sprawował według wszystkiego, com ci przykazał, strzegąc ustaw moich i sądów moich:'),
-(1703843,59,14,7,18,'Tedy utwierdzę stolicę królestwa twego, jakom uczynił umowę z Dawidem, ojcem twoim, mówiąc: Nie będzie odjęty z narodu twego mąż panujący nad Izraelem.'),
-(1703844,59,14,7,19,'A jeźli się wy odwrócicie, a opuścicie ustawy moje, i przykazania moje, którem wam podał, a odszedłszy będziecie służyli bogom cudzym, i będziecie się im kłaniali:'),
-(1703846,59,14,7,21,'Nadto i ten dom, który był sławny, każdemu mimo idącemu będzie na podziw, i rzecze: Przeczże tak uczynił Pan tej ziemi i temu domowi?'),
-(1703847,59,14,7,22,'Tedy odpowiedzą: Przeto, iż opuścili Pana, Boga ojców swoich, który ich wywiódł z ziemi Egipskiej, a chwycili się bogów cudzych, i kłaniali się im, i służyli im, dlategoż przywiódł na nich to wszystko złe.'),
-(1703853,59,14,8,6,'Także Baalat, i wszystkie miasta, w których miał składy Salomon; i wszystkie miasta dla wozów, i miasta dla jezdnych: owa wszystko według upodobania swego, cokolwiek zamyślił budować w Jeruzalemie i na Libanie, i po wszystkiej ziemi panowania sweg o.'),
-(1703854,59,14,8,7,'Wszystek też lud, który był pozostał z Hetejczyków, i Amorejczyków, i Ferezejczyków, i Hewejczyków, i Jebuzejczyków, którzy nie byli z Izraela:'),
-(1703858,59,14,8,11,'Lecz córkę Faraonową przeniósł Salomon z miasta Dawidowego do domu, który jej był zbudował; albowiem mówił: Nie będzie mieszkała żona moja w domu Dawida, króla Izraelskiego, bo święty jest: przeto iż weszła do niego skrzynia Pańska.'),
-(1703870,59,14,9,5,'I rzekła do króla: Prawdziwać to mowa, którąm słyszała w ziemi mojej o sprawach twoich, i o mądrości twojej.'),
-(1703899,59,14,10,3,'Bo posłali i wezwali go. Tedy przyszedł Jeroboam i wszystek Izrael, i rzekli do Roboama, mówiąc:'),
-(1703901,59,14,10,5,'Który im rzekł: Po trzech dniach wróćcie się do mnie. I odszedł lud.'),
-(1703902,59,14,10,6,'Międzytem wszedł król Roboam w radę z starszymi, którzy stawali przed Salomonem, ojcem jego, za żywota jego, mówiąc: Co wy radzicie? Jakąbym miał dać odpowiedź ludowi temu?'),
-(1703903,59,14,10,7,'Którzy mu odpowiedzieli, mówiąc: Jeźli dziś powolny będziesz ludowi temu, a uczynisz im kwoli, i będziesz mówił do nich słowa łagodne, będą sługami twymi po wszystkie dni.'),
-(1703905,59,14,10,9,'I rzekł do nich: Cóż wy radzicie, abyśmy odpowiedzieli ludowi temu, którzy rzekli do mnie, mówiąc: Ulżyj tego jarzma, które włożył ojciec twój na nas?'),
-(1703906,59,14,10,10,'Tedy mu odpowiedzieli oni młodzieńcy, którzy z nim wzrośli, mówiąc: Tak odpowiesz temu ludowi, którzy do ciebie rzekli, mówiąc: Ojciec twój włożył na nas ciężkie jarzmo, ale ty ulżyj go nam. Tak rzeczesz do nich: Najmniejszy palec mój mięższy niż biodra ojca mego.'),
-(1703908,59,14,10,12,'Przyszedł tedy Jeroboam i wszystek lud do Roboama dnia trzeciego, jako był im rozkazał król, mówiąc: Wróćcie się do mnie dnia trzeciego.'),
-(1703910,59,14,10,14,'A rzekł do nich według rady młodzieńców, mówiąc: Ojciec mój obciążył was jarzmem ciężkiem, ale ja przydam do niego; ojciec mój karał was biczykami, ale ja was będę karał korbaczami.'),
-(1703911,59,14,10,15,'I nie usłuchał król ludu: (bo była przyczyna od Boga, aby dosyć uczynił Pan słowu swemu, które był powiedział przez Achyjasza Sylonitczyka do Jeroboama, syna Nabatowego.)'),
-(1703912,59,14,10,16,'Przetoż widząc wszystek Izrael, że ich król nie usłuchał, odpowiedział lud królowi, mówiąc: Cóż mamy za dział w Dawidzie? a co za dziedzictwo w synu Isajowym? Każdy idź do namiotów swych, o Izraelu! a ty Dawidzie! opatrz teraz dom swój. I rozeszli się wszyscy Izraelczycy do namiotów swoich.'),
-(1703917,59,14,11,2,'I stało się słowo Pańskie do Semejasza, męża Bożego, mówiąc:'),
-(1703918,59,14,11,3,'Powiedz Roboamowi, synowi Salomonowemu, królowi Judzkiemu, i wszystkiemu Izraelowi w Judzie i w pokoleniu Benjaminowem, mówiąc:'),
-(1703919,59,14,11,4,'Tak mówi Pan: Nie wychodźcie, ani walczcie z braćmi waszymi, wróćcie się każdy do domu swego; albowiem odemnie stała się ta rzecz. I usłuchali słowa Pańskiego, i wrócili się, a nie ciągnęli przeciw Jeroboamowi.'),
-(1703922,59,14,11,7,'I Betsur, i Soko, i Adullam:'),
-(1703923,59,14,11,8,'I Get, i Maresa, i Zyf:'),
-(1703927,59,14,11,12,'A w każdem mieście złożył tarcze i włócznie, a opatrzył je bardzo mocno: a tak panował nad Judą i Benjaminem.'),
-(1703934,59,14,11,19,'Która mu urodziła synów: Jehusa, i Semaryjasza, i Zaama.'),
-(1703943,59,14,12,5,'Tedy Semejasz prorok przyszedł do Roboama i do książąt Judzkich, którzy się byli zebrali do Jeruzalemu, uciekając przed Sesakiem, i rzekł do nich: Tak mówi Pan: Wyście mię opuścili, dla tegom i Ja was opuścił i podał w ręce Sesakowe.'),
-(1703944,59,14,12,6,'I upokorzyli się książęta Izraelscy, i król, i mówili: Sprawiedliwy jest Pan.'),
-(1703945,59,14,12,7,'A gdy ujrzał Pan iż się upokorzyli, stało się słowo Pańskie do Semejasza, mówiąc: Upokorzyli się, nie wytracę ich; ale im dam wkrótce wybawienie, ani się wyleje zapalczywość moja przeciw Jeruzalemowi przez ręce Sesaka.'),
-(1703958,59,14,13,4,'Tedy stanął Abijasz na wierzchu góry Semeron, która była między górami Efraimskiemi, i rzekł: Słuchajcie mię, Jeroboamie i wszystek Izraelu!'),
-(1703961,59,14,13,7,'I zebrali się do niego synowie lekkomyślni, a ludzie niepobożni, i zmocnili się przeciw Roboamowi, synowi Salomonowemu; a Roboam będąc dziecięciem, i serca lękliwego, nie mógł się im mężnie oprzeć:'),
-(1703972,59,14,13,18,'Przetoż poniżeni są synowie Izraelscy naonczas: a zmocnili się synowie Judzcy, ponieważ spolegali na Panu, Bogu ojców swych.'),
-(1703983,59,14,14,7,'I rzekł do Judy: Pobudujmy te miasta, i otoczmy je murem i wieżami, bramami, i zaworami, póki ziemia jest w mocy naszej; bośmy szukali Pana, Boga naszego; szukaliśmy go, i sprawił nam odpocznienie zewsząd. Przetoż budowali, a szczęściło się im.'),
-(1703984,59,14,14,8,'I miał Aza wojsko noszących tarcz i drzewce: z Judy trzykroć sto tysięcy, a z Benjamina noszących puklerz i ciągnących łuk dwa kroć sto tysięcy i ośmdziesiąt tysięcy. Ci wszyscy byli bardzo mężni.'),
-(1703987,59,14,14,11,'Tedy zawołał Aza do Pana, Boga swego, i rzekł: O Panie! ty nie potrzebujesz wielu, abyś ratował tego, który nie ma potęgi. Ratujże nas, o Panie, Boże nasz! gdyż na tobie spolegamy, a w imię twoje idziemy przeciwko temu mnóstwu. Tyś Pan, Bóg nasz; niech nie ma góry nad tobą człowiek śmiertelny.'),
-(1703989,59,14,14,13,'A gonił ich Aza i lud, który był z nim, aż do Gierary. I polegli Etyjopczycy, tak, że nie mogli wskórać: bo starci są przed obliczem Pańskiem i przed wojskiem jego. I nabrali łupów bardzo wiele.'),
-(1703993,59,14,15,2,'Który wyszedłszy przeciw Azie rzekł mu: Słuchajcie mię, Aza i wszystko pokolenie Judowe i Benjaminowe! Pan był z wami, pókiście byli z nim, a jeźli go szukać będziecie, znajdziecie go: ale jeźli go opuścicie, opuści was.'),
-(1703994,59,14,15,3,'Przez wiele dni był Izrael bez Boga prawdziwego, i bez kapłana, nauczyciela, i bez zakonu:'),
-(1704006,59,14,15,15,'A weselił się wszystek lud Judzki z onej przysięgi: albowiem ze wszystkiego serca swego przysięgali, i ze wszystkiej ochoty szukali go, i dał się im znaleść, i dał im Pan odpocznienie zewsząd.'),
-(1704012,59,14,16,2,'Tedy wziąwszy Aza srebro i złoto ze skarbów domu Pańskiego i domu królewskiego, posłał je do Benadada, króla Syryjskiego, który mieszkał w Damaszku, mówiąc:'),
-(1704013,59,14,16,3,'Przymierze jest między mną i między tobą, i między ojcem moim i między ojcem twoim: otoć posyłam srebro i złoto. Idźże, a wzrusz przymierze twoje z Baazą, królem Izraelskim, aby odciągnął odemnie.'),
-(1704017,59,14,16,7,'A onegoż czasu przyszedł Hanani, widzący, do Azy, króla Judzkiego, i mówił do niego: Iżeś spoległ na królu Syryjskim, a nie spoległeś na Panu, Bogu twoim, dlatego uszło wojsko króla Syryjskiego z ręki twojej.'),
-(1704019,59,14,16,9,'Albowiem oczy Pańskie przepatrują wszystkę ziemię, aby dokazywał mocy swej przy tych, którzy przy nim stoją sercem doskonałem. Głupioś to uczynił: przetoż od tego czasu powstaną przeciwko tobie wojny.'),
-(1704038,59,14,17,14,'A tać jest liczba ich według domów ojców ich: z Judy książęta nad tysiącami: książę Adna, a z nim bardzo dużych mężów trzy kroć sto tysięcy.'),
-(1704046,59,14,18,3,'I rzekł Achab, król Izraelski, do Jozafata, króla Judzkiego: Pociągnijże ze mną do Ramot Galaad? A on mu odpowiedział: Jako ja, tak i ty, a jako lud twój, tak lud mój, i będziemy z tobą na wojnie.'),
-(1704047,59,14,18,4,'Nadto rzekł Jozafat do króla Izraelskiego: Proszę, pytaj się dziś słowa Pańskiego.'),
-(1704048,59,14,18,5,'A tak zebrał król Izraelski proroków cztery sta mężów, i rzekł do nich: Mamże ciągnąć do Ramot Galaad na wojnę, czyli zaniechać? A oni odpowiedzieli: Ciągnij; bo je da Bóg w ręce królewskie.'),
-(1704049,59,14,18,6,'Ale Jozafat rzekł: Niemaszże tu jeszcze którego proroka Pańskiego, żebyśmy się go pytali?'),
-(1704050,59,14,18,7,'I rzekł król Izraelski do Jozafata: Jest jeszcze mąż jeden, przez któregobyśmy się mogli radzić Pana, ale go ja nienawidzę; bo mi nie prorokuje nic dobrego, ale zawżdy złe; a tenci jest Micheasz, syn Jemlowy. I rzekł Jozafat: Niech tak nie mówi król.'),
-(1704051,59,14,18,8,'Tedy zawołał król Izraelski niektórego komornika, i rzekł: Przywiedź tu rychło Micheasza, syna Jemlowego.'),
-(1704053,59,14,18,10,'A Sedechyjasz, syn Chanaanowy, sprawił sobie rogi żelazne, i rzekł: Tak mówi Pan: Temi będziesz bódł Syryjczyków, aż ich wyniszczysz.'),
-(1704054,59,14,18,11,'Toż wszyscy prorocy prorokowali, mówiąc: Ciągnij do Ramot Galaad, a będzieć się szczęściło; albowiem je poda Pan, w ręce królewskie.'),
-(1704055,59,14,18,12,'Tedy poseł, który chodził, aby przyzwał Micheasza, rzekł do niego, mówiąc: Oto słowa proroków jednemi usty dobrze tuszą królowi; niechże będzie, proszę, słowo twoje jako jednego z nich, a mów dobre rzeczy.'),
-(1704056,59,14,18,13,'I rzekł Micheasz: Jako żyje Pan, że co mi kolwiek rozkaże Bóg mój, to mówić będę.'),
-(1704057,59,14,18,14,'A gdy przyszedł do króla, rzekł król do niego: Micheaszu! mamyż ciągnąć na wojnę przeciw Ramot Galaad, czyli zaniechać? A on odpowiedział: Ciągnijcie, a poszczęści się wam, i będą podani w ręce wasze.'),
-(1704058,59,14,18,15,'I rzekł król do niego: A wieleż cię razy mam przysięgą zobowiązywać, abyś mi nie mówił jedno prawdę w imieniu Pańskiem?'),
-(1704059,59,14,18,16,'Przetoż rzekł: Widziałem wszystek lud Izraelski rozproszony po górach jako owce, które nie mają pasterza; bo Pan rzekł: Nie mająci Pana; niech się wróci każdy do domu swego w pokoju.'),
-(1704060,59,14,18,17,'I rzekł król Izraelski do Jozafata: Izażem ci nie powiadał, że mi nic dobrego prorokować nie miał, ale złe?'),
-(1704061,59,14,18,18,'Ale on rzekł: Słuchajcież tedy słowa Pańskiego: Widziałem Pana siedzącego na stolicy jego, i wszystko wojsko niebieskie stojące po prawicy jego i po lewicy jego.'),
-(1704062,59,14,18,19,'I rzekł Pan: Kto zwiedzie Achaba, króla Izraelskiego, aby szedł, a poległ w Ramot Galaad? A gdy mówił jeden tak, a drugi mówił inaczej,'),
-(1704063,59,14,18,20,'Wystąpił duch, i stanął przed Panem, i rzekł: Ja go zwiodę. A Pan mu rzekł: Przez cóż?'),
-(1704064,59,14,18,21,'I odpowiedział: Wynijdę, a będę kłamliwym duchem w ustach wszystkich proroków jego. I rzekł Pan: Zwiedziesz, i pewnie przemożesz: Idźże, a uczyń tak.'),
-(1704066,59,14,18,23,'Tedy przystąpiwszy Sedechijasz, syn Chanaanowy, uderzył Micheasza w policzek, mówiąc: A którąż drogą odszedł duch Pański odemnie, aby mówił z tobą?'),
-(1704067,59,14,18,24,'I odpowiedział Micheasz: Oto ty ujrzysz dnia onego, kiedy wnijdziesz do najskrytszej komory, abyś się skrył.'),
-(1704068,59,14,18,25,'I rzekł król Izraelski: Weźmijcie Micheasza, a odwiedźcie go do Amona, starosty miejskiego, i do Joaza, syna królewskiego.'),
-(1704069,59,14,18,26,'I rzeczecie im: Tak mówi król: Wsadźcie tego do więzienia, a dawajcie mu jeść chleb utrapienia, i wodę ucisku, aż się wrócę w pokoju.'),
-(1704070,59,14,18,27,'Ale odpowiedział Micheasz: Jeźliże się wrócisz w pokoju, tedy nie mówił Pan przez mię. Nadto rzekł: Słuchajcież wszyscy ludzie.'),
-(1704072,59,14,18,29,'I rzekł król Izraelski do Jozafata: Odmienię się, a pójdę do bitwy: ale ty ubierzesz się w szaty swe. I odmienił się król Izraelski, a szli do bitwy.'),
-(1704073,59,14,18,30,'A król Syryjski rozkazał był hetmanom, którzy byli nad wozami jego, mówiąc: Nie potykajcie się ani z małym ani z wielkim, tylko z samym królem Izraelskim.'),
-(1704074,59,14,18,31,'A gdy ujrzeli Jozafata hetmani, co byli nad wozami, rzekli: Król Izraelski jest. I obrócili się przeciw niemu, aby się z nim potykali; ale zawołał Jozafat, a Pan go ratował; i odwrócił ich Bóg od niego.'),
-(1704076,59,14,18,33,'Lecz niektóry mąż strzelił na niepewne z łuku, i postrzelił króla Izraelskiego, między nity i między pancerz; który rzekł woźnicy swemu: Nawróć, a wywieź mię z wojska; bom jest raniony.'),
-(1704077,59,14,18,34,'I wzmogła się bitwa dnia onego, a król Izraelski stał na wozie przeciw Syryjczykom aż do wieczora: i umarł, gdy zachodziło słońce.'),
-(1704079,59,14,19,2,'Wyszedł przeciwko niemu Jehu, syn Hananiego, widzący, i rzekł do króla Jozafata: Izaliś niezbożnemu miał pomagać, a tych, którzy nienawidzą Pana, miłować? Przetoż nad tobą jest gniew Pański.'),
-(1704083,59,14,19,6,'Tedy rzekł do sędziów: Baczcież, co czynicie; bo nie ludzki sąd odprawujecie, ale Pański, który jest z wami przy sprawie sądowej.'),
-(1704086,59,14,19,9,'I przykazał im, mówiąc: Tak czyńcie w bojaźni Pańskiej, wiernie, i sercem doskonałem.'),
-(1704088,59,14,19,11,'A oto Amaryjasz, kapłan najwyższy, będzie między wami we wszystkich sprawach Pańskich; a Zabadyjasz, syn Ismaelowy, książę w domu Judzkim, we wszystkich sprawach królewskich: także Lewitowie będą rządzcami między wami. Zmacniajcież się, a tak czyńcie, a Pan będzie z dobrym.'),
-(1704089,59,14,20,1,'I stało się potem, że przyciągnęli synowie Moabowi, i synowie Ammonowi, a z nimi niektórzy mieszkający z Ammonitami, przeciwko Jozafatowi na wojnę.'),
-(1704090,59,14,20,2,'I przyszło, a opowiedziano Jozafatowi, mówiąc: Przyciągnęło przeciwko tobie wojsko wielkie z zamorza, z Syryi, a oto są w Chasesontamar, które jest Engaddy.'),
-(1704091,59,14,20,3,'I uląkł się, a obrócił Jozafat twarz swoję, aby szukał Pana, i zapowiedział post wszystkiemu ludowi Judzkiemu.'),
-(1704092,59,14,20,4,'Tedy się zgromadził lud Judzki, aby szukali Pana; także ze wszystkich miast Judzkich zeszli się szukać Pana.'),
-(1704093,59,14,20,5,'A tak stanął Jozafat w zgromadzeniu Judzkiem i Jeruzalemskiem w domu Pańskiem przed sienią nową.'),
-(1704094,59,14,20,6,'I rzekł: Panie, Boże ojców naszych: Izaliś nie ty sam Bogiem na niebie? a nie ty panujesz na wszystkiemi królestwami narodów? azaż nie w rękach twoich jest moc i siła? a nie masz, ktoby się mógł ostać przed tobą.'),
-(1704095,59,14,20,7,'Izaliś nie ty, Boże nasz! wypędził obywateli tej ziemi przed twarzą ludu twego Izraelskiego, i podałeś ją nasieniu Abrahama przyjaciela twego na wieki?'),
-(1704096,59,14,20,8,'I miszkali w niej, i zbudowali tobie w niej świątnicę dla imienia twego, mówiąc:'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1704097,59,14,20,9,'Jeźliby na nas przyszło złe, miecz pomsty, albo powietrze, albo głód, a staniemy przed tym domem, i przed obliczem twojem, gdyż imię twoje jest w domu tym, a zawołamy do ciebie w uciskach naszych, tedy wysłuchasz i wybawisz.'),
 (1704098,59,14,20,10,'Teraz tedy, oto synowie Ammonowi, i Moabowi, i góra Seir, przez którycheś ty nie dopuścił przejść Izraelowi, gdy szli z ziemi Egipskiej, ale ich minęli, a nie wytracili ich.'),
 (1704099,59,14,20,11,'Oto teraz nam oni oddawają, gdyż przyszli, aby nas wyrzucili z dziedzictwa twego, któreś nam dał prawem dziedzicznem.'),
@@ -11379,203 +11379,203 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (1704123,59,14,20,35,'Potem stowarzyszył się Jozafat, król Judzki, z Ochozyjaszem, królem Izraelskim, którego sprawy były bardzo niepobożne.'),
 (1704124,59,14,20,36,'A stowarzyszył się z nim na to, aby nabudowali okrętów, któreby chodziły do Tarsys; i budowali one okręty w Asjongaber.'),
 (1704125,59,14,20,37,'Przetoż prorokował Eliezer, syn Dodawahowy z Maresy, przeciw Jozafatowi mówiąc: Iżeś się stowarzyszył z Ochozyjaszem, rozerwał Pan sprawy twoje, i porozbijały się okręty, i nie mogły iść do Tarsys.'),
-(1704126,59,14,21,1,'Potem zasnął Jozafat z ojcami swymi, i pochowany jest z ojcami swymi w mieście Dawidowem, a królował Joram, syn jego, miasto niego.'),
-(1704127,59,14,21,2,'Który miał braci, synów Jozafatowych: Azaryjasza i Jehijela, i Zacharyjasza, i Azaryjasza, i Michaela, i Sefatyjasza; wszyscy ci byli synowie Jozafata, króla Izraelskiego.'),
-(1704128,59,14,21,3,'Którym był dał ojciec ich upominków wiele, srebra i złota, i rzeczy kosztownych z miastami obronnemi w Judzie; ale królestwo oddał Joramowi, ponieważ on był pierworodny.'),
-(1704129,59,14,21,4,'Nastąpił tedy Joram na królestwo ojca swego, a zmocniwszy się pozabijał wszystkich braci swoich mieczem, także i niektórych z przedniejszych w Izraelu.'),
-(1704130,59,14,21,5,'Trzydzieści i dwa lata miał Joram, gdy począł królować, a ośm lat królował w Jeruzalemie.'),
-(1704131,59,14,21,6,'I chodził drogami królów Izraelskich, jako czynił dom Achabowy, bo córka Achabowa była żoną jego; i czynił złe przed oczyma Pańskiemi.'),
-(1704132,59,14,21,7,'Ale nie chciał Pan wytracić domu Dawidowego, dla przymierza, które był uczynił z Dawidem, a iż był przyrzekł dać mu pochodnię i synom jego po wszystkie dni.'),
-(1704133,59,14,21,8,'Za jego dni odstąpili Edomczycy, aby nie byli poddanymi Judzie, a postanowili nad sobą króla.'),
-(1704134,59,14,21,9,'Przetoż się ruszył Joram z hetmanami swymi, i ze wszystkiemi wozami swemi, a wstawszy w nocy, poraził Edomczyków, którzy go byli otoczyli i hetmanów wozów jego.'),
-(1704135,59,14,21,10,'Ale przecież odstąpili Edomczycy, aby nie byli pod mocą Judy, aż do dnia tego; odstąpiła też i Lebna tegoż czasu, aby nie była pod mocą jego, przeto, iż był Joram opuścił Pana, Boga ojców swoich.'),
-(1704136,59,14,21,11,'Nadto nabudował wyżyn po górach Judzkich, i przywiódł w cudzołóstwo obywateli Jeruzalemskich, i przymuszał jako i Judę.'),
-(1704137,59,14,21,12,'Tedy przyszło do niego pisanie od Elijasza proroka w ten sposób: Tak mówi Pan, Bóg Dawida, ojca twego: Przeto, iżeś nie chodził drogami Jozafata, ojca twego, i drogami Azy, króla Judzkiego;'),
-(1704138,59,14,21,13,'Aleś chodził drogą królów Izraelskich, a przywiodłeś w cudzołóstwo Judę, i obywateli Jeruzalemskich, tak jako cudzołożył dom Achabowy; nadto i braci twoich, dom ojca twego, lepszych nad cię, pomordowałeś:'),
-(1704139,59,14,21,14,'Otoż Pan uderzy plagą wielką lud twój, i synów twoich, i żony twoje, i wszystkę majętność twoję;'),
-(1704140,59,14,21,15,'Na cię też przyjdą niemocy wielkie, boleść wnętrza twego, aż wypłyną trzewa twoje dla boleści dzień ode dnia cięższej.'),
-(1704141,59,14,21,16,'A tak pobudził Pan przeciwko Joramowi ducha Filistyńczyków, i Arabczyków, którzy byli pograniczni Etyjopczykom;'),
-(1704142,59,14,21,17,'Którzy wtargnąwszy do ziemi Judzkiej, splundrowali ją i pobrali wszystkę majętność, która się znalazła w domu królewskim; do tego i synów jego, i żony jego, tak, iż mu nie został syn, jedno Joachaz, najmłodszy z synów jego.'),
-(1704143,59,14,21,18,'A nad to wszystko zaraził go Pan na wnętrzu jego niemocą nieuleczoną.'),
-(1704144,59,14,21,19,'A gdy dzień po dniu następował, a czas dwóch lat wychodził, wypłynęły wnętrzności jego z boleścią, i umarł w niemocach ciężkich; a nie uczynił mu lud jego przy pogrzebie zapału, jako czynili zapał ojcom jego.'),
-(1704145,59,14,21,20,'Trzydzieści i dwa lata miał, gdy królować począł, a ośm lat królował w Jeruzalemie, a zszedł tak, iż go nikt nie żałował; i pogrzebiony jest w mieście Dawidowem, wszakże nie w grobach królewskich.'),
-(1704146,59,14,22,1,'Tedy postanowili królem obywatele Jeruzalemscy Ochozyjasza, syna jego najmłodszego, miasto niego; bo wszystkich starszych pobiła była kupa swawolna, która była przyszła z Arabczykami do obozu, a tak królował Ochozyjasz, syn Jorama, króla Judzkiego.'),
-(1704147,59,14,22,2,'Czterdzieści i dwa lata było Ochozyjaszowi, gdy począł królować, a jeden rok królował w Jeruzalemie; a imię matki jego było Atalija, córka Amrego.'),
-(1704148,59,14,22,3,'Ten też chodził drogami domu Achabowego; bo matka jego radziła mu, aby się niepobożnie sprawował.'),
-(1704149,59,14,22,4,'Przetoż czynił złe przed oczyma Pańskiemi, jako dom Achabowy; tych bowiem miał za radców swoich po śmierci ojca swego, na zginienie swoje.'),
-(1704150,59,14,22,5,'Bo według rady ich chodził, i jechał z Joramem, synem Achabowym, królem Izraelskim, na wojnę przeciw Hazaelowi, królowi Syryjskiemu, do Ramot Galaadzkiego, kędy zranili Syryjczycy Jorama.'),
-(1704151,59,14,22,6,'A gdy się wrócił, aby się leczył w Jezreelu, (albowiem miał rany, które mu zadano w Ramie, gdy się potykał z Hazaelem, królem Syryjskim) tedy Azaryjasz, syn Jorama, króla Judzkiego, przyjechał do Jezreela, nawiedzać niemocnego Jorama, syna Achabowego, bo był chory.'),
-(1704152,59,14,22,7,'A było to od Boga na upadek Ochozyjaszowi, że przyjechał do Jorama. Albowiem przyjechawszy wyjechał z Joramem przeciw Jehu, synowi Namsy, którego był pomazał Pan, aby wytracił dom Achabowy.'),
-(1704153,59,14,22,8,'A gdy sąd wykonywał Jehu nad domem Achabowym, znalazł niektórych książąt Judzkich, i synów braci Ochozyjaszowych, którzy służyli Ochozyjaszowi, i pobił ich.'),
-(1704154,59,14,22,9,'Potem szukał Ochozyjasza, i pojmali go, gdy się krył w Samaryi, a przywiódłszy go do Jehu, zabili go, i pogrzebli go, bo mówili: Synci to jest Jozafata, który szukał Pana całem sercem swojem. A tak nie było nikogo w domu Ochozyjaszowem, któryby mógł otrzymać królestwo.'),
-(1704155,59,14,22,10,'Przetoż Atalija, matka Ochozyjaszowa, widząc, że umarł syn jej, wstawszy wytraciła wszystko nasienie królewskie z domu Judy.'),
-(1704156,59,14,22,11,'Ale Josabet, córka królewska, wzięła Joaza, syna Ochozyjaszowego, i wykradła go z pośród synów królewskich, których zabijano, i schowała go i mamkę jego do gmachu, gdzie były łoża. I skryła go Josabet, córka króla Jorama, żona Jojady kapłana, (bo ona była siostrą Ochozyjaszową) przed Ataliją, aby go nie zabiła.'),
-(1704157,59,14,22,12,'I był z nimi w domu Bożym, będąc skrytym przez sześć lat, których Atalija królowała nad tą ziemią.'),
-(1704158,59,14,23,1,'A siódmego roku zmocniwszy się Jojada, zaciągnął rotmistrzów, Azaryjasza, syna Jerohamowego, i Ismaela, syna Johananowego, i Azaryjasza, syna Obedowego, i Maasajasza, syna Adajaszowego, i Elizafata, syna Zychry, z sobą w przymierze.'),
-(1704159,59,14,23,2,'Którzy obchodząc Judzką ziemię zebrali Lewitów ze wszystkich miast Judzkich, i przedniejszych z domów ojcowskich w Izraelu, a przyszli do Jeruzalemu.'),
-(1704160,59,14,23,3,'I uczyniło wszystko zgromadzenie przymierze w domu Bożym z królem; bo im był rzekł Jojada: Oto syn królewski będzie królował, jako powiedział Pan o synach Dawidowych.'),
-(1704161,59,14,23,4,'Toć jest co uczynicie: Trzecia część z was, którzy przychodzicie w sabat z kapłanów i z Lewitów, będzie odźwiernymi w bramach.'),
-(1704162,59,14,23,5,'A trzecia część będzie w domu królewskim, a trzecia część w bramie fundamentu; ale wszystek lud zostanie w sieniach domu Pańskiego.'),
-(1704163,59,14,23,6,'A niechaj nikt nie wchodzi w dom Pański, tylko kapłani, a usługujący Lewitowie; ci niechaj wchodzą, albowiem są poświęceni; ale wszystek inny lud niech trzyma straż Pańską.'),
-(1704164,59,14,23,7,'I obstąpią Lewitowie króla zewsząd, mając każdy broń swą w ręce swej; a ktobykolwiek wszedł w dom, niech będzie zabity; a bądźcie przy królu, gdy będzie wchodził, i gdy będzie wychodził.'),
-(1704165,59,14,23,8,'I uczynili Lewitowie, i wszystek lud Judzki, według wszystkiego, co był rozkazał Jojada kapłan; i wziął każdy mężów swych, którzy przychodzili w sabat i którzy odchodzili w sabat, bo był nie rozpuścił Jojada kapłan pocztów ich.'),
-(1704166,59,14,23,9,'I rozdał Jojada kapłan rotmistrzom włócznie, i tarcze, i puklerze, które były króla Dawida, które były w domu Bożym.'),
-(1704167,59,14,23,10,'Postawił też wszystek lud; a każdy miał broń w ręce swej, od prawej strony domu, aż do lewej strony domu przeciwko ołtarzowi, i domowi, około króla zewsząd.'),
-(1704168,59,14,23,11,'Zatem wywiedli syna królewskiego, i włożyli nań koronę i świadectwo, a postanowili go królem; i pomazali go Jojada i synowie jego, i mówili: Niech żyje król!'),
-(1704169,59,14,23,12,'Wtem usłyszawszy Atalija krzyk zbiegającego się ludu, i chwalącego króla, weszła do ludu do domu Pańskiego.'),
-(1704170,59,14,23,13,'A gdy ujrzała, że król stał na majestacie swoich w wejściu, i książęta i trąby około króla, i wszystek lud onej ziemi weselący się, i trąbiący w trąby, i śpiewaki z instrumentami muzycznemi, i tych, którzy zaczynali śpiewanie, tedy rozdarła Atalij a szaty swoje, mówiąc: Sprzysiężenie! sprzysiężenie!'),
-(1704171,59,14,23,14,'Przetoż rozkazał wynijść Jojada kapłan rotmistrzom i hetmanom wojska, i rzekł do nich: Wywiedźcie ją z zagrodzenia kościoła, a ktoby za nią szedł, niech będzie zabity mieczem; bo był kapłan rzekł: Nie zabijajcie jej w domu Pańskim.'),
-(1704172,59,14,23,15,'I uczynili jej plac. A gdy przyszła ku wejściu bramy, którą wodzono konie do domu królewskiego, tamże ją zabili.'),
-(1704173,59,14,23,16,'Tedy uczynił Jojada przymierze między Panem, i między wszystkim ludem, i między królem, aby byli ludem Pańskim.'),
-(1704174,59,14,23,17,'Potem wszedł wszystek lud do domu Baalowego, i zburzyli go, i ołtarze jego, i bałwany jego połamali, Matana także kapłana Baalowego zabili przed ołtarzami.'),
-(1704175,59,14,23,18,'I postanowił znowu Jojada przełożonych nad domem Pańskim pod rządem kapłanów i Lewitów, których był rozrządził Dawid w domu Pańskim, aby ofiarowali całopalenia Panu, jako napisano w zakonie Mojżeszowym, z weselem, i z pieśniami, według rozrządzenia Dawidowego.'),
-(1704176,59,14,23,19,'Postawił też odźwiernych u bram domu Pańskiego, aby tam nie wchodził nieczysty dla jakiejkolwiek rzeczy.'),
-(1704177,59,14,23,20,'Potem wziąwszy rotmistrzów i przedniejszych, i tych, którzy panowali nad ludem, i wszystek lud onej ziemi, prowadzili króla z domu Pańskiego; i przyszli bramą wyższą do domu królewskiego, a posadzili króla na stolicy królestwa.'),
-(1704178,59,14,23,21,'I weselił się wszystek lud onej ziemi, i uspokoiło się miasto, gdy Ataliję zabili mieczem.'),
-(1704179,59,14,24,1,'W siedmiu latach był, Joaz, gdy królować począł, a czterdzieści lat królował w Jeruzalemie. Imię matki jego było Sebija z Beersaby.'),
-(1704180,59,14,24,2,'I czynił Joaz, co było dobrego przed oczyma Pańskiemi, po wszystkie dni Jojady kapłana.'),
-(1704181,59,14,24,3,'A Jojada dał mu dwie żony; i płodził synów i córki.'),
-(1704182,59,14,24,4,'I stało się potem, że umyślił w sercu swojem Joaz odnowić dom Pański.'),
-(1704183,59,14,24,5,'Przetoż zebrawszy kapłanów i Lewitów rzekł do nich: Wynijdźcie do miast Judzkich, i wybierajcie od wszystkiego Izraela pieniądze na poprawę domu Boga waszego na każdy rok, a wy się z tem pospieszcie; ale się nie spieszyli Lewitowie.'),
-(1704184,59,14,24,6,'Tedy wezwał król Jojady, przedniejszego kapłana, i rzekł mu: Przeczże się nie upominasz u Lewitów, aby znosili z Judy i z Jeruzalemu podarki postanowione przez Mojżesza, sługę Pańskiego, zgromadzeniu Izraelskiemu, na namiot zgromadzenia?'),
-(1704185,59,14,24,7,'Bo Atalija niezbożna i synowie jej wyłupili dom Boży, a wszystkie rzeczy poświęcone z domu Pańskiego obrócili na bałwany.'),
-(1704186,59,14,24,8,'Przetoż rozkazał król, aby uczyniono skrzynię jednę, a postawiono ją przed bramą domu Pańskiego.'),
-(1704187,59,14,24,9,'I obwołano w Judzie i w Jeruzalemie, aby znoszono Panu podarek postanowiony przez Mojżesza, sługę Bożego, na Izraela na puszczy.'),
-(1704188,59,14,24,10,'I weselili się wszyscy książęta, i wszystek lud, a przynosząc, rzucali do onej skrzyni, aż ją napełnili.'),
-(1704189,59,14,24,11,'A gdy przynosili skrzynię na rozkaz królewski przez ręce Lewitów, (gdy widzieli, że było wiele pieniędzy) przychodził pisarz królewski, i przystaw kapłana najwyższego, i wypróżniali skrzynię; potem ją odnosili, i stawiali ją na miejscu swem. Tak czynili na każdy dzień, i zebrali pieniędzy bardzo wiele.'),
-(1704190,59,14,24,12,'Które oddawał król i Jojada przełożonym nad robotą około domu Pańskiego; a ci najmowali kamienników i cieśli do poprawy domu Pańskiego, także i kowali robiących żelazem i miedzią, ku zmocnieniu domu Pańskiego.'),
-(1704191,59,14,24,13,'A tak robili robotnicy, i brało naprawę ono dzieło przez ręce ich; i przywiedli dom Boży do całości swojej, i zmocnili go.'),
-(1704192,59,14,24,14,'A gdy dokończyli, przynieśli przed króla i przed Jojadę ostatek pieniędzy, a narobiono z nich naczynia do domu Pańskiego, naczynia ku posługiwaniu, i moździerzy i czasz, i innego naczynia złotego i srebrnego, a ofiarowali całopalenia w domu Pańsk im ustawicznie po wszystkie dni Jojady.'),
-(1704193,59,14,24,15,'Potem zstarzał się Jojada, a będąc pełen dni, umarł; sto i trzydzieści lat miał, gdy umarł.'),
-(1704194,59,14,24,16,'I pochowano go w mieście Dawidowem z królmi, przeto, że czynił dobrze w Izraelu, i Bogu, i domowi jego.'),
-(1704195,59,14,24,17,'A gdy umarł Jojada, przyszli książęta Judzcy, i pokłonili się królowi; tedy ich usłuchał król.'),
-(1704196,59,14,24,18,'Skąd opuściwszy dom Pana, Boga ojców swych, służyli gajom i bałwanom; przetoż przyszedł gniew na Judę i na Jeruzalem dla tego występku ich.'),
-(1704197,59,14,24,19,'I posyłał do nich proroków, żeby ich nawrócili do Pana; którzy choć się oświadczali przeciw nim, ale ich przecież nie słuchali.'),
-(1704198,59,14,24,20,'Owszem, gdy Duch Boży wzbudził Zacharyjasza, syna Jojady kapłana, (który stanąwszy przed ludem, rzekł im: Tak mówi Bóg: Przeczże przestępujecie przykazania Pańskie? Nie poszczęści się wam; albowiem iżeście wy opuścili Pana, on was też opuści.)'),
-(1704199,59,14,24,21,'Tedy się sprzysięgli przeciwko niemu, i ukamionowali go za rozkazaniem królewskim w sieni domu Pańskiego.'),
-(1704200,59,14,24,22,'I nie pamiętał król Joaz na miłosierdzie, które był uczynił z nim Jojada, ojciec jego, ale zabił syna jego; który gdy umierał, mówił: Niech to obaczy Pan, a zemści się.'),
-(1704201,59,14,24,23,'I stało się po roku, przyciągnęło przeciwko niemu wojsko Syryjskie, a przyszło do Judy i do Jeruzalemu, i wygładzili z ludu wszystkich książąt ich, a wszystkie łupy ich posłali królowi w Damaszku.'),
-(1704202,59,14,24,24,'Bo w małym poczcie ludu przyciągnęło było wojsko Syryjskie; a wżdy Pan podał w ręce ich bardzo wielkie wojsko, przeto, iż opuścili Pana, Boga ojców swoich. A tak nad Joazem wykonali sądy.'),
-(1704203,59,14,24,25,'A gdy odciągnęli od niego, zostawiwszy go w wielkich niemocach, sprzysięgli się przeciwko niemu słudzy jego dla krwi synów Jojady kapłana, i zabili go na łożu jego. I tak umarł, a pochowano go w mieście Dawidowem; ale go nie pochowano w grobach królewskich.'),
-(1704204,59,14,24,26,'A cić są, którzy się byli sprzysięgli przeciw niemu: Zabat, syn Semaaty Ammonitki, i Jozabat, syn Semaryty Moabitki.'),
-(1704205,59,14,24,27,'Lecz o synach jego, i o wielkim podatku nań włożonym, i o naprawie domu Bożego, to wszystko napisane w księgach królewskich; i królował Amazyjasz, syn jego, miasto niego.'),
-(1704206,59,14,25,1,'Dwadzieścia i pięć lat miał Amazyjasz, gdy królować począł, a dwadzieścia i dziewięć lat królował w Jeruzalemie. Imię matki jego Joadana, z Jeruzalemu.'),
-(1704207,59,14,25,2,'I czynił co było dobrego przed oczyma Pańskiemi, wszakże nie doskonałem sercem.'),
-(1704208,59,14,25,3,'I stało się, gdy było utwierdzone królestwo jego, że pomordował sługi swe, którzy zabili króla, ojca jego.'),
-(1704209,59,14,25,4,'Wszakże synów ich niepobił: ale uczynił, jako napisano w zakonie, w księgach Mojżeszowych, gdzie przykazał Pan, mówiąc: Nie umrą ojcowie za synów, ani synowie umrą za ojców, ale każdy za grzech swój umrze.'),
-(1704210,59,14,25,5,'Tedy zgromadził Amazyjasz lud Judzki, i postanowił ich według domów ojcowskich za półkowników i za rotmistrzów po wszystkiem pokoleniu Judowem, i Benjaminowem, a policzywszy ich od dwudziestu lat i wyżej, znalazł ich trzy kroć sto tysięcy na wybór, gotowych do boju, noszących drzewce i tarczę.'),
-(1704211,59,14,25,6,'Najął także za pieniądze z Izraela sto tysięcy mężów dużych za sto talentów srebra.'),
-(1704212,59,14,25,7,'Lecz mąż Boży przyszedł do niego mówiąc: Królu! niech nie wychodzi z tobą wojsko Izraelskie; bo nie masz Pana z Izraelem i ze wszystkimi synami Efraimowymi.'),
-(1704213,59,14,25,8,'Ale jeźli mi nie wierzysz, idź, i zmocnij się ku bitwie, a porazi cię Bóg przed nieprzyjacielem; bo w mocy Bożej jest ratować, i do upadku przywieść.'),
-(1704214,59,14,25,9,'Tedy rzekł Amazyjasz mężowi Bożemu: A cóż mam czynić z tem stem talentów, którem dał wojsku Izraelskiemu? Odpowiedział mąż Boży: Ma Pan skąd ci może dać daleko więcej nadto.'),
-(1704215,59,14,25,10,'Przetoż oddzielił Amazyjasz to wojsko, które było przyszło do niego z Efraima, aby szło na miejsce swe; i rozgniewali się bardzo na Judę, i wrócili się do miejsca swego z wielkim gniewem.'),
-(1704216,59,14,25,11,'Lecz Amazyjasz zmocniwszy się, wywiódł lud swój, i ciągnął na dolinę Soli, i poraził synów Seir dziesięć tysięcy.'),
-(1704217,59,14,25,12,'Dziesięć także tysięcy żywo pojmali synowie Judzcy, i przywiedli ich na wierzch skały, i zrzucili ich z wierzchu skały, aż się wszyscy porozpukali.'),
-(1704218,59,14,25,13,'Ono zasię wojsko, które rozpuścił Amazyjasz, aby nie szło z nim na wojnę, wtargnęło do miast Judzkich, od Samaryi aż do Betoronu, a poraziwszy w nich trzy tysiące ludu, zebrali korzyść wielką.'),
-(1704219,59,14,25,14,'A gdy się Amazyjasz wrócił od porażki Idumejczyków, przyniósł z sobą bogów synów Seir, i wystawił ich sobie za bogów, a kłaniał się przed nimi, i kadził im.'),
-(1704220,59,14,25,15,'Przetoż rozgniewał się Pan bardzo na Amazyjasza, i posłał do niego proroka, który mu rzekł: Przeczże szukasz bogów ludu tego, którzy nie wyrwali ludu swego z ręki twej?'),
-(1704221,59,14,25,16,'A gdy on do niego mówił, rzekł mu król: Izali cię za radcę królewskiego obrano? Przestań tego, aby cię nie zabito. A tak przestał prorok; wszakże rzekł: Wiem, że cię umyślił Bóg zatracić, gdyżeś to uczynił, a nie usłuchałeś rady mojej.'),
-(1704222,59,14,25,17,'Tedy naradziwszy się Amazyjasz, król Judzki, posłał do Joaza, syna Joachaza, syna Jehu, króla Izraelskiego, mówiąc: Pójdź, a wejrzymy sobie w oczy.'),
-(1704223,59,14,25,18,'I posłał Joaz, król Izraelski, do Amazyjasza, króla Judzkiego, mówiąc: Oset, który jest na Libanie, posłał do cedru Libańskiego, mówiąc: Daj córkę twoję synowi memu za żonę. Wtem idąc tedy zwierz polny, który był na Libanie, podeptał on oset.'),
-(1704224,59,14,25,19,'Myśliłeś: Otom poraził Edomczyków; przetoż wyniosło cię serce twoje, abyś się tem chlubił. Siedźże tedy w domu twym; przecz się masz wdawać w to złe, abyś upadł, ty i Juda z tobą?'),
-(1704225,59,14,25,20,'Ale nie usłuchał Amazyjasz; bo to było od Boga, aby ich podał w ręce nieprzyjacielskie, przeto, że szukali bogów Idumejskich:'),
-(1704226,59,14,25,21,'Wyciągnął tedy Joaz, król Izraelski, i wejrzeli sobie w oczy, on i Amazyjasz, król Judzki, w Betsemes, które jest w Judzie.'),
-(1704227,59,14,25,22,'I porażony jest Juda przed Izraelem, a pouciekali każdy do namiotów swoich.'),
-(1704228,59,14,25,23,'Lecz Amazyjasza, króla Judzkiego, syna Joazowego, syna Joachaza, pojmał król Izraelski w Betsemes, i przywiódł go do Jeruzalemu, a obalił mury Jeruzalemskie od bramy Efraimskiej aż do bramy narożnej, na czterysta łokci.'),
-(1704229,59,14,25,24,'I zabrał wszystko złoto i srebro, i wszystkie naczynia, które się znalazły w domu Bożym u Obededoma i w skarbach domu królewskiego, i ludzi, zastawnych, a wrócił się do Samaryi.'),
-(1704230,59,14,25,25,'I żył Amazyjasz, syn Joazowy, król Judzki, po śmierci Joaza, syna Joachaza, króla Izraelskiego, piętnaście lat.'),
-(1704231,59,14,25,26,'A inne sprawy Amazyjaszowe, pierwsze i poślednie, izali nie są zapisane w księgi królów Judzkich i Izraelskich?'),
-(1704232,59,14,25,27,'A od onego czasu, jako odpadł Amazyjasz od Pana, uczyniono przeciwko niemu sprzysiężenie w Jeruzalemie. Lecz on uciekł do Lachis; ale posłano za nim do Lachis, i zabito go tam.'),
-(1704233,59,14,25,28,'A przyniósłszy go na koniach, pochowali go z ojcami jego w mieście Judzkiem.'),
-(1704234,59,14,26,1,'Tedy wszystek lud Judzki wzięli Uzyjasza, który miał szesnaście lat, i postanowili go królem miasto ojca jego Amazyjasza.'),
-(1704235,59,14,26,2,'Ten pobudował Elat, a przywrócił je do Judy, gdy zasnął król z ojcami swymi.'),
-(1704236,59,14,26,3,'Szesnaście lat było Uzyjaszowi, gdy królować począł, a pięćdziesiąt i dwa lata królował w Jeruzalemie; a imię matki jego Jechalija z Jeruzalemu.'),
-(1704237,59,14,26,4,'Ten czynił, co było dobrego w oczach Pańskich według wszystkiego, jako czynił Amazyjasz, ojciec jego.'),
-(1704238,59,14,26,5,'I szukał Boga za dnia Zacharyjasza, rozumiejącego widzenia Boże; a po wszystkie one dni, których szukał Pana, szczęścił go Bóg.'),
-(1704239,59,14,26,6,'Bo ruszywszy się, walczył z Filistynami, i poburzył mury w Get, i mury w Jabnie, i mury w Azocie, a pobudował miasta w Azocie i w ziemi Filistyńskiej.'),
-(1704240,59,14,26,7,'Albowiem pomagał mu Bóg przeciw Filistynom, i przeciw Arabczykom, którzy mieszkali w Gurbaalu, i przeciw Mahunitom.'),
-(1704241,59,14,26,8,'I dawali Ammonitowie Uzyjaszowi dary, a rozniosło się imię jego aż do samego Egiptu; bo się był zmocnił nader bardzo.'),
-(1704242,59,14,26,9,'I budował Uzyjasz wieże w Jeruzalemie nad bramą narożną, i nad bramą doliny, i nad Mikzoa, i umocnił je.'),
-(1704243,59,14,26,10,'Pobudował też wieże na puszczy, i pokopał wiele studzien; bo miał bardzo wiele stad, tak w dolinach, jako i w równinach, i rolników, i winiarzy po górach, i na Karmelu: albowiem się kochał w uprawianiu ról.'),
-(1704244,59,14,26,11,'Miał też Uzyjasz wojsko gotowe do bitwy, które wychodziło na wojnę w pocztach swych według liczby, jako byli obliczeni przez Jechijela kanclerza, i Maasajasza kapłana, pod sprawą Hananijasza, książęcia królewskiego.'),
-(1704245,59,14,26,12,'Wszystka liczba przedniejszych z domów ojcowskich, ludzi rycerskich, dwa tysiące i sześć set.'),
-(1704246,59,14,26,13,'A pod sprawą ich ludu walecznego trzy kroć i sto tysięcy, i siedm tysięcy i pięć set, ludu sposobnego do wojny, na pomoc królowi przeciw nieprzyjacielowi.'),
-(1704247,59,14,26,14,'I zgotował Uzyjasz wszystkiemu onemu wojsku tarcze i drzewce, i przyłbice, i pancerze, i łuki, i kamienie do proc.'),
-(1704248,59,14,26,15,'Naczynił też w Jeruzalemie sztuk wojennych bardzo misternych, aby były na wieżach, i na węgłach ku wypuszczaniu strzał, i kamienia wielkiego; i rozniosło się imię jego daleko, przeto, że miał dziwną pomoc, aż się zmocnił.'),
-(1704249,59,14,26,16,'Ale gdy się zmocnił, podniosło się serce jego ku zginieniu jego, i wystąpił przeciw Panu, Bogu swemu, i wszedł do kościoła Pańskiego, aby kadził na ołtarzu kadzenia.'),
-(1704250,59,14,26,17,'I wszedł za nim Azaryjasz kapłan, a z nim kapłanów Pańskich ośmdziesiąt, mężów dużych.'),
-(1704251,59,14,26,18,'I stanęli przeciw Uzyjaszowi królowi, a mówili mu: Nie twoja to rzecz Uzyjaszu! kadzić Panu, ale kapłanów, synów Aaronowych, którzy są poświęceni, aby kadzili. Wynijdźże z świątnicy; albowiemeś wystąpił, a nie będzieć to ku sławie przed Panem Bogiem.'),
-(1704252,59,14,26,19,'Przetoż się rozgniewał Uzyjasz, mając w rękach swych kadzielnicę, aby kadził. A gdy się srożył przeciwko kapłanom, trąd wystąpił na czoło jego przed kapłanami w domu Pańskim u ołtarza kadzenia.'),
-(1704253,59,14,26,20,'A wejrzawszy nań Azaryjasz, kapłan najwyższy, i wszyscy kapłani, a oto był trędowatym na czole swojem; przetoż prędko wygnali go stamtąd; owszem i sam pospieszał wynijść, przeto, iż go zaraził Pan.'),
-(1704254,59,14,26,21,'A tak był król Uzyjasz trędowatym aż do dnia śmierci swej, i mieszkał w domu osobnym, będąc trędowatym; albowiem był wyłączon z domu Pańskiego; międzytem Joatam, syn jego, był nad domem królewskim, sądząc lud ziemi.'),
-(1704255,59,14,26,22,'A inne sprawy Uzyjaszowe, pierwsze i poślednie, opisał prorok Izajasz, syn Amosowy.'),
-(1704256,59,14,26,23,'I zasnął Uzyjasz z ojcami swymi, a pochowano go z ojcami jego na polu grobów królewskich; bo mówili: Trędowaty jest. A królował Joatam, syn jego, miasto niego.'),
-(1704257,59,14,27,1,'Dwadzieścia i pięć lat miał Joatam, gdy królować począł, a szesnaście lat królował w Jeruzalemie. Imię matki jego Jerusa, córka Sadokowa.'),
-(1704258,59,14,27,2,'I czynił, co dobrego było przed oczyma Pańskiemi według wszystkiego, jako czynił Uzyjasz, ojciec jego; wszakże nie wchadzał do kościoła Pańskiego, a lud jeszcze był zepsowany.'),
-(1704259,59,14,27,3,'On zbudował bramę domu Pańskiego wysoką, i na murach Ofel wiele pobudował.'),
-(1704260,59,14,27,4,'Nadto pobudował miasta na górach Judzkich, a w lasach pobudował pałace i wieże.'),
-(1704261,59,14,27,5,'Ten też walczył z królem synów Ammonowych, i zwyciężył ich. I dali mu synowie Ammonowi tegoż roku sto talentów srebra, i dziesięć tysięcy korcy pszenicy, i jęczmienia dziesięć tysięcy korcy; tyleż mu dali synowie Ammonowi i drugiego, i trzeciego roku.'),
-(1704262,59,14,27,6,'A tak zmocnił się Joatam; bo zgotował drogi swoje przed Panem, Bogiem swoim.'),
-(1704263,59,14,27,7,'A inne sprawy Joatamowe, i wszystkie wojny jego, i drogi jego, są napisane w księgach o królach Izraelskich i Judzkich.'),
-(1704264,59,14,27,8,'Dwadzieścia i pięć lat miał, gdy począł królować, a szesnaście lat królował w Jeruzalemie.'),
-(1704265,59,14,27,9,'Potem zasnął Joatam z ojcami swymi, i pochowano go w mieście Dawidowem; a królował Achaz, syn jego, miasto niego.'),
-(1704266,59,14,28,1,'Dwadzieścia lat miał Achaz, gdy królować począł, a szesnaście lat królował w Jeruzalemie, i nie czynił, co było dobrego przed oczyma Pańskiemi, jako Dawid, ojciec jego;'),
-(1704267,59,14,28,2,'Ale chodził drogami królów Izraelskich; nadto ulał i słupy bałwochwalskie.'),
-(1704268,59,14,28,3,'Także i sam kadził w dolinie Benhennon, i palił synów swych ogniem według obrzydliwości pogan, których wygnał Pan przed synami Izraelskimi.'),
-(1704269,59,14,28,4,'Ofiarował też i kadził na wyżynach, i na pagórkach, i pod każdem drzewem gałęzistem.'),
-(1704270,59,14,28,5,'Przetoż dał go Pan, Bóg jego, w rękę króla Syryjskiego, którzy poraziwszy go, pojmali z ludu jego więźniów wiele, a przywiedli ich do Damaszku. Nadto i w rękę króla Izraelskiego podany jest, który go poraził porażką wielka.'),
-(1704271,59,14,28,6,'Albowiem Facejasz, syn Romelijaszowy, pobił w Judzie sto i dwadzieścia tysięcy dnia jednego, wszystko mężów walecznych, przeto, iż opuścili Pana, Boga ojców swoich.'),
-(1704272,59,14,28,7,'Zychry także, mocarz Efraimski, zabił Maasajasza, syna królewskiego, i Asrykama, przełożonego domu jego, i Elkana, wtórego po królu.'),
-(1704273,59,14,28,8,'Nadto pojmali synowie Izraelscy z braci swych dwa kroć sto tysięcy niewiast, synów, i córek, i bardzo wiele łupów pobrali od nich, i zaprowadzili korzyść do Samaryi.'),
-(1704274,59,14,28,9,'I był tam prorok Pański, imieniem Obed, który zaszedłszy onemu wojsku idącemu do Samaryi, rzekł im: Oto, rozgniewawszy się Pan, Bóg ojców waszych, na Judę, podał ich w rękę waszę, a wyście ich pomordowali w popędliwości, która aż do nieba przyszła.'),
-(1704275,59,14,28,10,'A jeszcze lud z Judy i z Jeruzalemu chcecie sobie podbić za niewolników i za niewolnice; azaż i przy was samych nie ma występku przeciw Panu, Bogu waszemu?'),
-(1704276,59,14,28,11,'Przetoż teraz mię słuchajcie, a odwiedźcie więźniów, którycheście pojmali z braci waszych; bo pewnie gniew popędliwości Pańskiej wisi nad wami.'),
-(1704277,59,14,28,12,'Tedy powstali mężowie z książąt synów Efraimowych: Azaryjasz, syn Johananowy, Barachyjasz, syn Mesyllemotowy, i Ezechyjasz, syn Sallumowy, i Amasa, syn Hadlajowy przeciwko tym, którzy się wracali z wojny;'),
-(1704278,59,14,28,13,'I rzekli do nich: Nie wodźcie tu tych więźniów; bo grzech przeciwko Panu na nas myślicie przywieść, przyczyniając do grzechów naszych, i do występków naszych: bo wielki jest grzech nasz, i gniew popędliwości nad Izraelem.'),
-(1704279,59,14,28,14,'Przetoż ono wojsko zostawiło i więźniów i łupy swe przed książętami, i przed wszystkiem zgromadzeniem.'),
-(1704280,59,14,28,15,'A powstawszy mężowie, którzy są z imienia mianowani, wzięli onych więźniów, a wszystkich obnażonych między nimi przyodziali z onych korzyści, a przyodziawszy ich i dawszy im obuwie, nakarmili ich, i napoili ich, i pomazali ich, i odprowadzili na osłach każdego słabego, a przyprowadzili ich do Jerycha, miasta palm, do braci ich: a potem się wrócili do Samaryi.'),
-(1704281,59,14,28,16,'Naonczas posłał król Achaz do królów Assyryjskich, aby mu pomoc dali:'),
-(1704282,59,14,28,17,'Bo jeszcze byli przyciągnęli i Edomczycy, i porazili Judę, a nabrali więźniów.'),
-(1704283,59,14,28,18,'Nadto i Filistynowie wtargnęli do miast w równinach, i na południe do Judy, a wzięli Betsemes, i Ajalon, i Gaderot, i Sokot i wsi jego, i Tamne i wsi jego, i Gimzo i wsi jego, a mieszkali w nich.'),
-(1704284,59,14,28,19,'Pan bowiem poniżał Judę dla Achaza, króla Izraelskiego, przeto, iż odwrócił Judę, aby się przewrotnie obchodził z Panem.'),
-(1704285,59,14,28,20,'I przyciągnął do niego Tyglat Filneser, król Assyryjski, który go bardziej ucisnął, aniżeli mu pomógł.'),
-(1704286,59,14,28,21,'A chociaż pobrał Achaz skarby z domu Pańskiego, i z domu królewskiego, i od książąt, a dał królowi Assyryjskiemu, przecież go nie ratował.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1704287,59,14,28,22,'A czasu największego swego ucisku przyczyniał grzechów przeciwko Panu. Takić był król Achaz.'),
 (1704288,59,14,28,23,'Albowiem ofiarował bogom z Damaszku, od których był porażony, i mówił: Ponieważ bogowie królów Syryjskich pomagają im, będę im ofiarował, aby mię ratowali; ale mu oni byli na upadek, i wszystkiemu Izraelowi.'),
 (1704289,59,14,28,24,'Przetoz pobrał Achaz naczynia domu Bożego, i pokruszył one naczynia domu Bożego, i zamknął drzwi domu Pańskiego, i pobudował sobie ołtarze po wszystkich kątach w Jeruzalemie.'),
 (1704290,59,14,28,25,'Także i w każdem mieście Judzkiem poczynił wyżyny, aby kadził bogom cudzym, i wzruszył ku gniewu Pana, Boga ojców swoich,'),
 (1704291,59,14,28,26,'Ale inne sprawy jego, i wszystkie postępki jego, pierwsze i poślednie, zapisane są w księgach o królach Judzkich i Izraelskich.'),
 (1704292,59,14,28,27,'I zasnął Achaz z ojcami swymi, i pochowali go w mieście w Jeruzalemie; bo go nie wprowadzili do grobów królów Izraelskich; a Ezechyjasz, syn jego, królował miasto niego.'),
-(1704293,59,14,29,1,'A Ezechyjasz gdy począł królować, miał dwadzieścia i pięć lat; a dwadzieścia i dziewięć lat królował w Jeruzalemie. Imię matki jego Abi, córka Zacharyjaszowa.'),
-(1704294,59,14,29,2,'A czynił co było dobrego przed oczami Pańskiemi, według wszystkiego, jako czynił Dawid ojciec jego.'),
-(1704295,59,14,29,3,'Ten roku pierwszego królowania swego, miesiąca pierwszego, otworzył drzwi domu Pańskiego, i poprawił je.'),
-(1704296,59,14,29,4,'I przywiódł kapłanów i Lewitów, a zgromadził ich na ulicę wschodnią.'),
-(1704297,59,14,29,5,'I rzekł do nich: Słuchajcie mię Lewitowie: Teraz się poświęćcie: poświęćcie też i dom Pana, Boga ojców waszych, i wyrzućcie plugastwa z świątnicy:'),
-(1704298,59,14,29,6,'Albowiem zgrzeszyli ojcowie nasi, i czynili złe przed oczyma Pana, Boga naszego, opuszczając go, i odwracając oblicza swoje od przybytku Pańskiego, a obracając się tyłem do niego.'),
-(1704299,59,14,29,7,'Zamknęli też drzwi u przysionka, i pogasili lampy, a kadzidłem nie kadzili, ani całopalenia nie ofiarowali w świątnicy Bogu Izraelskiemu.'),
-(1704300,59,14,29,8,'Przetoż był gniew Pański nad Judą, i nad Jeruzalemem, a podał ich na rozproszenie, na spustoszenie, i na pośmiech, jako sami widzicie oczyma waszemi.'),
-(1704301,59,14,29,9,'Bo oto polegli ojcowie nasi od miecza, a synowie nasi, i córki nasze, i żony nasze zawiedzione są w niewolę dla tego.'),
-(1704302,59,14,29,10,'Teraz tedy umyśliłem uczynić przymierze z Panem, Bogiem Izraelskim, aby odwrócił od nas gniew popędliwości swojej.'),
-(1704303,59,14,29,11,'Synowie moi! nie bądźcież już niedbałymi; bo was Pan obrał, abyście stojąc przed nim służyli mu, a byli sługami jego, i kadzili mu.'),
-(1704304,59,14,29,12,'Tedy powstali Lewitowie: Machat, syn Amasajowy, i Joel, syn Azaryjaszowy, z synów Kaatowych, a z synów Merarego: Cys, syn Abdy, i Azaryjasz, syn Jehaleelowy; a z Giersończyków: Joach, syn Zamy, i Eden, syn Joachowy:'),
-(1704305,59,14,29,13,'A z synów Elisafanowych: Symry i Jehijel: a z synów Asafowych: Zacharyjasz i Matanijasz;'),
-(1704306,59,14,29,14,'A z synów Hemanowych: Jehijel i Symchy; a z synów Jedytunowych: Semejasz i Uzyjel.'),
-(1704307,59,14,29,15,'I zgromadzili braci swych, którzy poświęciwszy się przyszli według rozkazania królewskiego, i rozkazania Pańskiego, aby wyczyścili dom Pański.'),
-(1704308,59,14,29,16,'A wszedłszy kapłani do domu Pańskiego, aby go oczyścili, wynieśli wszystkie plugastwa, które znaleźli w kościele Pańskim, do sieni domu Pańskiego; a Lewitowie zabrawszy to wynieśli precz do potoku Cedron.'),
-(1704309,59,14,29,17,'I poczęli pierwszego dnia miesiąca pierwszego poświęcać, a dnia ósmego tego miesiąca weszli do przysionku Pańskiego i poświęcali dom Pański przez ośm dni, a dnia szesnastego, miesiąca pierwszego, dokończyli.'),
-(1704310,59,14,29,18,'Potem weszli do króla Ezechyjasza, i rzekli: Oczyściliśmy wszystek dom Pański, i ołtarz całopalenia, i wszystkie naczynia jego, i stół pokładny i wszystkie naczynia jego;'),
-(1704311,59,14,29,19,'Także wszystko naczynie, które był odrzucił król Achaz za królowania swego, gdy grzeszył, zgotowaliśmy i poświęcili; a oto są przed ołtarzem Pańskim.'),
-(1704312,59,14,29,20,'A tak wstawszy rano król Ezechyjasz zgromadził przedniejszych miasta, i szedł do domu Pańskiego.'),
-(1704313,59,14,29,21,'I przywiedziono mu cielców siedm, i baranów siedm, i baranków siedm, i kozłów siedm, na ofiarę za grzech, za królestwo, i za świątnicę, i za Judę, a rozkazał synom Aaronowym, kapłanom, aby ofiarowali na ołtarzu Pańskim.'),
-(1704314,59,14,29,22,'A tak pobili one woły, a kapłani wziąwszy krew ich kropili po ołtarzu; pobili też i barany, a kropili krwią ich po ołtarzu; pobili też i baranki, a kropili krwią ich po ołtarzu.'),
-(1704315,59,14,29,23,'Przywiedli kozły też na ofiarę za grzech przed króla i przed zgromadzenie, którzy włożyli ręce swoje na nie.'),
-(1704316,59,14,29,24,'I pobili je kapłani, i oczyścili krwią ich ołtarz na oczyszczenie wszystkiego Izraela; albowiem za wszystkiego Izraela rozkazał król ofiarować całopalenie i ofiarę za grzech.'),
-(1704317,59,14,29,25,'Postanowił też i Lewitów w domu Pańskim z cymbałami, i z cytrami, i z harfami, według rozkazania Dawidowego, i Gada, widzącego królewskiego, i Natana proroka; bo to było rozkazanie Pańskie przez proroków jego.'),
-(1704318,59,14,29,26,'A tak stali Lewitowie z instrumentami Dawidowemi, i kapłani z trąbami.'),
-(1704319,59,14,29,27,'I rozkazał Ezechyjasz, aby ofiarowali całopalenia na ołtarzu; a gdy się zaczęło całopalenie, poczęło się śpiewanie Panu, i trąbienie, i granie na instrumentach Dawida, króla Izraelskiego.'),
-(1704320,59,14,29,28,'Tedy wszystko zgromadzenie kłaniało się, a śpiewacy śpiewali, i trębacze trąbili; co wszystko trwało, póki się nie dokończyło całopalenie.'),
-(1704321,59,14,29,29,'A gdy się skończyło całopalenie, poklęknęli król i wszyscy, którzy z nim byli, i modlili się.'),
-(1704322,59,14,29,30,'Tedy rozkazał król Ezechyjasz i książęta Lewitom, aby chwalili Pana słowy Dawidowemi, i Asafa, widzącego; chwalili z weselem wielkiem, a kłaniając się modlili się.'),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (1704323,59,14,29,31,'Zatem rzekł Ezechyjasz, mówiąc: Terazeście poświęcili ręce wasze Panu; przystąpcież, a przywiedźcie ofiary spokojne, i ofiary chwały do domu Pańskiego. Przetoż przywiodło ono zgromadzenie ofiary spokojne i ofiary chwały, i każdy ochotnego serca przywiódł ofiary na całopalenie.'),
 (1704324,59,14,29,32,'I była liczba ofiar na całopalenie, które przywiodło zgromadzenie, wołów siedmdziesiąt, baranów sto, baranków dwieście, wszystko to na całopalenie Panu.'),
 (1704325,59,14,29,33,'Innych też rzeczy poświęconych było: wołów sześć set, i owiec trzy tysiące,'),

@@ -24,8 +24,8 @@ final class M240101000004CreateVersesTable implements RevertibleMigrationInterfa
             'text' => ColumnBuilder::text()->notNull(),
         ]);
 
-        // NOTE: no UNIQUE(version_id, book_id, chapter, verse) yet — some
-        // source dumps still contain divergent duplicates (see docs/data-quality.md).
+        // The unique (version_id, book_id, chapter, verse) index is added
+        // by M240101000005AddUniqueVerseIndex.
         $b->createIndex('verses', 'idx_verses_lookup', ['version_id', 'book_id', 'chapter', 'verse']);
         $b->createIndex('verses', 'idx_verses_book_chap', ['book_id', 'chapter', 'verse']);
     }

@@ -15483,7 +15483,7 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (397735,14,19,95,9,'Ali eles me tentaram e me puseram à prova, apesar de terem visto tudo que fiz.'),
 (397736,14,19,95,10,'Por quarenta anos estive irado com eles e disse: ´São um povo cujo coração sempre se afasta de mim; recusam-se a andar em meus caminhos.'),
 (397737,14,19,95,11,'Assim, jurei em minha ira: ´Jamais entrarão em meu descanso``.'),
-(397738,14,19,95,95,''),
+
 (397739,14,19,96,1,'Cantem ao Senhor um cântico novo! Toda a terra cante ao Senhor!'),
 (397740,14,19,96,2,'Cantem ao Senhor e louvem o seu nome; proclamem todos os dias a sua salvação.'),
 (397741,14,19,96,3,'Anunciem a sua glória entre as nações, contem a todos as suas maravilhas.'),

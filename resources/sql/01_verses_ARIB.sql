@@ -24877,7 +24877,7 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (24849,1,42,22,53,'Todos os dias estava eu convosco no templo, e não estendestes as mãos contra mim; mas esta é a vossa hora e o poder das trevas.'),
 (24850,1,42,22,54,'Então, prendendo-o, o levaram e o introduziram na casa do sumo sacerdote; e Pedro seguia-o de longe.'),
 (24851,1,42,22,55,'E tendo eles acendido fogo no meio do pátio e havendo-se sentado à roda, sentou-se Pedro entre eles.'),
-(24852,1,42,22,56,''),
+
 (24853,1,42,22,57,'Mas Pedro o negou, dizendo: Mulher, não o conheço.'),
 (24854,1,42,22,58,'Daí a pouco, outro o viu, e disse: Tu também és um deles. Mas Pedro disse: Homem, não sou.'),
 (24855,1,42,22,59,'E, tendo passado quase uma hora, outro afirmava, dizendo: Certamente este também estava com ele, pois é galileu.'),

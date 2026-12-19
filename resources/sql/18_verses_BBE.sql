@@ -15099,7 +15099,7 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (521765,18,19,75,8,'For in the hand of the Lord is a cup, and the wine is red; it is well mixed, overflowing from his hand: he will make all the sinners of the earth take of it, even to the last drop.'),
 (521766,18,19,75,9,'But I will ever be full of joy, making songs of praise to the God of Jacob.'),
 (521767,18,19,75,10,'By him will all the horns of the sinners be cut off; but the horns of the upright will be lifted up.'),
-(521768,18,19,76,1,'<To the chief music-maker; put to Neginoth. A Psalm. Of Asaph. A Song.>'),
+
 (521769,18,19,76,1,'In Judah is the knowledge of God; his name is great in Israel,'),
 (521770,18,19,76,2,'In Salem is his tent, his resting-place in Zion.'),
 (521771,18,19,76,3,'There were the arrows of the bow broken, there he put an end to body-cover, sword, and fight. (Selah.)'),
@@ -26112,7 +26112,7 @@ INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES
 (532767,18,43,1,36,'And looking at Jesus while he was walking he said, See, there is the Lamb of God!'),
 (532768,18,43,1,37,'Hearing what he said, the two disciples went after Jesus.'),
 (532769,18,43,1,38,'And Jesus, turning round, saw them coming after him and said to them, What are you looking for? They said to him, Rabbi (which is to say, Master), where are you living?'),
-(532770,18,43,1,38,'+'),
+
 (532771,18,43,1,39,'He said to them, Come and see. They went with him then and saw where he was living; and they were with him all that day: it was then about the tenth hour of the day.'),
 (532772,18,43,1,40,'Andrew, Simon Peter''s brother, was one of the two men who, hearing what John said, went after Jesus.'),
 (532773,18,43,1,41,'Early in the morning he came across his brother and said to him, We have made discovery! It is the Messiah! (which is to say, the Christ).'),

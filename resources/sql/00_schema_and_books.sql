@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS verses (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_versions_code_unique ON versions(code);
-CREATE INDEX IF NOT EXISTS idx_verses_lookup ON verses(version_id, book_id, chapter, verse);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_verses_unique_ref ON verses(version_id, book_id, chapter, verse);
 CREATE INDEX IF NOT EXISTS idx_verses_book_chap ON verses(book_id, chapter, verse);
 
 INSERT INTO testaments (id, name, name_pt) VALUES (1, 'Old Testament', 'Antigo Testamento');

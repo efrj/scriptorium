@@ -95,15 +95,24 @@ body {
     margin-bottom: 0.2rem;
     border-radius: 6px;
     transition: background-color 0.15s ease;
+    cursor: pointer;
 }
 
-.verse-item:hover {
+.verse-item:hover,
+.verse-item.actions-open {
     background-color: rgba(59, 130, 246, 0.08);
 }
 
-.verse-item.highlighted {
+.verse-item.highlighted,
+.verse-compare-row.highlighted {
     background-color: var(--verse-highlight);
     box-shadow: 0 0 0 2px var(--accent-color);
+    border-radius: 6px;
+}
+
+.verse-compare-row.highlighted {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
 }
 
 .verse-number {
@@ -122,10 +131,36 @@ body {
     right: 8px;
     top: 50%;
     transform: translateY(-50%);
+    align-items: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 2px 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 2;
 }
 
-.verse-item:hover .verse-actions {
+.verse-item:hover .verse-actions,
+.verse-item:focus-within .verse-actions,
+.verse-item.actions-open .verse-actions {
     display: inline-flex;
+}
+
+@media (hover: none), (max-width: 767.98px) {
+    .verse-item:hover .verse-actions {
+        display: none;
+    }
+
+    .verse-item.actions-open .verse-actions,
+    .verse-item.highlighted .verse-actions {
+        display: flex;
+        position: static;
+        transform: none;
+        width: fit-content;
+        margin-top: 0.4rem;
+        gap: 0.25rem;
+        padding: 4px 6px;
+    }
 }
 
 /* Navigation Toolbar */

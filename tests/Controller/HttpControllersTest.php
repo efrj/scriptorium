@@ -88,6 +88,10 @@ final class HttpControllersTest extends TestCase
         self::assertStringContainsString('Segundo capítulo', $body);
         self::assertStringContainsString('rel="canonical"', $body);
         self::assertStringContainsString('Gênesis capítulo 2', $body);
+        self::assertStringContainsString('btn-copy-verse-link', $body);
+        self::assertStringContainsString('data-nav-prev="true"', $body);
+        self::assertStringNotContainsString('onchange=', $body);
+        self::assertStringNotContainsString('onclick=', $body);
     }
 
     public function testBibleIndexReturns503WhenDatabaseHasNoData(): void

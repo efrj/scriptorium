@@ -54,8 +54,8 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
 
             <!-- Chapter Selector -->
             <div class="col-3 col-md-2">
-                <label class="form-label small text-muted mb-1"><i class="bi bi-hash me-1"></i>Capítulo:</label>
-                <select name="c" id="select-chapter" class="form-select form-select-sm" onchange="this.form.submit()">
+                <label class="form-label small text-muted mb-1" for="select-chapter"><i class="bi bi-hash me-1"></i>Capítulo:</label>
+                <select name="c" id="select-chapter" class="form-select form-select-sm" data-auto-submit-select="true">
                     <?php for ($c = 1; $c <= $totalChapters; $c++): ?>
                         <option value="<?= $c ?>" <?= $c === $chapter ? 'selected' : '' ?>>
                             <?= $c ?>
@@ -80,7 +80,8 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
             <!-- Compare Shortcut -->
             <div class="col-12 col-md-1 d-flex align-items-end">
                 <a href="<?= $url('bible.compare', ['b' => $currentBook->id, 'c' => $chapter, 'v1' => $currentVersion->id]) ?>"
-                    class="btn btn-sm btn-outline-primary w-100" title="Comparar este capítulo com outras versões">
+                    class="btn btn-sm btn-outline-primary w-100" title="Comparar este capítulo com outras versões"
+                    aria-label="Comparar este capítulo com outras versões">
                     <i class="bi bi-columns-gap"></i>
                 </a>
             </div>
@@ -92,7 +93,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
         <div>
             <?php if ($prevLink): ?>
                 <a href="<?= $url('bible.index', $prevLink) ?>"
-                    class="btn btn-outline-secondary btn-sm px-3">
+                    class="btn btn-outline-secondary btn-sm px-3" data-nav-prev="true" title="Capítulo anterior (seta ←)">
                     <i class="bi bi-chevron-left me-1"></i> Anterior
                 </a>
             <?php else: ?>
@@ -112,7 +113,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
         <div>
             <?php if ($nextLink): ?>
                 <a href="<?= $url('bible.index', $nextLink) ?>"
-                    class="btn btn-outline-secondary btn-sm px-3">
+                    class="btn btn-outline-secondary btn-sm px-3" data-nav-next="true" title="Próximo capítulo (seta →)">
                     Próximo <i class="bi bi-chevron-right ms-1"></i>
                 </a>
             <?php else: ?>
@@ -134,19 +135,27 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
                     <?php
                     $isHighlighted = ($highlightVerse !== null && $highlightVerse === $verse->verse);
                     $verseRef = "{$bookName} {$chapter}:{$verse->verse} ({$currentVersion->code})";
+                    $verseLink = $url('bible.index', ['v' => $currentVersion->id, 'b' => $currentBook->id, 'c' => $chapter, 'verse' => $verse->verse]);
                     ?>
                     <div class="verse-item <?= $isHighlighted ? 'highlighted' : '' ?>" id="v-<?= $verse->verse ?>">
                         <span class="verse-number"><?= $verse->verse ?></span>
                         <span class="verse-text"><?= htmlspecialchars($verse->text) ?></span>
                         <span class="verse-actions">
                             <button type="button" class="btn btn-xs btn-outline-secondary btn-copy-verse py-0 px-1"
-                                title="Copiar versículo" data-text="<?= htmlspecialchars($verse->text) ?>"
+                                title="Copiar versículo" aria-label="Copiar versículo <?= $verse->verse ?>"
+                                data-text="<?= htmlspecialchars($verse->text) ?>"
                                 data-ref="<?= htmlspecialchars($verseRef) ?>">
                                 <i class="bi bi-clipboard"></i>
                             </button>
+                            <button type="button" class="btn btn-xs btn-outline-secondary btn-copy-verse-link py-0 px-1 ms-1"
+                                title="Copiar link do versículo" aria-label="Copiar link do versículo <?= $verse->verse ?>"
+                                data-verse-url="<?= $verseLink ?>">
+                                <i class="bi bi-link-45deg"></i>
+                            </button>
                             <a href="<?= $url('bible.compare', ['b' => $currentBook->id, 'c' => $chapter, 'verse' => $verse->verse]) ?>"
                                 class="btn btn-xs btn-outline-primary py-0 px-1 ms-1"
-                                title="Comparar este versículo em até 3 versões">
+                                title="Comparar este versículo em até 3 versões"
+                                aria-label="Comparar versículo <?= $verse->verse ?> em até 3 versões">
                                 <i class="bi bi-columns-gap"></i>
                             </a>
                         </span>
@@ -167,8 +176,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
             <span></span>
         <?php endif; ?>
 
-        <a href="#top" class="btn btn-light border btn-sm"
-            onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+        <a href="#top" class="btn btn-light border btn-sm" data-scroll-top="true">
             <i class="bi bi-arrow-up me-1"></i> Voltar ao topo
         </a>
 

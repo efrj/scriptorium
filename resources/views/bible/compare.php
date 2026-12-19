@@ -40,8 +40,8 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
         <form method="GET" action="<?= $url('bible.compare') ?>" class="row g-2 align-items-center">
             <!-- Columns count selector -->
             <div class="col-6 col-md-2">
-                <label class="form-label small text-muted mb-1"><i class="bi bi-layout-three-columns me-1"></i>Qtd. Versões:</label>
-                <select name="cols" class="form-select form-select-sm" onchange="this.form.submit()">
+                <label class="form-label small text-muted mb-1" for="select-cols"><i class="bi bi-layout-three-columns me-1"></i>Qtd. Versões:</label>
+                <select name="cols" id="select-cols" class="form-select form-select-sm" data-auto-submit-select="true">
                     <option value="1" <?= $numColumns === 1 ? 'selected' : '' ?>>1 Versão</option>
                     <option value="2" <?= $numColumns === 2 ? 'selected' : '' ?>>2 Versões</option>
                     <option value="3" <?= $numColumns === 3 ? 'selected' : '' ?>>3 Versões</option>
@@ -87,8 +87,8 @@ $ver3 = $versionMap[$v3] ?? ($versions[2] ?? $versions[0]);
 
             <!-- Chapter Selector -->
             <div class="col-3 col-md-1">
-                <label class="form-label small text-muted mb-1"><i class="bi bi-hash me-1"></i>Cap.:</label>
-                <select name="c" id="select-chapter" class="form-select form-select-sm" onchange="this.form.submit()">
+                <label class="form-label small text-muted mb-1" for="select-chapter"><i class="bi bi-hash me-1"></i>Cap.:</label>
+                <select name="c" id="select-chapter" class="form-select form-select-sm" data-auto-submit-select="true">
                     <?php for ($c = 1; $c <= $totalChapters; $c++): ?>
                         <option value="<?= $c ?>" <?= $c === $chapter ? 'selected' : '' ?>>
                             <?= $c ?>
@@ -99,8 +99,8 @@ $ver3 = $versionMap[$v3] ?? ($versions[2] ?? $versions[0]);
 
             <!-- View Mode (Columns vs Row-by-Row) -->
             <div class="col-3 col-md-1">
-                <label class="form-label small text-muted mb-1"><i class="bi bi-eye me-1"></i>Modo:</label>
-                <select name="mode" class="form-select form-select-sm" onchange="this.form.submit()">
+                <label class="form-label small text-muted mb-1" for="select-mode"><i class="bi bi-eye me-1"></i>Modo:</label>
+                <select name="mode" id="select-mode" class="form-select form-select-sm" data-auto-submit-select="true">
                     <option value="columns" <?= $viewMode === 'columns' ? 'selected' : '' ?>>Colunas</option>
                     <option value="verses" <?= $viewMode === 'verses' ? 'selected' : '' ?>>Linhas</option>
                 </select>
@@ -119,13 +119,13 @@ $ver3 = $versionMap[$v3] ?? ($versions[2] ?? $versions[0]);
 
         <div class="d-flex gap-2">
             <?php if ($chapter > 1): ?>
-                <a href="<?= $url('bible.compare', ['cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3, 'b' => $currentBook->id, 'c' => $chapter - 1, 'mode' => $viewMode]) ?>" class="btn btn-outline-secondary btn-sm">
+                <a href="<?= $url('bible.compare', ['cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3, 'b' => $currentBook->id, 'c' => $chapter - 1, 'mode' => $viewMode]) ?>" class="btn btn-outline-secondary btn-sm" data-nav-prev="true" title="Capítulo anterior (seta ←)">
                     <i class="bi bi-chevron-left me-1"></i> Cap. <?= $chapter - 1 ?>
                 </a>
             <?php endif; ?>
 
             <?php if ($chapter < $totalChapters): ?>
-                <a href="<?= $url('bible.compare', ['cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3, 'b' => $currentBook->id, 'c' => $chapter + 1, 'mode' => $viewMode]) ?>" class="btn btn-outline-secondary btn-sm">
+                <a href="<?= $url('bible.compare', ['cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3, 'b' => $currentBook->id, 'c' => $chapter + 1, 'mode' => $viewMode]) ?>" class="btn btn-outline-secondary btn-sm" data-nav-next="true" title="Próximo capítulo (seta →)">
                     Cap. <?= $chapter + 1 ?> <i class="bi bi-chevron-right ms-1"></i>
                 </a>
             <?php endif; ?>
@@ -162,7 +162,7 @@ $ver3 = $versionMap[$v3] ?? ($versions[2] ?? $versions[0]);
                                         <span class="verse-number"><?= $v->verse ?></span>
                                         <span class="verse-text"><?= htmlspecialchars($v->text) ?></span>
                                         <span class="verse-actions">
-                                            <button type="button" class="btn btn-xs btn-outline-secondary btn-copy-verse py-0 px-1" data-text="<?= htmlspecialchars($v->text) ?>" data-ref="<?= htmlspecialchars($ref) ?>" title="Copiar">
+                                            <button type="button" class="btn btn-xs btn-outline-secondary btn-copy-verse py-0 px-1" data-text="<?= htmlspecialchars($v->text) ?>" data-ref="<?= htmlspecialchars($ref) ?>" title="Copiar versículo" aria-label="Copiar versículo <?= $v->verse ?>">
                                                 <i class="bi bi-clipboard"></i>
                                             </button>
                                         </span>

@@ -5,7 +5,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initFontSize();
+    initUiHelpers();
     initVerseNavigation();
+    initKeyboardNavigation();
     initLazyPickers();
 });
 
@@ -133,8 +135,33 @@ function setFontSize(remValue) {
     localStorage.setItem('bible_font_size', remValue.toString());
 }
 
-// 3. Verse click / copy / highlight
+// 3. UI Helpers (auto-submit selects & smooth scroll to top)
+function initUiHelpers() {
+    document.querySelectorAll('[data-auto-submit-select="true"]').forEach(select => {
+        select.addEventListener('change', () => {
+            if (select.form) {
+                select.form.submit();
+            }
+        });
+    });
+
+    document.querySelectorAll('[data-scroll-top="true"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+}
+
+// 4. Verse navigation, auto-scroll, copy text/link, and touch-friendly actions
 function initVerseNavigation() {
+    const initialHighlighted = document.querySelector('.verse-item.highlighted, .verse-compare-row.highlighted');
+    if (initialHighlighted) {
+        requestAnimationFrame(() => {
+            initialHighlighted.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    }
+
     const verseSelect = document.getElementById('select-verse');
     if (verseSelect) {
         verseSelect.addEventListener('change', () => {
@@ -149,26 +176,107 @@ function initVerseNavigation() {
         });
     }
 
-    // Copy verse button
+    // Tap/click on a verse reveals its action bar (essential on touch devices)
+    document.querySelectorAll('.verse-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+            if (e.target.closest('.verse-actions')) return;
+            const selection = window.getSelection();
+            if (selection && selection.toString().trim().length > 0) return;
+
+            const isAlreadyOpen = item.classList.contains('actions-open');
+            document.querySelectorAll('.verse-item.actions-open').forEach(openItem => {
+                openItem.classList.remove('actions-open');
+            });
+            if (!isAlreadyOpen) {
+                item.classList.add('actions-open');
+            }
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.verse-item')) {
+            document.querySelectorAll('.verse-item.actions-open').forEach(openItem => {
+                openItem.classList.remove('actions-open');
+            });
+        }
+    });
+
+    // Copy verse text button
     document.querySelectorAll('.btn-copy-verse').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const text = btn.getAttribute('data-text');
-            const ref = btn.getAttribute('data-ref');
-            const full = `"${text}" - ${ref}`;
-
-            navigator.clipboard.writeText(full).then(() => {
-                const originalHtml = btn.innerHTML;
-                btn.innerHTML = '<i class="bi bi-check text-success"></i>';
-                setTimeout(() => { btn.innerHTML = originalHtml; }, 2000);
-            });
+            const text = btn.getAttribute('data-text') || '';
+            const ref = btn.getAttribute('data-ref') || '';
+            copyWithFeedback(btn, `"${text}" - ${ref}`);
         });
     });
+
+    // Copy direct verse link button
+    document.querySelectorAll('.btn-copy-verse-link').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const relativeUrl = btn.getAttribute('data-verse-url');
+            if (!relativeUrl) return;
+            const absoluteUrl = new URL(relativeUrl, window.location.origin).href;
+            copyWithFeedback(btn, absoluteUrl);
+        });
+    });
+}
+
+function copyWithFeedback(btn, text) {
+    const showCopied = () => {
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check text-success"></i>';
+        setTimeout(() => { btn.innerHTML = originalHtml; }, 2000);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text, showCopied));
+    } else {
+        fallbackCopy(text, showCopied);
+    }
+}
+
+function fallbackCopy(text, onSuccess) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+        if (document.execCommand('copy')) {
+            onSuccess();
+        }
+    } finally {
+        document.body.removeChild(textarea);
+    }
 }
 
 function highlightElement(el) {
     document.querySelectorAll('.verse-item.highlighted').forEach(item => item.classList.remove('highlighted'));
     el.classList.add('highlighted');
+}
+
+// 5. Keyboard navigation (ArrowLeft / ArrowRight for previous / next chapter)
+function initKeyboardNavigation() {
+    const prevLink = document.querySelector('a[data-nav-prev="true"]');
+    const nextLink = document.querySelector('a[data-nav-next="true"]');
+    if (!prevLink && !nextLink) return;
+
+    document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        const target = e.target;
+        if (target && (target.matches('input, textarea, select') || target.isContentEditable)) return;
+        if (document.querySelector('.modal.show')) return;
+
+        if (e.key === 'ArrowLeft' && prevLink) {
+            window.location.href = prevLink.href;
+        } else if (e.key === 'ArrowRight' && nextLink) {
+            window.location.href = nextLink.href;
+        }
+    });
 }
 
 // 5. Modal Version Picker with Live Search, Tabs, and Radio Selection

@@ -77,7 +77,7 @@ $canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
                 <span>Scriptorium</span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Alternar navegação">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -108,10 +108,10 @@ $canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
                 <!-- Theme & Font Size Controls -->
                 <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
                     <!-- Font size adjuster -->
-                    <div class="btn-group btn-group-sm" role="group" title="Tamanho da Fonte">
-                        <button type="button" class="btn btn-outline-light" id="btn-font-decrease" title="Diminuir Fonte">A-</button>
-                        <button type="button" class="btn btn-outline-light" id="btn-font-reset" title="Tamanho Padrão">A</button>
-                        <button type="button" class="btn btn-outline-light" id="btn-font-increase" title="Aumentar Fonte">A+</button>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Tamanho da Fonte" title="Tamanho da Fonte">
+                        <button type="button" class="btn btn-outline-light" id="btn-font-decrease" title="Diminuir Fonte" aria-label="Diminuir tamanho da fonte">A-</button>
+                        <button type="button" class="btn btn-outline-light" id="btn-font-reset" title="Tamanho Padrão" aria-label="Restaurar tamanho padrão da fonte">A</button>
+                        <button type="button" class="btn btn-outline-light" id="btn-font-increase" title="Aumentar Fonte" aria-label="Aumentar tamanho da fonte">A+</button>
                     </div>
 
                     <!-- Theme toggle dropdown -->

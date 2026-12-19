@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Command;
 
 use PDO;
+use PDOStatement;
+use RuntimeException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -22,9 +24,6 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 final class AuditBibleCommand extends Command
 {
-    protected static $defaultName = 'bible/audit';
-    protected static $defaultDescription = 'Audits bible data quality (duplicates, orphans, chapter counts).';
-
     public function __construct(
         private readonly PDO $pdo,
     ) {
@@ -45,7 +44,7 @@ final class AuditBibleCommand extends Command
         $io->title('Scriptorium - Bible Data Audit');
 
         foreach (['testaments', 'books', 'versions', 'verses'] as $table) {
-            $io->writeln(sprintf(' %s: %s rows', $table, $this->pdo->query("SELECT COUNT(*) FROM $table")->fetchColumn()));
+            $io->writeln(sprintf(' %s: %d rows', $table, $this->scalarInt("SELECT COUNT(*) FROM $table")));
         }
 
         $issues = 0;
@@ -71,15 +70,15 @@ final class AuditBibleCommand extends Command
         }
 
         $io->section('Integrity');
-        $orphanBooks = (int) $this->pdo->query('SELECT COUNT(*) FROM verses WHERE book_id NOT IN (SELECT id FROM books)')->fetchColumn();
-        $orphanVersions = (int) $this->pdo->query('SELECT COUNT(*) FROM verses WHERE version_id NOT IN (SELECT id FROM versions)')->fetchColumn();
-        $emptyTexts = (int) $this->pdo->query("SELECT COUNT(*) FROM verses WHERE TRIM(text) = ''")->fetchColumn();
+        $orphanBooks = $this->scalarInt('SELECT COUNT(*) FROM verses WHERE book_id NOT IN (SELECT id FROM books)');
+        $orphanVersions = $this->scalarInt('SELECT COUNT(*) FROM verses WHERE version_id NOT IN (SELECT id FROM versions)');
+        $emptyTexts = $this->scalarInt("SELECT COUNT(*) FROM verses WHERE TRIM(text) = ''");
         $io->writeln(" Verses without book: $orphanBooks | without version: $orphanVersions | empty text: $emptyTexts");
         $issues += $orphanBooks + $orphanVersions + $emptyTexts;
 
         $io->section('Books where the highest present chapter exceeds chapters_count');
         $io->writeln(' (Expected for some versifications; the reader derives chapters per version.)');
-        $rows = $this->pdo->query(
+        $rows = $this->queryStatement(
             'SELECT b.id, b.name_pt, b.chapters_count, (SELECT MAX(chapter) FROM verses v WHERE v.book_id = b.id) AS max_chapter
              FROM books b ORDER BY b.id',
         )->fetchAll(PDO::FETCH_ASSOC);
@@ -108,10 +107,14 @@ final class AuditBibleCommand extends Command
             ? 'HAVING COUNT(*) > 1 AND COUNT(DISTINCT text) = 1'
             : 'HAVING COUNT(*) > 1 AND COUNT(DISTINCT text) > 1';
 
-        $row = $this->pdo->query(
+        $row = $this->queryStatement(
             "SELECT COUNT(*) AS groups_count, COALESCE(SUM(c - 1), 0) AS extra
              FROM (SELECT COUNT(*) AS c FROM verses GROUP BY version_id, book_id, chapter, verse $having) d",
         )->fetch(PDO::FETCH_ASSOC);
+
+        if (!is_array($row)) {
+            return [0, 0];
+        }
 
         return [(int) $row['groups_count'], (int) $row['extra']];
     }
@@ -119,12 +122,27 @@ final class AuditBibleCommand extends Command
     /** @return array<int, array{code: string, c: int}> */
     private function duplicatesByVersion(): array
     {
-        return $this->pdo->query(
+        return $this->queryStatement(
             'SELECT v.code AS code, COUNT(*) AS c
              FROM (SELECT version_id FROM verses GROUP BY version_id, book_id, chapter, verse HAVING COUNT(*) > 1) d
              JOIN versions v ON v.id = d.version_id
              GROUP BY v.code ORDER BY c DESC',
         )->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    private function queryStatement(string $sql): PDOStatement
+    {
+        $stmt = $this->pdo->query($sql);
+        if ($stmt === false) {
+            throw new RuntimeException('Audit query failed: ' . $sql);
+        }
+
+        return $stmt;
+    }
+
+    private function scalarInt(string $sql): int
+    {
+        return (int) $this->queryStatement($sql)->fetchColumn();
     }
 
     private function deleteIdenticalDuplicates(): int

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Command;
 
 use PDO;
+use PDOStatement;
+use RuntimeException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -14,9 +16,6 @@ use Throwable;
 
 final class ImportBibleCommand extends Command
 {
-    protected static $defaultName = 'bible/import';
-    protected static $defaultDescription = 'Imports and seeds all consolidated Bible versions into configured database.';
-
     public function __construct(
         private readonly PDO $pdo,
     ) {
@@ -77,7 +76,7 @@ final class ImportBibleCommand extends Command
                 $targetPdo->exec('DELETE FROM testaments;');
 
                 // 1. Testaments
-                $stmt = $srcDb->query('SELECT id, name, name_pt FROM testaments ORDER BY id');
+                $stmt = $this->queryStatement($srcDb, 'SELECT id, name, name_pt FROM testaments ORDER BY id');
                 $insert = $targetPdo->prepare('INSERT INTO testaments (id, name, name_pt) VALUES (?, ?, ?)');
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                     $insert->execute([(int) $row['id'], $row['name'], $row['name_pt']]);
@@ -85,7 +84,7 @@ final class ImportBibleCommand extends Command
                 $io->writeln(' ✔ Testaments imported.');
 
                 // 2. Books
-                $stmt = $srcDb->query('SELECT id, testament_id, position, name, abbreviation, name_pt, abbreviation_pt, chapters_count FROM books ORDER BY id');
+                $stmt = $this->queryStatement($srcDb, 'SELECT id, testament_id, position, name, abbreviation, name_pt, abbreviation_pt, chapters_count FROM books ORDER BY id');
                 $insert = $targetPdo->prepare('INSERT INTO books (id, testament_id, position, name, abbreviation, name_pt, abbreviation_pt, chapters_count) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                     $insert->execute([
@@ -97,7 +96,7 @@ final class ImportBibleCommand extends Command
                 $io->writeln(' ✔ 73 Books imported.');
 
                 // 3. Versions
-                $stmt = $srcDb->query('SELECT id, code, name, language FROM versions ORDER BY id');
+                $stmt = $this->queryStatement($srcDb, 'SELECT id, code, name, language FROM versions ORDER BY id');
                 $insert = $targetPdo->prepare('INSERT INTO versions (id, code, name, language) VALUES (?, ?, ?, ?)');
                 $vCount = 0;
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -108,7 +107,7 @@ final class ImportBibleCommand extends Command
 
                 // 4. Verses
                 $io->writeln(' Importing verses in batches...');
-                $stmt = $srcDb->query('SELECT id, version_id, book_id, chapter, verse, text FROM verses ORDER BY id');
+                $stmt = $this->queryStatement($srcDb, 'SELECT id, version_id, book_id, chapter, verse, text FROM verses ORDER BY id');
                 $insert = $targetPdo->prepare('INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES (?, ?, ?, ?, ?, ?)');
 
                 $targetPdo->beginTransaction();
@@ -151,7 +150,8 @@ final class ImportBibleCommand extends Command
         }
 
         if (is_dir($sqlPath)) {
-            $files = array_values(array_filter((array) glob($sqlPath . '/*.sql'), 'is_file'));
+            $matched = glob($sqlPath . '/*.sql') ?: [];
+            $files = array_values(array_filter($matched, 'is_file'));
             sort($files);
             $io->info(sprintf('Importing %d modular SQL dumps from: %s', count($files), $sqlPath));
 
@@ -159,7 +159,7 @@ final class ImportBibleCommand extends Command
             $progressBar->start();
 
             foreach ($files as $file) {
-                $sql = file_get_contents($file);
+                $sql = $this->readSqlFile($file);
                 if ($isSqlite) {
                     $targetPdo->beginTransaction();
                     $targetPdo->exec($sql);
@@ -174,7 +174,7 @@ final class ImportBibleCommand extends Command
             $io->success('All SQL dumps executed successfully!');
         } else {
             $io->info("Importing from SQL dump: $sqlPath");
-            $sql = file_get_contents($sqlPath);
+            $sql = $this->readSqlFile($sqlPath);
             if ($isSqlite) {
                 $targetPdo->beginTransaction();
                 $targetPdo->exec($sql);
@@ -186,6 +186,26 @@ final class ImportBibleCommand extends Command
         }
 
         return Command::SUCCESS;
+    }
+
+    private function queryStatement(PDO $pdo, string $sql): PDOStatement
+    {
+        $stmt = $pdo->query($sql);
+        if ($stmt === false) {
+            throw new RuntimeException('Query failed: ' . $sql);
+        }
+
+        return $stmt;
+    }
+
+    private function readSqlFile(string $path): string
+    {
+        $sql = file_get_contents($path);
+        if ($sql === false) {
+            throw new RuntimeException(sprintf('Cannot read SQL file "%s".', $path));
+        }
+
+        return $sql;
     }
 
     private function ensureTables(PDO $targetPdo): void

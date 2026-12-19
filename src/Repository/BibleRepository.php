@@ -48,13 +48,14 @@ final class BibleRepository implements BibleRepositoryInterface
             return $this->cachedVersions;
         }
 
+        /** @var list<array<string, mixed>> $rows */
         $rows = $this->query()
             ->select(['id', 'code', 'name', 'language'])
             ->from('versions')
             ->orderBy(['id' => SORT_ASC])
             ->all();
 
-        return $this->cachedVersions = array_map(static fn(array $row) => Version::fromArray($row), $rows);
+        return $this->cachedVersions = array_map(static fn(array $row): Version => Version::fromArray($row), $rows);
     }
 
     public function getVersionById(int $id): ?Version
@@ -83,13 +84,14 @@ final class BibleRepository implements BibleRepositoryInterface
             return $this->cachedTestaments;
         }
 
+        /** @var list<array<string, mixed>> $rows */
         $rows = $this->query()
             ->select(['id', 'name', 'name_pt'])
             ->from('testaments')
             ->orderBy(['id' => SORT_ASC])
             ->all();
 
-        return $this->cachedTestaments = array_map(static fn(array $row) => Testament::fromArray($row), $rows);
+        return $this->cachedTestaments = array_map(static fn(array $row): Testament => Testament::fromArray($row), $rows);
     }
 
     public function getBooks(): array
@@ -98,6 +100,7 @@ final class BibleRepository implements BibleRepositoryInterface
             return $this->cachedBooks;
         }
 
+        /** @var list<array<string, mixed>> $rows */
         $rows = $this->query()
             ->select(['id', 'testament_id', 'position', 'name', 'abbreviation', 'name_pt', 'abbreviation_pt', 'chapters_count'])
             ->from('books')
@@ -105,7 +108,7 @@ final class BibleRepository implements BibleRepositoryInterface
             ->orderBy(['testament_id' => SORT_ASC, 'position' => SORT_ASC])
             ->all();
 
-        return $this->cachedBooks = array_map(static fn(array $row) => Book::fromArray($row), $rows);
+        return $this->cachedBooks = array_map(static fn(array $row): Book => Book::fromArray($row), $rows);
     }
 
     public function getBookById(int $id): ?Book
@@ -150,6 +153,7 @@ final class BibleRepository implements BibleRepositoryInterface
 
     public function getVerses(int $versionId, int $bookId, int $chapter): array
     {
+        /** @var list<array<string, mixed>> $rows */
         $rows = $this->query()
             ->select(['id', 'version_id', 'book_id', 'chapter', 'verse', 'text'])
             ->from('verses')
@@ -157,11 +161,12 @@ final class BibleRepository implements BibleRepositoryInterface
             ->orderBy(['verse' => SORT_ASC])
             ->all();
 
-        return array_map(static fn(array $row) => Verse::fromArray($row), $rows);
+        return array_map(static fn(array $row): Verse => Verse::fromArray($row), $rows);
     }
 
     public function getVerse(int $versionId, int $bookId, int $chapter, int $verse): ?Verse
     {
+        /** @var array<string, mixed>|null $row */
         $row = $this->query()
             ->select(['id', 'version_id', 'book_id', 'chapter', 'verse', 'text'])
             ->from('verses')
@@ -177,6 +182,7 @@ final class BibleRepository implements BibleRepositoryInterface
             return [];
         }
 
+        /** @var list<array<string, mixed>> $rows */
         $rows = $this->query()
             ->select(['id', 'version_id', 'book_id', 'chapter', 'verse', 'text'])
             ->from('verses')
@@ -222,6 +228,7 @@ final class BibleRepository implements BibleRepositoryInterface
             return [];
         }
 
+        /** @var list<array<string, mixed>> $rows */
         $rows = $this->searchQuery($versionId, $query)
             ->select(['id', 'version_id', 'book_id', 'chapter', 'verse', 'text'])
             ->orderBy(['book_id' => SORT_ASC, 'chapter' => SORT_ASC, 'verse' => SORT_ASC])

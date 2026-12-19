@@ -118,6 +118,8 @@ final class BibleController
             }
         }
 
+        $firstVersionId = $selectedVersionIds[0];
+
         return $this->viewRenderer->render('bible/compare', [
             'versions' => $versions,
             'testaments' => $this->bibleRepo->getTestaments(),
@@ -132,9 +134,9 @@ final class BibleController
             'columnsData' => $columnsData,
             'numColumns' => $numColumns,
             'viewMode' => $viewMode,
-            'v1' => $versionIds['v1'],
-            'v2' => $versionIds['v2'] ?? $versionIds['v1'],
-            'v3' => $versionIds['v3'] ?? $versionIds['v1'],
+            'v1' => $versionIds['v1'] ?? $firstVersionId,
+            'v2' => $versionIds['v2'] ?? $firstVersionId,
+            'v3' => $versionIds['v3'] ?? $firstVersionId,
             'urlGenerator' => $this->urlGenerator,
             'currentRoute' => $currentRoute,
         ]);
@@ -246,8 +248,9 @@ final class BibleController
      */
     private function prevNextLinks(array $books, Book $currentBook, int $chapter, int $totalChapters, Version $version): array
     {
+        $orderedBooks = array_values($books);
         $index = null;
-        foreach ($books as $i => $book) {
+        foreach ($orderedBooks as $i => $book) {
             if ($book->id === $currentBook->id) {
                 $index = $i;
                 break;
@@ -260,9 +263,9 @@ final class BibleController
         } elseif ($index !== null) {
             // Skip books this version does not contain (e.g. deuterocanonicals).
             for ($i = $index - 1; $i >= 0; $i--) {
-                $prevChapters = $this->bibleRepo->getChaptersCount($books[$i]->id, $version->id);
+                $prevChapters = $this->bibleRepo->getChaptersCount($orderedBooks[$i]->id, $version->id);
                 if ($prevChapters > 0) {
-                    $prevLink = ['v' => $version->id, 'b' => $books[$i]->id, 'c' => $prevChapters];
+                    $prevLink = ['v' => $version->id, 'b' => $orderedBooks[$i]->id, 'c' => $prevChapters];
                     break;
                 }
             }
@@ -272,9 +275,9 @@ final class BibleController
         if ($chapter < $totalChapters) {
             $nextLink = ['v' => $version->id, 'b' => $currentBook->id, 'c' => $chapter + 1];
         } elseif ($index !== null) {
-            for ($i = $index + 1, $n = count($books); $i < $n; $i++) {
-                if ($this->bibleRepo->getChaptersCount($books[$i]->id, $version->id) > 0) {
-                    $nextLink = ['v' => $version->id, 'b' => $books[$i]->id, 'c' => 1];
+            for ($i = $index + 1, $n = count($orderedBooks); $i < $n; $i++) {
+                if ($this->bibleRepo->getChaptersCount($orderedBooks[$i]->id, $version->id) > 0) {
+                    $nextLink = ['v' => $version->id, 'b' => $orderedBooks[$i]->id, 'c' => 1];
                     break;
                 }
             }
@@ -290,6 +293,7 @@ final class BibleController
             ->withStatus(Status::SERVICE_UNAVAILABLE);
     }
 
+    /** @param array<string, mixed> $data */
     private function jsonResponse(array $data, int $status = Status::OK): ResponseInterface
     {
         $response = new Response($status);

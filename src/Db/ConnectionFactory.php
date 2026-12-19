@@ -39,6 +39,10 @@ final class ConnectionFactory
         };
     }
 
+    /**
+     * @param array{driver: string, host: string, port: string, database: string,
+     *     username: string, password: string, sqlitePath: string, allowSqliteFallback?: bool} $db
+     */
     private static function pgsql(array $db): ConnectionInterface
     {
         $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', $db['host'], $db['port'], $db['database']);
@@ -79,6 +83,10 @@ final class ConnectionFactory
         @touch($marker);
     }
 
+    /**
+     * @param array{driver: string, host: string, port: string, database: string,
+     *     username: string, password: string, sqlitePath: string, allowSqliteFallback?: bool} $db
+     */
     private static function mysql(array $db): ConnectionInterface
     {
         $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', $db['host'], $db['port'], $db['database']);

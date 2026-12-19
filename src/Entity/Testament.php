@@ -12,6 +12,7 @@ final class Testament
         public readonly string $namePt = '',
     ) {}
 
+    /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
         return new self(

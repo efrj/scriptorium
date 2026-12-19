@@ -14,6 +14,8 @@ declare(strict_types=1);
 /** @var Yiisoft\Router\UrlGeneratorInterface $urlGenerator */
 
 $this->setTitle('Buscar nas Escrituras');
+$this->setParameter('metaRobots', 'noindex, follow');
+$this->setParameter('metaDescription', "Pesquise palavras e passagens na Bíblia ({$currentVersion->name}) no Scriptorium.");
 $url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
 ?>
 
@@ -63,13 +65,14 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
                 Nenhum versículo encontrado contendo "<strong><?= htmlspecialchars($query) ?></strong>" na versão <?= htmlspecialchars($currentVersion->name) ?>.
             </div>
         <?php else: ?>
+            <?php $highlightRegex = '/(' . App\Search\TextNormalizer::highlightPattern($query) . ')/iu'; ?>
             <div class="reader-container p-4 mb-5">
                 <?php foreach ($results as $item): ?>
                     <?php 
                         $verse = $item['verse'];
                         $book = $item['book'];
                         $bookName = $book->getDisplayName($currentVersion->language);
-                        $highlightedText = preg_replace('/(' . App\Search\TextNormalizer::highlightPattern($query) . ')/iu', '<mark class="bg-warning-subtle fw-semibold px-1 rounded">$1</mark>', htmlspecialchars($verse->text));
+                        $highlightedText = preg_replace($highlightRegex, '<mark class="bg-warning-subtle fw-semibold px-1 rounded">$1</mark>', htmlspecialchars($verse->text));
                     ?>
                     <div class="verse-compare-row">
                         <div class="d-flex justify-content-between align-items-center mb-1">

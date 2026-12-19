@@ -22,6 +22,9 @@ declare(strict_types=1);
 /** @var Yiisoft\Router\UrlGeneratorInterface $urlGenerator */
 
 $this->setTitle("Comparar {$currentBook->getDisplayName()} {$chapter} em {$numColumns} versões");
+$versionCodes = implode(', ', array_map(static fn($v) => $v->code, $selectedVersions));
+$this->setParameter('metaDescription', "Compare {$currentBook->getDisplayName()} capítulo {$chapter} lado a lado nas traduções {$versionCodes} no Scriptorium.");
+$this->setParameter('canonicalPath', $urlGenerator->generate('bible.compare', [], ['b' => $currentBook->id, 'c' => $chapter, 'cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3]));
 
 $colWidthClass = match($numColumns) {
     1 => 'col-12',

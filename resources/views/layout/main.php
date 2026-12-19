@@ -11,14 +11,41 @@ declare(strict_types=1);
 $routeName = $currentRoute->getName();
 $navActive = static fn(string $name): string => $routeName === $name ? 'active' : '';
 $url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
+
+$pageTitle = $this->getTitle() !== '' ? $this->getTitle() . ' - Scriptorium' : 'Scriptorium';
+$metaDescription = (string) $this->getParameter(
+    'metaDescription',
+    'Scriptorium: leitura e estudos bíblicos com 75 traduções, comparação de até 3 versões lado a lado e busca textual.',
+);
+$metaRobots = (string) $this->getParameter('metaRobots', '');
+$canonicalPath = (string) $this->getParameter('canonicalPath', '');
+$baseUrl = rtrim((string) App\Environment::get('APP_URL', 'https://scriptorium.sbs'), '/');
+$canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" data-bs-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Scriptorium: leitura e estudos bíblicos com 75 traduções, comparação de até 3 versões lado a lado e busca textual.">
-    <title><?= htmlspecialchars($this->getTitle() ? $this->getTitle() . ' - Scriptorium' : 'Scriptorium') ?></title>
+    <meta name="description" content="<?= htmlspecialchars($metaDescription) ?>">
+    <?php if ($metaRobots !== ''): ?>
+        <meta name="robots" content="<?= htmlspecialchars($metaRobots) ?>">
+    <?php endif; ?>
+    <title><?= htmlspecialchars($pageTitle) ?></title>
+    <?php if ($canonicalUrl !== ''): ?>
+        <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>">
+    <?php endif; ?>
+    <meta property="og:site_name" content="Scriptorium">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="<?= htmlspecialchars($pageTitle) ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($metaDescription) ?>">
+    <?php if ($canonicalUrl !== ''): ?>
+        <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>">
+    <?php endif; ?>
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="<?= htmlspecialchars($pageTitle) ?>">
+    <meta name="twitter:description" content="<?= htmlspecialchars($metaDescription) ?>">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <script>
         // Apply the saved theme/font size before first paint (avoids a flash of the light theme).

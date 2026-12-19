@@ -6,6 +6,8 @@ declare(strict_types=1);
 /** @var Yiisoft\Router\UrlGeneratorInterface $urlGenerator */
 
 $this->setTitle('Sobre o Projeto');
+$this->setParameter('metaDescription', 'Conheça o Scriptorium: plataforma gratuita e de código aberto para leitura e estudo comparativo da Bíblia com 75 traduções.');
+$this->setParameter('canonicalPath', $urlGenerator->generate('site.about'));
 ?>
 
 <div class="container-xl">

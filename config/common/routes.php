@@ -26,6 +26,9 @@ return [
             Route::get('/about')
                 ->action([SiteController::class, 'about'])
                 ->name('site.about'),
+            Route::get('/sitemap.xml')
+                ->action([SiteController::class, 'sitemap'])
+                ->name('site.sitemap'),
             Route::get('/api/chapters')
                 ->action([BibleController::class, 'apiChapters'])
                 ->name('api.chapters'),

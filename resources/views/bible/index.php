@@ -19,6 +19,8 @@ declare(strict_types=1);
 $bookName = $currentBook->getDisplayName($currentVersion->language);
 $title = "{$bookName} {$chapter} - {$currentVersion->name}";
 $this->setTitle($title);
+$this->setParameter('metaDescription', "Leia {$bookName} capítulo {$chapter} na tradução {$currentVersion->name} ({$currentVersion->code}) no Scriptorium.");
+$this->setParameter('canonicalPath', $urlGenerator->generate('bible.index', [], ['v' => $currentVersion->id, 'b' => $currentBook->id, 'c' => $chapter]));
 $url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
 ?>
 

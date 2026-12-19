@@ -5,15 +5,48 @@ declare(strict_types=1);
 namespace App\Search;
 
 use Normalizer;
-use Transliterator;
 
 /**
  * Folds text for accent-insensitive search: lowercases and strips
- * diacritics (Latin accents, Hebrew niqqud, etc.) so that, for example,
- * "principio" finds "princípio".
+ * diacritics (Latin accents, Hebrew niqqud, etc.) while preserving
+ * non-Latin scripts so that, for example, "principio" finds "princípio"
+ * and Cyrillic/CJK/Hebrew queries continue to match across all drivers.
  */
 final class TextNormalizer
 {
+    /**
+     * Lowercase accented Latin characters grouped by their plain ASCII base.
+     * Shared by PostgreSQL translate(), SQLite folding, and highlight regexes.
+     *
+     * @var array<string, string>
+     */
+    private const ACCENT_GROUPS = [
+        'a' => 'àáâãäåāăąǎạảấầẩẫậắằẳẵặæ',
+        'c' => 'çćĉċč',
+        'd' => 'ďđð',
+        'e' => 'èéêëēĕėęěẹẻẽếềểễệ',
+        'g' => 'ĝğġģ',
+        'h' => 'ĥħ',
+        'i' => 'ìíîïĩīĭįıịỉ',
+        'j' => 'ĵ',
+        'k' => 'ķ',
+        'l' => 'ĺļľŀł',
+        'n' => 'ñńņňŋ',
+        'o' => 'òóôõöøōŏőọỏốồổỗộớờởỡợœ',
+        'r' => 'ŕř',
+        's' => 'śŝşšș',
+        't' => 'ţťț',
+        'u' => 'ùúûüũūŭůűųụủứừửữự',
+        'y' => 'ýÿŷ',
+        'z' => 'źżž',
+    ];
+
+    /** @var array{0: string, 1: string}|null */
+    private static ?array $postgresChars = null;
+
+    /** @var array<string, string>|null */
+    private static ?array $latinFoldMap = null;
+
     /**
      * Accent map for PostgreSQL translate(): [accented chars, plain chars].
      * Applied after lower(), so only lowercase forms are needed.
@@ -22,51 +55,32 @@ final class TextNormalizer
      */
     public static function postgresTranslateChars(): array
     {
-        $groups = [
-            'a' => 'àáâãäåāăąǎạảấầẩẫậắằẳẵặæ',
-            'c' => 'çćĉċč',
-            'd' => 'ďđð',
-            'e' => 'èéêëēĕėęěẹẻẽếềểễệ',
-            'g' => 'ĝğġģ',
-            'h' => 'ĥħ',
-            'i' => 'ìíîïĩīĭįıịỉ',
-            'j' => 'ĵ',
-            'k' => 'ķ',
-            'l' => 'ĺļľŀł',
-            'n' => 'ñńņňŋ',
-            'o' => 'òóôõöøōŏőọỏốồổỗộớờởỡợœ',
-            'r' => 'ŕř',
-            's' => 'śŝşšș',
-            't' => 'ţťț',
-            'u' => 'ùúûüũūŭůűųụủứừửữự',
-            'y' => 'ýÿŷ',
-            'z' => 'źżž',
-        ];
+        if (self::$postgresChars !== null) {
+            return self::$postgresChars;
+        }
 
         $from = '';
         $to = '';
-        foreach ($groups as $plain => $accented) {
+        foreach (self::ACCENT_GROUPS as $plain => $accented) {
             $from .= $accented;
             $to .= str_repeat($plain, mb_strlen($accented, 'UTF-8'));
         }
-        return [$from, $to];
+
+        return self::$postgresChars = [$from, $to];
     }
 
     public static function normalize(string $text): string
     {
-        $text = mb_strtolower($text, 'UTF-8');
-
-        if (class_exists(Transliterator::class)) {
-            $transliterator = Transliterator::create('Any-Latin; Latin-ASCII');
-            if ($transliterator !== null) {
-                $result = $transliterator->transliterate($text);
-                if ($result !== false) {
-                    return self::stripCombiningMarks($result);
-                }
-            }
+        if (!preg_match('/[\x80-\xFF]/', $text)) {
+            return strtolower($text);
         }
 
-        return self::stripCombiningMarks($text);
+        $folded = strtr($text, self::latinFoldMap());
+        if (!preg_match('/[\x80-\xFF]/', $folded)) {
+            return strtolower($folded);
+        }
+
+        return self::stripCombiningMarks(mb_strtolower($folded, 'UTF-8'));
     }
 
     /**
@@ -75,31 +89,39 @@ final class TextNormalizer
      */
     public static function highlightPattern(string $query): string
     {
-        $variants = [
-            'a' => 'aàáâãäåāăąǎạảấầẩẫậắằẳẵặæ',
-            'e' => 'eèéêëēĕėęěẹẻẽếềểễệ',
-            'i' => 'iìíîïĩīĭįıịỉ',
-            'o' => 'oòóôõöøōŏőọỏốồổỗộớờởỡợœ',
-            'u' => 'uùúûüũūŭůűųụủứừửữự',
-            'c' => 'cçćĉċč',
-            'n' => 'nñńņň',
-            's' => 'sśŝşšș',
-            'y' => 'yýÿŷ',
-            'z' => 'zźżž',
-            'l' => 'lĺļľŀł',
-            'r' => 'rŕř',
-            'g' => 'gĝğġģ',
-            't' => 'tţťț',
-            'd' => 'dďđð',
-        ];
-
+        $normalized = self::normalize($query);
         $pattern = '';
-        foreach (mb_str_split(mb_strtolower($query, 'UTF-8')) as $char) {
-            $pattern .= isset($variants[$char])
-                ? '[' . $variants[$char] . mb_strtoupper($variants[$char], 'UTF-8') . ']'
-                : preg_quote($char, '/');
+
+        foreach (mb_str_split($normalized) as $char) {
+            if (isset(self::ACCENT_GROUPS[$char])) {
+                $chars = $char . self::ACCENT_GROUPS[$char];
+                $pattern .= '[' . $chars . mb_strtoupper($chars, 'UTF-8') . ']';
+            } else {
+                $pattern .= preg_quote($char, '/');
+            }
         }
+
         return $pattern;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private static function latinFoldMap(): array
+    {
+        if (self::$latinFoldMap !== null) {
+            return self::$latinFoldMap;
+        }
+
+        $map = [];
+        foreach (self::ACCENT_GROUPS as $plain => $accented) {
+            foreach (mb_str_split($accented) as $ch) {
+                $map[$ch] = $plain;
+                $map[mb_strtoupper($ch, 'UTF-8')] = $plain;
+            }
+        }
+
+        return self::$latinFoldMap = $map;
     }
 
     private static function stripCombiningMarks(string $text): string

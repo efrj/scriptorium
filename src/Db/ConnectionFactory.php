@@ -54,15 +54,30 @@ final class ConnectionFactory
             if (empty($db['allowSqliteFallback'])) {
                 throw $e;
             }
-            error_log(sprintf(
-                '[Scriptorium] PostgreSQL unavailable (%s); falling back to SQLite at %s. Set DB_DRIVER=sqlite to silence this.',
-                $e->getMessage(),
-                $db['sqlitePath'],
-            ));
+            self::logFallbackOnce($e->getMessage(), (string) $db['sqlitePath']);
             return self::sqlite($db['sqlitePath']);
         }
 
         return $connection;
+    }
+
+    /**
+     * The container is rebuilt on every request, so log the dev fallback at
+     * most once an hour (marker file) instead of once per page view.
+     */
+    private static function logFallbackOnce(string $reason, string $sqlitePath): void
+    {
+        $marker = sys_get_temp_dir() . '/scriptorium-db-fallback.log';
+        if (is_file($marker) && time() - (int) filemtime($marker) < 3600) {
+            return;
+        }
+
+        error_log(sprintf(
+            '[Scriptorium] PostgreSQL unavailable (%s); falling back to SQLite at %s. Set DB_DRIVER=sqlite to silence this.',
+            $reason,
+            $sqlitePath,
+        ));
+        @touch($marker);
     }
 
     private static function mysql(array $db): ConnectionInterface

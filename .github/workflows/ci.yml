@@ -183,3 +183,6 @@ jobs:
 
           curl -sf http://127.0.0.1:8080/about | grep -q "Sobre o Scriptorium"
           curl -sf http://127.0.0.1:8080/favicon.svg | grep -q "<svg"
+          curl -sfI -H "Accept-Encoding: gzip" http://127.0.0.1:8080/about | grep -qi "content-encoding: gzip"
+          curl -sfI http://127.0.0.1:8080/about | grep -qi "x-content-type-options: nosniff"
+          curl -sfI "http://127.0.0.1:8080/css/style.css?v=1" | grep -qi "max-age=31536000, immutable"

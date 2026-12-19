@@ -9,44 +9,89 @@ use App\Repository\BibleRepository;
 use App\Repository\BibleRepositoryInterface;
 use PDO;
 use PHPUnit\Framework\TestCase;
+use Yiisoft\Db\Connection\ConnectionInterface;
 use Yiisoft\Db\Driver\Pdo\AbstractPdoConnection;
 
 final class BibleRepositoryTest extends TestCase
 {
+    private ConnectionInterface $connection;
     private PDO $pdo;
     private BibleRepositoryInterface $repo;
 
     protected function setUp(): void
     {
-        $connection = ConnectionFactory::create([
-            'driver' => 'sqlite',
-            'host' => '',
-            'port' => '',
-            'database' => '',
-            'username' => '',
-            'password' => '',
-            'sqlitePath' => ':memory:',
-        ]);
-        self::assertInstanceOf(AbstractPdoConnection::class, $connection);
+        $driver = strtolower((string) (getenv('TEST_DB_DRIVER') ?: 'sqlite'));
 
-        // Seed through the same in-memory connection the repository reads from.
-        $this->pdo = $connection->getActivePDO();
-        $this->createSchema();
+        $this->connection = ConnectionFactory::create([
+            'driver' => $driver,
+            'host' => (string) (getenv('TEST_DB_HOST') ?: '127.0.0.1'),
+            'port' => (string) (getenv('TEST_DB_PORT') ?: ($driver === 'mysql' ? '3306' : '5432')),
+            'database' => (string) (getenv('TEST_DB_NAME') ?: 'scriptorium_test'),
+            'username' => (string) (getenv('TEST_DB_USER') ?: ($driver === 'mysql' ? 'root' : 'postgres')),
+            'password' => (string) (getenv('TEST_DB_PASSWORD') ?: ''),
+            'sqlitePath' => ':memory:',
+            'allowSqliteFallback' => false,
+        ]);
+        self::assertInstanceOf(AbstractPdoConnection::class, $this->connection);
+
+        // Seed through the same connection the repository reads from.
+        $this->pdo = $this->connection->getActivePDO();
+        $this->createSchema($driver);
         $this->seed();
-        $this->repo = new BibleRepository($connection);
+        $this->repo = new BibleRepository($this->connection);
     }
 
-    private function createSchema(): void
+    protected function tearDown(): void
     {
-        $this->pdo->exec(
-            'CREATE TABLE testaments (id INTEGER PRIMARY KEY, name VARCHAR(50) NOT NULL, name_pt VARCHAR(50) NOT NULL);
-             CREATE TABLE books (id INTEGER PRIMARY KEY, testament_id INTEGER NOT NULL, position INTEGER NOT NULL,
-                 name VARCHAR(100) NOT NULL, abbreviation VARCHAR(10) NOT NULL, name_pt VARCHAR(100) NOT NULL,
-                 abbreviation_pt VARCHAR(10) NOT NULL, chapters_count INTEGER DEFAULT 0);
-             CREATE TABLE versions (id INTEGER PRIMARY KEY, code VARCHAR(20) NOT NULL, name VARCHAR(150) NOT NULL, language VARCHAR(10) NOT NULL);
-             CREATE TABLE verses (id INTEGER PRIMARY KEY, version_id INTEGER NOT NULL, book_id INTEGER NOT NULL,
-                 chapter INTEGER NOT NULL, verse INTEGER NOT NULL, text TEXT NOT NULL);',
-        );
+        $this->connection->close();
+    }
+
+    private function createSchema(string $driver): void
+    {
+        foreach (['verses', 'books', 'versions', 'testaments'] as $table) {
+            $this->pdo->exec("DROP TABLE IF EXISTS {$table}");
+        }
+
+        $tableSuffix = $driver === 'mysql'
+            ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+            : '';
+
+        $statements = [
+            "CREATE TABLE testaments (
+                id INTEGER PRIMARY KEY,
+                name VARCHAR(50) NOT NULL,
+                name_pt VARCHAR(50) NOT NULL
+            ){$tableSuffix}",
+            "CREATE TABLE books (
+                id INTEGER PRIMARY KEY,
+                testament_id INTEGER NOT NULL,
+                position INTEGER NOT NULL,
+                name VARCHAR(100) NOT NULL,
+                abbreviation VARCHAR(10) NOT NULL,
+                name_pt VARCHAR(100) NOT NULL,
+                abbreviation_pt VARCHAR(10) NOT NULL,
+                chapters_count INTEGER DEFAULT 0
+            ){$tableSuffix}",
+            "CREATE TABLE versions (
+                id INTEGER PRIMARY KEY,
+                code VARCHAR(20) NOT NULL,
+                name VARCHAR(150) NOT NULL,
+                language VARCHAR(10) NOT NULL
+            ){$tableSuffix}",
+            "CREATE TABLE verses (
+                id INTEGER PRIMARY KEY,
+                version_id INTEGER NOT NULL,
+                book_id INTEGER NOT NULL,
+                chapter INTEGER NOT NULL,
+                verse INTEGER NOT NULL,
+                text TEXT NOT NULL,
+                UNIQUE (version_id, book_id, chapter, verse)
+            ){$tableSuffix}",
+        ];
+
+        foreach ($statements as $sql) {
+            $this->pdo->exec($sql);
+        }
     }
 
     private function seed(): void

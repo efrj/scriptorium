@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   quality:
-    name: PHP 8.5
+    name: PHP 8.5 (SQLite & Quality)
     runs-on: ubuntu-latest
 
     steps:
@@ -32,7 +32,7 @@ jobs:
       - name: Security audit
         run: composer audit --no-interaction
 
-      - name: Unit tests
+      - name: Unit tests (SQLite)
         run: vendor/bin/phpunit
 
       - name: Static analysis
@@ -43,8 +43,143 @@ jobs:
 
       - name: Migrations apply cleanly (SQLite)
         env:
+          APP_ENV: prod
           DB_DRIVER: sqlite
           DB_SQLITE_PATH: ${{ runner.temp }}/ci.sqlite
         run: |
           php yii migrate:up --no-interaction
           php yii bible/audit --strict
+
+  postgres:
+    name: PostgreSQL 16
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: scriptorium_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d scriptorium_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo, pdo_pgsql, intl, zip, filter
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Migrations & audit (PostgreSQL)
+        env:
+          APP_ENV: prod
+          DB_DRIVER: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: '5432'
+          DB_NAME: scriptorium_test
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+        run: |
+          php yii migrate:up --no-interaction
+          php yii bible/audit --strict
+
+      - name: Test suite (PostgreSQL)
+        env:
+          TEST_DB_DRIVER: pgsql
+          TEST_DB_HOST: 127.0.0.1
+          TEST_DB_PORT: '5432'
+          TEST_DB_NAME: scriptorium_test
+          TEST_DB_USER: postgres
+          TEST_DB_PASSWORD: postgres
+        run: vendor/bin/phpunit
+
+  mysql:
+    name: MySQL 8.0
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: scriptorium_test
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo, pdo_mysql, intl, zip, filter
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Migrations & audit (MySQL)
+        env:
+          APP_ENV: prod
+          DB_DRIVER: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: '3306'
+          DB_NAME: scriptorium_test
+          DB_USER: root
+          DB_PASSWORD: root
+        run: |
+          php yii migrate:up --no-interaction
+          php yii bible/audit --strict
+
+      - name: Test suite (MySQL)
+        env:
+          TEST_DB_DRIVER: mysql
+          TEST_DB_HOST: 127.0.0.1
+          TEST_DB_PORT: '3306'
+          TEST_DB_NAME: scriptorium_test
+          TEST_DB_USER: root
+          TEST_DB_PASSWORD: root
+        run: vendor/bin/phpunit
+
+  docker:
+    name: Docker Build & Smoke Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build Docker image
+        run: docker build -t scriptorium:ci .
+
+      - name: Smoke test container healthcheck
+        run: |
+          CID=$(docker run -d --rm -e APP_ENV=prod -e DB_DRIVER=sqlite -p 127.0.0.1:8080:8080 scriptorium:ci)
+          trap 'docker logs "$CID" || true; docker stop "$CID" >/dev/null 2>&1 || true' EXIT
+
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:8080/about >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          curl -sf http://127.0.0.1:8080/about | grep -q "Sobre o Scriptorium"
+          curl -sf http://127.0.0.1:8080/favicon.svg | grep -q "<svg"

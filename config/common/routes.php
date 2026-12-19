@@ -26,6 +26,10 @@ return [
                 ->action([BibleController::class, 'search'])
                 ->name('bible.search'),
 
+            Route::get('/about')
+                ->action([SiteController::class, 'about'])
+                ->name('site.about'),
+
             Route::get('/api/chapters')
                 ->action([BibleController::class, 'apiChapters'])
                 ->name('api.chapters'),

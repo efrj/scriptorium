@@ -7,6 +7,7 @@ declare(strict_types=1);
 /** @var string $content */
 
 $currentUrl = (string)($_SERVER['REQUEST_URI'] ?? '');
+$currentPath = (string)(parse_url($currentUrl, PHP_URL_PATH) ?: '/');
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" data-bs-theme="light">
@@ -45,18 +46,23 @@ $currentUrl = (string)($_SERVER['REQUEST_URI'] ?? '');
             <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link <?= strpos($currentUrl, '/bible/compare') === false && strpos($currentUrl, '/bible/search') === false ? 'active' : '' ?>" href="/bible">
+                        <a class="nav-link <?= $currentPath === '/' || $currentPath === '/bible' ? 'active' : '' ?>" href="/bible">
                             <i class="bi bi-book me-1"></i> Leitor
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= strpos($currentUrl, '/bible/compare') !== false ? 'active' : '' ?>" href="/bible/compare">
+                        <a class="nav-link <?= str_starts_with($currentPath, '/bible/compare') ? 'active' : '' ?>" href="/bible/compare">
                             <i class="bi bi-columns-gap me-1"></i> Comparador (até 3 versões)
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= strpos($currentUrl, '/bible/search') !== false ? 'active' : '' ?>" href="/bible/search">
+                        <a class="nav-link <?= str_starts_with($currentPath, '/bible/search') ? 'active' : '' ?>" href="/bible/search">
                             <i class="bi bi-search me-1"></i> Buscar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= str_starts_with($currentPath, '/about') ? 'active' : '' ?>" href="/about">
+                            <i class="bi bi-info-circle me-1"></i> Sobre
                         </a>
                     </li>
                 </ul>
@@ -92,10 +98,77 @@ $currentUrl = (string)($_SERVER['REQUEST_URI'] ?? '');
     </main>
 
     <!-- Footer -->
-    <footer class="py-4 mt-auto">
-        <div class="container text-center text-muted small">
-            <p class="mb-1"><strong>Scriptorium</strong> &bull; Plataforma de Leitura e Estudos Bíblicos</p>
-            <p class="mb-0">75 traduções e versões das Sagradas Escrituras com leitura paralela e comparativa.</p>
+    <footer class="site-footer mt-auto pt-5 pb-4">
+        <div class="container-xl">
+            <div class="row g-4 pb-4">
+                <!-- Brand & Description -->
+                <div class="col-lg-5">
+                    <a class="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-2" href="/bible">
+                        <i class="bi bi-book-half fs-4"></i>
+                        <span>Scriptorium</span>
+                    </a>
+                    <p class="text-muted small mb-3 footer-description">
+                        Plataforma aberta de leitura e estudos bíblicos com 75 traduções e versões das Sagradas Escrituras, leitura paralela e comparativa.
+                    </p>
+                    <a href="mailto:contato@scriptorium.sbs" class="footer-contact-link d-inline-flex align-items-center gap-2 small text-decoration-none">
+                        <i class="bi bi-envelope"></i>
+                        <span>contato@scriptorium.sbs</span>
+                    </a>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="col-sm-6 col-lg-3">
+                    <h6 class="footer-heading text-uppercase small fw-bold mb-3">Navegação</h6>
+                    <ul class="list-unstyled small mb-0 footer-links">
+                        <li class="mb-2">
+                            <a href="/bible"><i class="bi bi-book me-2"></i>Leitor Bíblico</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="/bible/compare"><i class="bi bi-columns-gap me-2"></i>Comparador de Versões</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="/bible/search"><i class="bi bi-search me-2"></i>Buscar nas Escrituras</a>
+                        </li>
+                        <li>
+                            <a href="/about"><i class="bi bi-info-circle me-2"></i>Sobre o Projeto</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Open Source & Collaboration -->
+                <div class="col-sm-6 col-lg-4">
+                    <h6 class="footer-heading text-uppercase small fw-bold mb-3">Código Aberto &amp; Colaboração</h6>
+                    <p class="text-muted small mb-3">
+                        O Scriptorium está disponível no GitHub sob licença MIT. Propostas de melhorias, sugestões e contribuições são sempre bem-vindas!
+                    </p>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a href="https://github.com/efrj/scriptorium" target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-github-btn d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-github fs-6"></i>
+                            <span>GitHub do Projeto</span>
+                        </a>
+                        <a href="https://github.com/efrj/scriptorium/issues" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1">
+                            <i class="bi bi-lightbulb"></i>
+                            <span>Propor Melhoria</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
+                <div>
+                    &copy; <?= date('Y') ?> <strong>Scriptorium</strong> &bull; Código aberto sob licença MIT
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="/about" class="footer-bottom-link text-decoration-none">Sobre</a>
+                    <a href="mailto:contato@scriptorium.sbs" class="footer-bottom-link text-decoration-none" title="E-mail de contato">
+                        <i class="bi bi-envelope me-1"></i>Contato
+                    </a>
+                    <a href="https://github.com/efrj/scriptorium" target="_blank" rel="noopener noreferrer" class="footer-bottom-link d-inline-flex align-items-center gap-1 text-decoration-none" title="Repositório no GitHub" aria-label="Repositório no GitHub">
+                        <i class="bi bi-github fs-5"></i>
+                        <span>efrj/scriptorium</span>
+                    </a>
+                </div>
+            </div>
         </div>
     </footer>
 

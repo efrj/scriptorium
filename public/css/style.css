@@ -189,9 +189,135 @@ body {
 }
 
 /* Footer */
-footer {
+.site-footer {
     border-top: 1px solid var(--border-color);
     background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+.footer-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-main);
+}
+
+.footer-brand:hover {
+    color: var(--accent-color);
+}
+
+.footer-brand i {
+    color: #d97706;
+}
+
+[data-bs-theme="sepia"] .footer-brand i {
+    color: #b45309;
+}
+
+[data-bs-theme="dark"] .footer-brand i {
+    color: #fbbf24;
+}
+
+.footer-description {
+    max-width: 360px;
+    line-height: 1.6;
+}
+
+.footer-heading {
+    color: var(--text-main);
+    letter-spacing: 0.04em;
+}
+
+.footer-links a,
+.footer-contact-link,
+.footer-bottom-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.footer-links a:hover,
+.footer-contact-link:hover,
+.footer-bottom-link:hover {
+    color: var(--accent-color);
+}
+
+.footer-github-btn {
+    background-color: #1e293b;
+    border: 1px solid #1e293b;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.footer-github-btn:hover {
+    background-color: #0f172a;
+    border-color: #0f172a;
+    color: #fbbf24;
+}
+
+[data-bs-theme="dark"] .footer-github-btn {
+    background-color: #f8fafc;
+    border-color: #f8fafc;
+    color: #0f172a;
+}
+
+[data-bs-theme="dark"] .footer-github-btn:hover {
+    background-color: #fbbf24;
+    border-color: #fbbf24;
+    color: #0f172a;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   About Page
+   ========================================================================== */
+.about-brand-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #fbbf24;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.about-stat-card,
+.about-repo-box,
+.about-contact-item {
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-color);
+}
+
+.about-feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(59, 130, 246, 0.12);
+    color: var(--accent-color);
+}
+
+[data-bs-theme="sepia"] .about-feature-icon {
+    background-color: rgba(180, 83, 9, 0.14);
+}
+
+.about-collab-card {
+    border-left: 4px solid var(--accent-color);
+}
+
+[data-bs-theme="dark"] .about-collab-card .btn-dark {
+    background-color: #f8fafc;
+    border-color: #f8fafc;
+    color: #0f172a;
+}
+
+[data-bs-theme="dark"] .about-collab-card .btn-dark:hover {
+    background-color: #fbbf24;
+    border-color: #fbbf24;
+    color: #0f172a;
 }
 
 /* ==========================================================================

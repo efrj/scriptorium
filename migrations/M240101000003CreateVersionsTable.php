@@ -17,6 +17,8 @@ final class M240101000003CreateVersionsTable implements RevertibleMigrationInter
             'name' => $b->string(150)->notNull(),
             'language' => $b->string(10)->notNull(),
         ]);
+
+        $b->createIndex('versions', 'idx_versions_code_unique', ['code'], 'UNIQUE');
     }
 
     public function down(MigrationBuilder $b): void

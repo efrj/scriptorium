@@ -13,16 +13,17 @@ final class M240101000004CreateVersesTable implements RevertibleMigrationInterfa
     {
         $b->createTable('verses', [
             'id' => $b->primaryKey(),
-            'version_id' => $b->integer()->notNull(),
-            'book_id' => $b->integer()->notNull(),
+            'version_id' => $b->integer()->notNull()->append('REFERENCES versions(id)'),
+            'book_id' => $b->integer()->notNull()->append('REFERENCES books(id)'),
             'chapter' => $b->integer()->notNull(),
             'verse' => $b->integer()->notNull(),
             'text' => $b->text()->notNull(),
         ]);
 
-        $b->createIndex('idx_verses_lookup', 'verses', ['version_id', 'book_id', 'chapter', 'verse']);
-        $b->createIndex('idx_verses_version_book', 'verses', ['version_id', 'book_id']);
-        $b->createIndex('idx_verses_book_chap', 'verses', ['book_id', 'chapter', 'verse']);
+        // NOTE: no UNIQUE(version_id, book_id, chapter, verse) yet — some
+        // source dumps still contain divergent duplicates (see docs/data-quality.md).
+        $b->createIndex('verses', 'idx_verses_lookup', ['version_id', 'book_id', 'chapter', 'verse']);
+        $b->createIndex('verses', 'idx_verses_book_chap', ['book_id', 'chapter', 'verse']);
     }
 
     public function down(MigrationBuilder $b): void

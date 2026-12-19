@@ -13,7 +13,7 @@ final class M240101000002CreateBooksTable implements RevertibleMigrationInterfac
     {
         $b->createTable('books', [
             'id' => $b->primaryKey(),
-            'testament_id' => $b->integer()->notNull(),
+            'testament_id' => $b->integer()->notNull()->append('REFERENCES testaments(id)'),
             'position' => $b->integer()->notNull(),
             'name' => $b->string(100)->notNull(),
             'abbreviation' => $b->string(10)->notNull(),

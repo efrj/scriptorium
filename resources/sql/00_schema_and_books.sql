@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS testaments (
 
 CREATE TABLE IF NOT EXISTS books (
     id INTEGER PRIMARY KEY,
-    testament_id INTEGER NOT NULL,
+    testament_id INTEGER NOT NULL REFERENCES testaments(id),
     position INTEGER NOT NULL,
     name VARCHAR(100) NOT NULL,
     abbreviation VARCHAR(10) NOT NULL,
@@ -37,15 +37,15 @@ CREATE TABLE IF NOT EXISTS versions (
 
 CREATE TABLE IF NOT EXISTS verses (
     id INTEGER PRIMARY KEY,
-    version_id INTEGER NOT NULL,
-    book_id INTEGER NOT NULL,
+    version_id INTEGER NOT NULL REFERENCES versions(id),
+    book_id INTEGER NOT NULL REFERENCES books(id),
     chapter INTEGER NOT NULL,
     verse INTEGER NOT NULL,
     text TEXT NOT NULL
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS idx_versions_code_unique ON versions(code);
 CREATE INDEX IF NOT EXISTS idx_verses_lookup ON verses(version_id, book_id, chapter, verse);
-CREATE INDEX IF NOT EXISTS idx_verses_version_book ON verses(version_id, book_id);
 CREATE INDEX IF NOT EXISTS idx_verses_book_chap ON verses(book_id, chapter, verse);
 
 INSERT INTO testaments (id, name, name_pt) VALUES (1, 'Old Testament', 'Antigo Testamento');

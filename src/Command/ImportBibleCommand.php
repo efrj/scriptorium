@@ -17,20 +17,12 @@ final class ImportBibleCommand extends Command
     protected static $defaultName = 'bible/import';
     protected static $defaultDescription = 'Imports and seeds all consolidated Bible versions into configured database.';
 
-    /**
-     * Summary of __construct
-     * @param PDO $pdo
-     */
     public function __construct(
         private readonly PDO $pdo,
     ) {
         parent::__construct();
     }
 
-    /**
-     * Summary of configure
-     * @return void
-     */
     protected function configure(): void
     {
         $this->setName('bible/import')
@@ -40,24 +32,23 @@ final class ImportBibleCommand extends Command
             ->addOption('from-sqlite', null, InputOption::VALUE_OPTIONAL, 'Copy data from an existing SQLite database file');
     }
 
-    /**
-     * Summary of execute
-     * @param InputInterface $input
-     * @param OutputInterface $output
-     * @return int
-     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
         $io->title('Scriptorium - Database Importer & Seeder');
 
         // Determine target PDO
-        $forceSqlite = (bool)$input->getOption('sqlite');
+        $forceSqlite = (bool) $input->getOption('sqlite');
         if ($forceSqlite) {
-            $sqlitePath = dirname(__DIR__, 2) . '/data/bible.sqlite';
+            $configuredPath = (string) \App\Environment::get('DB_SQLITE_PATH', 'data/bible.sqlite');
+            $sqlitePath = str_starts_with($configuredPath, '/')
+                ? $configuredPath
+                : dirname(__DIR__, 2) . '/' . $configuredPath;
             $dir = dirname($sqlitePath);
             if (!is_dir($dir)) {
-                @mkdir($dir, 0777, true);
+                if (!mkdir($dir, 0775, true) && !is_dir($dir)) {
+                    throw new \RuntimeException(sprintf('Cannot create directory "%s".', $dir));
+                }
             }
             $targetPdo = new PDO('sqlite:' . $sqlitePath);
             $targetPdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -65,7 +56,7 @@ final class ImportBibleCommand extends Command
             $io->info("Target: SQLite ($sqlitePath)");
         } else {
             $targetPdo = $this->pdo;
-            $driverName = (string)$targetPdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+            $driverName = (string) $targetPdo->getAttribute(PDO::ATTR_DRIVER_NAME);
             $io->info("Target: Configured Database ($driverName)");
         }
 
@@ -89,7 +80,7 @@ final class ImportBibleCommand extends Command
                 $stmt = $srcDb->query('SELECT id, name, name_pt FROM testaments ORDER BY id');
                 $insert = $targetPdo->prepare('INSERT INTO testaments (id, name, name_pt) VALUES (?, ?, ?)');
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                    $insert->execute([(int)$row['id'], $row['name'], $row['name_pt']]);
+                    $insert->execute([(int) $row['id'], $row['name'], $row['name_pt']]);
                 }
                 $io->writeln(' ✔ Testaments imported.');
 
@@ -98,9 +89,9 @@ final class ImportBibleCommand extends Command
                 $insert = $targetPdo->prepare('INSERT INTO books (id, testament_id, position, name, abbreviation, name_pt, abbreviation_pt, chapters_count) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                     $insert->execute([
-                        (int)$row['id'], (int)$row['testament_id'], (int)$row['position'],
+                        (int) $row['id'], (int) $row['testament_id'], (int) $row['position'],
                         $row['name'], $row['abbreviation'], $row['name_pt'], $row['abbreviation_pt'],
-                        (int)$row['chapters_count']
+                        (int) $row['chapters_count'],
                     ]);
                 }
                 $io->writeln(' ✔ 73 Books imported.');
@@ -110,22 +101,22 @@ final class ImportBibleCommand extends Command
                 $insert = $targetPdo->prepare('INSERT INTO versions (id, code, name, language) VALUES (?, ?, ?, ?)');
                 $vCount = 0;
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                    $insert->execute([(int)$row['id'], $row['code'], $row['name'], $row['language']]);
+                    $insert->execute([(int) $row['id'], $row['code'], $row['name'], $row['language']]);
                     $vCount++;
                 }
                 $io->writeln(" ✔ $vCount Versions imported.");
 
                 // 4. Verses
-                $io->writeln(' Importing 2,068,000+ verses in batches...');
+                $io->writeln(' Importing verses in batches...');
                 $stmt = $srcDb->query('SELECT id, version_id, book_id, chapter, verse, text FROM verses ORDER BY id');
                 $insert = $targetPdo->prepare('INSERT INTO verses (id, version_id, book_id, chapter, verse, text) VALUES (?, ?, ?, ?, ?, ?)');
-                
+
                 $targetPdo->beginTransaction();
                 $count = 0;
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                     $insert->execute([
-                        (int)$row['id'], (int)$row['version_id'], (int)$row['book_id'],
-                        (int)$row['chapter'], (int)$row['verse'], $row['text']
+                        (int) $row['id'], (int) $row['version_id'], (int) $row['book_id'],
+                        (int) $row['chapter'], (int) $row['verse'], $row['text'],
                     ]);
                     $count++;
                     if ($count % 5000 === 0) {
@@ -160,10 +151,10 @@ final class ImportBibleCommand extends Command
         }
 
         if (is_dir($sqlPath)) {
-            $files = array_values(array_filter((array)glob($sqlPath . '/*.sql'), 'is_file'));
+            $files = array_values(array_filter((array) glob($sqlPath . '/*.sql'), 'is_file'));
             sort($files);
-            $io->info(sprintf("Importing %d modular SQL dumps from: %s", count($files), $sqlPath));
-            
+            $io->info(sprintf('Importing %d modular SQL dumps from: %s', count($files), $sqlPath));
+
             $progressBar = $io->createProgressBar(count($files));
             $progressBar->start();
 
@@ -197,47 +188,19 @@ final class ImportBibleCommand extends Command
         return Command::SUCCESS;
     }
 
-    /**
-     * Summary of ensureTables
-     * @param PDO $targetPdo
-     * @return void
-     */
     private function ensureTables(PDO $targetPdo): void
     {
-        $sql = <<<SQL
-CREATE TABLE IF NOT EXISTS testaments (
-    id INTEGER PRIMARY KEY,
-    name VARCHAR(50) NOT NULL,
-    name_pt VARCHAR(50) NOT NULL
-);
+        // Single source of truth for DDL: resources/sql/00_schema_and_books.sql.
+        // Only its CREATE statements (before the seed INSERTs) run here.
+        $schemaFile = dirname(__DIR__, 2) . '/resources/sql/00_schema_and_books.sql';
+        $sql = (string) file_get_contents($schemaFile);
+        $ddlPart = strstr($sql, 'INSERT INTO', true) ?: $sql;
 
-CREATE TABLE IF NOT EXISTS books (
-    id INTEGER PRIMARY KEY,
-    testament_id INTEGER NOT NULL,
-    position INTEGER NOT NULL,
-    name VARCHAR(100) NOT NULL,
-    abbreviation VARCHAR(10) NOT NULL,
-    name_pt VARCHAR(100) NOT NULL,
-    abbreviation_pt VARCHAR(10) NOT NULL,
-    chapters_count INTEGER DEFAULT 0
-);
-
-CREATE TABLE IF NOT EXISTS versions (
-    id INTEGER PRIMARY KEY,
-    code VARCHAR(20) NOT NULL,
-    name VARCHAR(150) NOT NULL,
-    language VARCHAR(10) NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS verses (
-    id INTEGER PRIMARY KEY,
-    version_id INTEGER NOT NULL,
-    book_id INTEGER NOT NULL,
-    chapter INTEGER NOT NULL,
-    verse INTEGER NOT NULL,
-    text TEXT NOT NULL
-);
-SQL;
-        $targetPdo->exec($sql);
+        foreach (array_filter(array_map('trim', explode(';', $ddlPart))) as $statement) {
+            $statement = (string) preg_replace('/^--[^\n]*\n/m', '', $statement);
+            if (str_starts_with(ltrim($statement), 'CREATE')) {
+                $targetPdo->exec($statement);
+            }
+        }
     }
 }

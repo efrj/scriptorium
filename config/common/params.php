@@ -22,8 +22,13 @@ return [
         'port' => Environment::get('DB_PORT', '5432'),
         'database' => Environment::get('DB_NAME', 'holybible'),
         'username' => Environment::get('DB_USER', 'postgres'),
-        'password' => Environment::get('DB_PASSWORD', 'postgres'),
-        'sqlitePath' => dirname(__DIR__, 2) . '/data/bible.sqlite',
+        'password' => Environment::get('DB_PASSWORD', ''),
+        'sqlitePath' => (static function () {
+            $path = (string) Environment::get('DB_SQLITE_PATH', 'data/bible.sqlite');
+            return str_starts_with($path, '/') ? $path : dirname(__DIR__, 2) . '/' . $path;
+        })(),
+        // Silent PostgreSQL -> SQLite fallback exists only as a dev convenience.
+        'allowSqliteFallback' => Environment::isDev(),
     ],
 
     'yiisoft/view' => [

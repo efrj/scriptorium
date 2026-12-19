@@ -6,15 +6,6 @@ namespace App\Entity;
 
 final class Verse
 {
-    /**
-     * Summary of __construct
-     * @param int $id
-     * @param int $versionId
-     * @param int $bookId
-     * @param int $chapter
-     * @param int $verse
-     * @param string $text
-     */
     public function __construct(
         public readonly int $id,
         public readonly int $versionId,
@@ -22,18 +13,14 @@ final class Verse
         public readonly int $chapter,
         public readonly int $verse,
         public readonly string $text,
-    ) {
-    }
+    ) {}
 
-    /**
-     * Summary of fromArray
-     * @param array $data
-     * @return self
-     */
     public static function fromArray(array $data): self
     {
         $rawText = (string) $data['text'];
-        if (str_contains($rawText, '&')) {
+        // Legacy rows may store HTML entities; decode only actual entity
+        // sequences so a plain ampersand in the text is left untouched.
+        if (preg_match('/&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]+);/', $rawText) === 1) {
             $rawText = html_entity_decode($rawText, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         }
 

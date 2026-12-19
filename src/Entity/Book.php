@@ -6,17 +6,6 @@ namespace App\Entity;
 
 final class Book
 {
-    /**
-     * Summary of __construct
-     * @param int $id
-     * @param int $testamentId
-     * @param int $position
-     * @param string $name
-     * @param string $abbreviation
-     * @param string $namePt
-     * @param string $abbreviationPt
-     * @param int $chaptersCount
-     */
     public function __construct(
         public readonly int $id,
         public readonly int $testamentId,
@@ -26,14 +15,8 @@ final class Book
         public readonly string $namePt = '',
         public readonly string $abbreviationPt = '',
         public readonly int $chaptersCount = 0,
-    ) {
-    }
+    ) {}
 
-    /**
-     * Summary of fromArray
-     * @param array $data
-     * @return self
-     */
     public static function fromArray(array $data): self
     {
         return new self(
@@ -49,10 +32,18 @@ final class Book
     }
 
     /**
-     * Summary of getDisplayName
-     * @param string $lang
-     * @return string
+     * Canon group used for grouping in pickers: Old Testament (`ot`),
+     * Deuterocanonical (`dc` — Old Testament books seeded after Malachi,
+     * position 40+) or New Testament (`nt`).
      */
+    public function canonGroup(): string
+    {
+        if ($this->testamentId === 2) {
+            return 'nt';
+        }
+        return $this->position > 39 ? 'dc' : 'ot';
+    }
+
     public function getDisplayName(string $lang = 'pt'): string
     {
         if ($lang === 'en') {
@@ -61,11 +52,6 @@ final class Book
         return $this->namePt ?: $this->name;
     }
 
-    /**
-     * Summary of getDisplayAbbreviation
-     * @param string $lang
-     * @return string
-     */
     public function getDisplayAbbreviation(string $lang = 'pt'): string
     {
         if ($lang === 'en') {

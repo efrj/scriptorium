@@ -3,14 +3,12 @@
 declare(strict_types=1);
 
 use App\Web\NotFound\NotFoundHandler;
-use Yiisoft\Csrf\CsrfTokenMiddleware;
 use Yiisoft\Definitions\DynamicReference;
 use Yiisoft\Definitions\Reference;
 use Yiisoft\ErrorHandler\Middleware\ErrorCatcher;
 use Yiisoft\Middleware\Dispatcher\MiddlewareDispatcher;
 use Yiisoft\RequestProvider\RequestCatcherMiddleware;
 use Yiisoft\Router\Middleware\Router;
-use Yiisoft\Session\SessionMiddleware;
 use Yiisoft\Yii\Http\Application;
 
 /** @var array $params */
@@ -22,9 +20,8 @@ return [
                 'class' => MiddlewareDispatcher::class,
                 'withMiddlewares()' => [
                     [
+                        // Read-only GET application: no session or CSRF state to protect.
                         ErrorCatcher::class,
-                        SessionMiddleware::class,
-                        CsrfTokenMiddleware::class,
                         RequestCatcherMiddleware::class,
                         Router::class,
                     ],

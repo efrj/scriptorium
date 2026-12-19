@@ -19,7 +19,7 @@ final class AssetHelper
     {
         $normalizedPath = '/' . ltrim($path, '/');
         $file = $this->publicDir . $normalizedPath;
-        $version = is_file($file) ? (string)filemtime($file) : '1';
+        $version = is_file($file) ? (string) filemtime($file) : '1';
 
         return $normalizedPath . '?v=' . $version;
     }

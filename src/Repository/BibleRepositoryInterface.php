@@ -11,87 +11,50 @@ use App\Entity\Version;
 
 interface BibleRepositoryInterface
 {
-    /**
-     * Summary of getVersions
-     * @return Version[]
-     */
+    /** @return Version[] */
     public function getVersions(): array;
 
-    /**
-     * Summary of getVersionById
-     * @param int $id
-     * @return Version|null
-     */
     public function getVersionById(int $id): ?Version;
 
-    /**
-     * Summary of getTestaments
-     * @return Testament[]
-     */
+    public function getVersionByCode(string $code): ?Version;
+
+    /** @return Testament[] */
     public function getTestaments(): array;
 
     /**
-     * Summary of getBooks
+     * Books ordered by testament, then by position within the testament.
+     *
      * @return Book[]
      */
     public function getBooks(): array;
 
-    /**
-     * Summary of getBookById
-     * @param int $id
-     * @return Book|null
-     */
     public function getBookById(int $id): ?Book;
 
     /**
-     * Summary of getChaptersCount
-     * @param int $bookId
-     * @return int
+     * Number of chapters of a book. When $versionId is given, the count is
+     * derived from the verses of that version (versification differs between
+     * translations); otherwise the canonical count of the book is used,
+     * raised to the highest chapter present in any version.
      */
-    public function getChaptersCount(int $bookId): int;
+    public function getChaptersCount(int $bookId, ?int $versionId = null): int;
 
-    /**
-     * Summary of getVersesCount
-     * @param int $versionId
-     * @param int $bookId
-     * @param int $chapter
-     * @return int
-     */
     public function getVersesCount(int $versionId, int $bookId, int $chapter): int;
 
-    /**
-     * Summary of getVerses
-     * @param int $versionId
-     * @param int $bookId
-     * @param int $chapter
-     * @return Verse[]
-     */
+    /** @return Verse[] */
     public function getVerses(int $versionId, int $bookId, int $chapter): array;
 
-    /**
-     * Summary of getVerse
-     * @param int $versionId
-     * @param int $bookId
-     * @param int $chapter
-     * @param int $verse
-     * @return Verse|null
-     */
     public function getVerse(int $versionId, int $bookId, int $chapter, int $verse): ?Verse;
 
     /**
-     * Summary of compareChapter
-     * Compare chapter across multiple versions (up to 3 or more).
+     * Chapter grouped by verse number across versions; missing translations are null.
      *
      * @param int[] $versionIds
-     * @param int $bookId
-     * @param int $chapter
      * @return array<int, array<int, Verse|null>>
      */
     public function compareChapter(array $versionIds, int $bookId, int $chapter): array;
 
     /**
-     * Summary of getColumnsVerses
-     * Compare verses independently for multi-column comparison.
+     * Verses of each requested column, keyed by the column index.
      *
      * @param array<int, array{versionId: int, bookId: int, chapter: int}> $columnsConfig
      * @return array<int, Verse[]>
@@ -99,13 +62,11 @@ interface BibleRepositoryInterface
     public function getColumnsVerses(array $columnsConfig): array;
 
     /**
-     * Summary of search
-     * Search text in a Bible version.
+     * Case-insensitive substring search. LIKE wildcards in $query are escaped.
      *
-     * @param int $versionId
-     * @param string $query
-     * @param int $limit
      * @return array<int, array{verse: Verse, book: Book, version: Version}>
      */
-    public function search(int $versionId, string $query, int $limit = 50): array;
+    public function search(int $versionId, string $query, int $limit = 50, int $offset = 0): array;
+
+    public function countSearch(int $versionId, string $query): int;
 }

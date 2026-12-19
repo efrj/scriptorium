@@ -4,93 +4,58 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\Book;
+use App\Entity\Version;
 use App\Repository\BibleRepositoryInterface;
 use HttpSoft\Message\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Yiisoft\Http\Status;
 use Yiisoft\Router\CurrentRoute;
 use Yiisoft\Router\UrlGeneratorInterface;
 use Yiisoft\Yii\View\Renderer\WebViewRenderer;
 
 final class BibleController
 {
-    /**
-     * Summary of __construct
-     * @param \App\Repository\BibleRepositoryInterface $bibleRepo
-     * @param \Yiisoft\Yii\View\Renderer\WebViewRenderer $viewRenderer
-     * @param \Yiisoft\Router\UrlGeneratorInterface $urlGenerator
-     */
+    private const DEFAULT_VERSION_CODE = 'ACRF';
+    private const COMPARE_VERSION_CODES = ['ACRF', 'NVI', 'KJV'];
+    private const SEARCH_PAGE_SIZE = 50;
+    private const SEARCH_MIN_LENGTH = 2;
+
     public function __construct(
         private readonly BibleRepositoryInterface $bibleRepo,
         private readonly WebViewRenderer $viewRenderer,
         private readonly UrlGeneratorInterface $urlGenerator,
-    ) {
-    }
+    ) {}
 
-    /**
-     * Summary of index
-     * @param ServerRequestInterface $request
-     * @param CurrentRoute $currentRoute
-     * @return ResponseInterface
-     */
     public function index(ServerRequestInterface $request, CurrentRoute $currentRoute): ResponseInterface
     {
         $queryParams = $request->getQueryParams();
 
-        $versionId = (int) ($queryParams['v'] ?? 2); // Default: ACRF (Almeida Corrigida e Fiel)
-        $bookId = (int) ($queryParams['b'] ?? 1);     // Default: Genesis
-        $chapter = (int) ($queryParams['c'] ?? 1);    // Default: Chapter 1
+        $versions = $this->bibleRepo->getVersions();
+        $books = $this->bibleRepo->getBooks();
+        $currentVersion = $this->resolveVersion($queryParams['v'] ?? null, $versions);
+        $currentBook = $this->resolveBook($queryParams['b'] ?? null, $books);
+
+        if ($currentVersion === null || $currentBook === null) {
+            return $this->noDataResponse();
+        }
+
+        $totalChapters = $this->bibleRepo->getChaptersCount($currentBook->id, $currentVersion->id);
+        $chapter = $this->clampChapter((int) ($queryParams['c'] ?? 1), $totalChapters);
         $highlightVerse = isset($queryParams['verse']) ? (int) $queryParams['verse'] : null;
 
-        $versions = $this->bibleRepo->getVersions();
-        $testaments = $this->bibleRepo->getTestaments();
-        $books = $this->bibleRepo->getBooks();
-
-        $currentVersion = $this->bibleRepo->getVersionById($versionId) ?? $versions[0] ?? null;
-        $currentBook = $this->bibleRepo->getBookById($bookId) ?? $books[0] ?? null;
-
-        $totalChapters = $currentBook ? $this->bibleRepo->getChaptersCount($currentBook->id) : 50;
-        if ($chapter < 1) {
-            $chapter = 1;
-        }
-        if ($chapter > $totalChapters && $totalChapters > 0) {
-            $chapter = $totalChapters;
-        }
-
-        $verses = $this->bibleRepo->getVerses($currentVersion->id, $currentBook->id, $chapter);
-
-        // Previous and next navigation
-        $prevLink = null;
-        $nextLink = null;
-
-        if ($chapter > 1) {
-            $prevLink = ['b' => $currentBook->id, 'c' => $chapter - 1, 'v' => $currentVersion->id];
-        } elseif ($currentBook->id > 1) {
-            $prevBook = $this->bibleRepo->getBookById($currentBook->id - 1);
-            if ($prevBook) {
-                $prevBookChapters = $this->bibleRepo->getChaptersCount($prevBook->id);
-                $prevLink = ['b' => $prevBook->id, 'c' => $prevBookChapters, 'v' => $currentVersion->id];
-            }
-        }
-
-        if ($chapter < $totalChapters) {
-            $nextLink = ['b' => $currentBook->id, 'c' => $chapter + 1, 'v' => $currentVersion->id];
-        } elseif ($currentBook->id < count($books)) {
-            $nextBook = $this->bibleRepo->getBookById($currentBook->id + 1);
-            if ($nextBook) {
-                $nextLink = ['b' => $nextBook->id, 'c' => 1, 'v' => $currentVersion->id];
-            }
-        }
+        [$prevLink, $nextLink] = $this->prevNextLinks($books, $currentBook, $chapter, $totalChapters, $currentVersion);
 
         return $this->viewRenderer->render('bible/index', [
             'versions' => $versions,
-            'testaments' => $testaments,
+            'testaments' => $this->bibleRepo->getTestaments(),
             'books' => $books,
             'currentVersion' => $currentVersion,
             'currentBook' => $currentBook,
             'chapter' => $chapter,
             'totalChapters' => $totalChapters,
-            'verses' => $verses,
+            'verses' => $this->bibleRepo->getVerses($currentVersion->id, $currentBook->id, $chapter),
             'highlightVerse' => $highlightVerse,
             'prevLink' => $prevLink,
             'nextLink' => $nextLink,
@@ -99,62 +64,63 @@ final class BibleController
         ]);
     }
 
-    /**
-     * Summary of compare
-     * @param ServerRequestInterface $request
-     * @param CurrentRoute $currentRoute
-     * @return ResponseInterface
-     */
     public function compare(ServerRequestInterface $request, CurrentRoute $currentRoute): ResponseInterface
     {
         $queryParams = $request->getQueryParams();
 
-        $numColumns = (int) ($queryParams['cols'] ?? 3);
-        if ($numColumns < 1)
-            $numColumns = 1;
-        if ($numColumns > 3)
-            $numColumns = 3;
-
-        $v1 = (int) ($queryParams['v1'] ?? 2); // ACRF
-        $v2 = (int) ($queryParams['v2'] ?? 3); // NVI
-        $v3 = (int) ($queryParams['v3'] ?? 8); // KJV
-
-        $selectedVersionIds = array_slice([$v1, $v2, $v3], 0, $numColumns);
-
-        $bookId = (int) ($queryParams['b'] ?? 1);
-        $chapter = (int) ($queryParams['c'] ?? 1);
-        $highlightVerse = isset($queryParams['verse']) ? (int) $queryParams['verse'] : null;
-        $viewMode = $queryParams['mode'] ?? 'columns'; // 'columns' (side-by-side) or 'verses' (verse by verse)
+        $numColumns = max(1, min(3, (int) ($queryParams['cols'] ?? 3)));
 
         $versions = $this->bibleRepo->getVersions();
-        $testaments = $this->bibleRepo->getTestaments();
         $books = $this->bibleRepo->getBooks();
+        $currentBook = $this->resolveBook($queryParams['b'] ?? null, $books);
 
-        $currentBook = $this->bibleRepo->getBookById($bookId) ?? $books[0] ?? null;
-        $totalChapters = $currentBook ? $this->bibleRepo->getChaptersCount($currentBook->id) : 50;
-        if ($chapter < 1)
-            $chapter = 1;
-        if ($chapter > $totalChapters && $totalChapters > 0)
-            $chapter = $totalChapters;
-
-        // Selected version objects
-        $selectedVersions = [];
-        foreach ($selectedVersionIds as $vId) {
-            $selectedVersions[$vId] = $this->bibleRepo->getVersionById($vId) ?? $versions[0];
+        $versionIds = [];
+        foreach (['v1', 'v2', 'v3'] as $i => $param) {
+            $version = isset($queryParams[$param])
+                ? $this->resolveVersion($queryParams[$param], $versions)
+                : ($this->bibleRepo->getVersionByCode(self::COMPARE_VERSION_CODES[$i]) ?? $versions[$i] ?? $versions[0] ?? null);
+            if ($version !== null) {
+                $versionIds[$param] = $version->id;
+            }
         }
 
-        // Compare grouped verses
+        if ($currentBook === null || $versionIds === []) {
+            return $this->noDataResponse();
+        }
+
+        $selectedVersionIds = array_slice(array_values($versionIds), 0, $numColumns);
+
+        $totalChapters = 0;
+        foreach ($selectedVersionIds as $vId) {
+            $totalChapters = max($totalChapters, $this->bibleRepo->getChaptersCount($currentBook->id, $vId));
+        }
+        $chapter = $this->clampChapter((int) ($queryParams['c'] ?? 1), $totalChapters);
+        $highlightVerse = isset($queryParams['verse']) ? (int) $queryParams['verse'] : null;
+        $viewMode = ($queryParams['mode'] ?? 'columns') === 'verses' ? 'verses' : 'columns';
+
+        $selectedVersions = [];
+        foreach ($selectedVersionIds as $vId) {
+            $version = $this->bibleRepo->getVersionById($vId);
+            if ($version !== null) {
+                $selectedVersions[$vId] = $version;
+            }
+        }
+
         $comparedVerses = $this->bibleRepo->compareChapter($selectedVersionIds, $currentBook->id, $chapter);
 
-        // Columns data for side-by-side mode
-        $columnsData = [];
-        foreach ($selectedVersionIds as $vId) {
-            $columnsData[$vId] = $this->bibleRepo->getVerses($vId, $currentBook->id, $chapter);
+        // Side-by-side columns reuse the compared result instead of querying again.
+        $columnsData = array_fill_keys($selectedVersionIds, []);
+        foreach ($comparedVerses as $versesByVersion) {
+            foreach ($versesByVersion as $vId => $verse) {
+                if ($verse !== null) {
+                    $columnsData[$vId][] = $verse;
+                }
+            }
         }
 
         return $this->viewRenderer->render('bible/compare', [
             'versions' => $versions,
-            'testaments' => $testaments,
+            'testaments' => $this->bibleRepo->getTestaments(),
             'books' => $books,
             'selectedVersions' => $selectedVersions,
             'selectedVersionIds' => $selectedVersionIds,
@@ -166,57 +132,168 @@ final class BibleController
             'columnsData' => $columnsData,
             'numColumns' => $numColumns,
             'viewMode' => $viewMode,
-            'v1' => $v1,
-            'v2' => $v2,
-            'v3' => $v3,
+            'v1' => $versionIds['v1'],
+            'v2' => $versionIds['v2'] ?? $versionIds['v1'],
+            'v3' => $versionIds['v3'] ?? $versionIds['v1'],
             'urlGenerator' => $this->urlGenerator,
             'currentRoute' => $currentRoute,
         ]);
     }
 
-    /**
-     * Summary of search
-     * @param ServerRequestInterface $request
-     * @param CurrentRoute $currentRoute
-     * @return ResponseInterface
-     */
     public function search(ServerRequestInterface $request, CurrentRoute $currentRoute): ResponseInterface
     {
         $queryParams = $request->getQueryParams();
-        $query = (string) ($queryParams['q'] ?? '');
-        $versionId = (int) ($queryParams['v'] ?? 2);
+        $query = trim((string) ($queryParams['q'] ?? ''));
 
         $versions = $this->bibleRepo->getVersions();
-        $currentVersion = $this->bibleRepo->getVersionById($versionId) ?? $versions[0];
+        $currentVersion = $this->resolveVersion($queryParams['v'] ?? null, $versions);
 
+        if ($currentVersion === null) {
+            return $this->noDataResponse();
+        }
+
+        $queryTooShort = $query !== '' && mb_strlen($query) < self::SEARCH_MIN_LENGTH;
+        $total = 0;
+        $totalPages = 1;
+        $page = max(1, (int) ($queryParams['p'] ?? 1));
         $results = [];
-        if (trim($query) !== '') {
-            $results = $this->bibleRepo->search($currentVersion->id, $query, 100);
+
+        if ($query !== '' && !$queryTooShort) {
+            $total = $this->bibleRepo->countSearch($currentVersion->id, $query);
+            $totalPages = max(1, (int) ceil($total / self::SEARCH_PAGE_SIZE));
+            $page = min($page, $totalPages);
+            $results = $this->bibleRepo->search(
+                $currentVersion->id,
+                $query,
+                self::SEARCH_PAGE_SIZE,
+                ($page - 1) * self::SEARCH_PAGE_SIZE,
+            );
         }
 
         return $this->viewRenderer->render('bible/search', [
             'versions' => $versions,
             'currentVersion' => $currentVersion,
             'query' => $query,
+            'queryTooShort' => $queryTooShort,
             'results' => $results,
+            'total' => $total,
+            'page' => $page,
+            'totalPages' => $totalPages,
             'urlGenerator' => $this->urlGenerator,
             'currentRoute' => $currentRoute,
         ]);
     }
 
-    /**
-     * Summary of apiChapters
-     * @param ServerRequestInterface $request
-     * @return ResponseInterface
-     */
     public function apiChapters(ServerRequestInterface $request): ResponseInterface
     {
         $queryParams = $request->getQueryParams();
-        $bookId = (int) ($queryParams['b'] ?? 1);
-        $count = $this->bibleRepo->getChaptersCount($bookId);
+        $bookId = (int) ($queryParams['b'] ?? 0);
+        $versionId = isset($queryParams['v']) ? (int) $queryParams['v'] : null;
 
-        $response = new Response();
-        $response->getBody()->write((string) json_encode(['bookId' => $bookId, 'chapters' => $count]));
-        return $response->withHeader('Content-Type', 'application/json');
+        if ($this->bibleRepo->getBookById($bookId) === null) {
+            return $this->jsonResponse(['error' => 'Book not found'], Status::NOT_FOUND);
+        }
+
+        return $this->jsonResponse([
+            'bookId' => $bookId,
+            'chapters' => $this->bibleRepo->getChaptersCount($bookId, $versionId),
+        ]);
+    }
+
+    /**
+     * @param Version[] $versions
+     */
+    private function resolveVersion(mixed $id, array $versions): ?Version
+    {
+        if ($id !== null && (int) $id > 0) {
+            $version = $this->bibleRepo->getVersionById((int) $id);
+            if ($version !== null) {
+                return $version;
+            }
+        }
+
+        return $this->bibleRepo->getVersionByCode(self::DEFAULT_VERSION_CODE) ?? $versions[0] ?? null;
+    }
+
+    /**
+     * @param Book[] $books
+     */
+    private function resolveBook(mixed $id, array $books): ?Book
+    {
+        if ($id !== null && (int) $id > 0) {
+            $book = $this->bibleRepo->getBookById((int) $id);
+            if ($book !== null) {
+                return $book;
+            }
+        }
+
+        return $books[0] ?? null;
+    }
+
+    private function clampChapter(int $chapter, int $totalChapters): int
+    {
+        if ($chapter < 1) {
+            return 1;
+        }
+        return $totalChapters > 0 ? min($chapter, $totalChapters) : $chapter;
+    }
+
+    /**
+     * Previous/next chapter links following the canonical book order.
+     *
+     * @param Book[] $books
+     * @return array{0: array{v: int, b: int, c: int}|null, 1: array{v: int, b: int, c: int}|null}
+     */
+    private function prevNextLinks(array $books, Book $currentBook, int $chapter, int $totalChapters, Version $version): array
+    {
+        $index = null;
+        foreach ($books as $i => $book) {
+            if ($book->id === $currentBook->id) {
+                $index = $i;
+                break;
+            }
+        }
+
+        $prevLink = null;
+        if ($chapter > 1) {
+            $prevLink = ['v' => $version->id, 'b' => $currentBook->id, 'c' => $chapter - 1];
+        } elseif ($index !== null) {
+            // Skip books this version does not contain (e.g. deuterocanonicals).
+            for ($i = $index - 1; $i >= 0; $i--) {
+                $prevChapters = $this->bibleRepo->getChaptersCount($books[$i]->id, $version->id);
+                if ($prevChapters > 0) {
+                    $prevLink = ['v' => $version->id, 'b' => $books[$i]->id, 'c' => $prevChapters];
+                    break;
+                }
+            }
+        }
+
+        $nextLink = null;
+        if ($chapter < $totalChapters) {
+            $nextLink = ['v' => $version->id, 'b' => $currentBook->id, 'c' => $chapter + 1];
+        } elseif ($index !== null) {
+            for ($i = $index + 1, $n = count($books); $i < $n; $i++) {
+                if ($this->bibleRepo->getChaptersCount($books[$i]->id, $version->id) > 0) {
+                    $nextLink = ['v' => $version->id, 'b' => $books[$i]->id, 'c' => 1];
+                    break;
+                }
+            }
+        }
+
+        return [$prevLink, $nextLink];
+    }
+
+    private function noDataResponse(): ResponseInterface
+    {
+        return $this->viewRenderer
+            ->render('site/no-data')
+            ->withStatus(Status::SERVICE_UNAVAILABLE);
+    }
+
+    private function jsonResponse(array $data, int $status = Status::OK): ResponseInterface
+    {
+        $response = new Response($status);
+        $response->getBody()->write((string) json_encode($data));
+        return $response->withHeader('Content-Type', 'application/json; charset=UTF-8');
     }
 }

@@ -11,21 +11,11 @@ use Yiisoft\Yii\View\Renderer\WebViewRenderer;
 
 final class SiteController
 {
-    /**
-     * Summary of __construct
-     * @param UrlGeneratorInterface $urlGenerator
-     * @param WebViewRenderer $viewRenderer
-     */
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly WebViewRenderer $viewRenderer,
-    ) {
-    }
+    ) {}
 
-    /**
-     * Summary of index
-     * @return ResponseInterface
-     */
     public function index(): ResponseInterface
     {
         $url = $this->urlGenerator->generate('bible.index');

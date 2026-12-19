@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App;
 
+use function in_array;
+
 use RuntimeException;
 
-use function in_array;
 use function sprintf;
 
 final class Environment
@@ -23,85 +24,52 @@ final class Environment
 
     private static array $values = [];
 
-    /**
-     * Summary of prepare
-     * @return void
-     */
     public static function prepare(): void
     {
         self::setEnvironment();
-        self::setBoolean('APP_DEBUG', true);
+        // Debug is on by default only outside production.
+        self::setBoolean('APP_DEBUG', self::$values['APP_ENV'] !== self::PROD);
         self::setString('DB_DRIVER', 'pgsql');
         self::setString('DB_HOST', '127.0.0.1');
         self::setString('DB_PORT', '5432');
         self::setString('DB_NAME', 'holybible');
         self::setString('DB_USER', 'postgres');
-        self::setString('DB_PASSWORD', 'postgres');
+        // No built-in password: set DB_PASSWORD in the environment (.env).
+        self::setString('DB_PASSWORD', '');
     }
 
-    /**
-     * Summary of appEnv
-     * @return non-empty-string
-     */
     public static function appEnv(): string
     {
         /** @var non-empty-string */
         return self::$values['APP_ENV'];
     }
 
-    /**
-     * Summary of isDev
-     * @return bool
-     */
     public static function isDev(): bool
     {
         return self::appEnv() === self::DEV;
     }
 
-    /**
-     * Summary of isTest
-     * @return bool
-     */
     public static function isTest(): bool
     {
         return self::appEnv() === self::TEST;
     }
 
-    /**
-     * Summary of isProd
-     * @return bool
-     */
     public static function isProd(): bool
     {
         return self::appEnv() === self::PROD;
     }
 
-    /**
-     * Summary of appDebug
-     * @return bool
-     */
     public static function appDebug(): bool
     {
         /** @var bool */
-        return self::$values['APP_DEBUG'] ?? true;
+        return self::$values['APP_DEBUG'] ?? false;
     }
 
-    /**
-     * Summary of get
-     * @param string $key
-     * @param mixed $default
-     * @return mixed
-     */
     public static function get(string $key, mixed $default = null): mixed
     {
         return self::$values[$key] ?? self::getRawValue($key) ?? $default;
     }
 
-    /**
-     * Summary of setEnvironment
-     * @throws RuntimeException
-     * @return void
-     */
     private static function setEnvironment(): void
     {
         $environment = self::getRawValue('APP_ENV') ?: self::DEV;
@@ -119,12 +87,6 @@ final class Environment
         self::$values['APP_ENV'] = $environment;
     }
 
-    /**
-     * Summary of setBoolean
-     * @param string $key
-     * @param bool $default
-     * @return void
-     */
     private static function setBoolean(string $key, bool $default): void
     {
         $value = self::getRawValue($key);
@@ -133,23 +95,12 @@ final class Environment
             : (filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? $default);
     }
 
-    /**
-     * Summary of setString
-     * @param string $key
-     * @param string $default
-     * @return void
-     */
     private static function setString(string $key, string $default): void
     {
         $value = self::getRawValue($key);
         self::$values[$key] = $value ?? $default;
     }
 
-    /**
-     * Summary of getRawValue
-     * @param string $key
-     * @return string|null
-     */
     private static function getRawValue(string $key): ?string
     {
         $value = getenv($key, true);

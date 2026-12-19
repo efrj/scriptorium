@@ -6,26 +6,13 @@ namespace App\Entity;
 
 final class Version
 {
-    /**
-     * Summary of __construct
-     * @param int $id
-     * @param string $code
-     * @param string $name
-     * @param string $language
-     */
     public function __construct(
         public readonly int $id,
         public readonly string $code,
         public readonly string $name,
         public readonly string $language,
-    ) {
-    }
+    ) {}
 
-    /**
-     * Summary of fromArray
-     * @param array $data
-     * @return self
-     */
     public static function fromArray(array $data): self
     {
         return new self(
@@ -36,19 +23,11 @@ final class Version
         );
     }
 
-    /**
-     * Summary of getFullTitle
-     * @return string
-     */
     public function getFullTitle(): string
     {
         return sprintf('[%s] %s (%s)', $this->code, $this->name, strtoupper($this->language));
     }
 
-    /**
-     * Summary of getLanguageName
-     * @return string
-     */
     public function getLanguageName(): string
     {
         return match (strtolower($this->language)) {

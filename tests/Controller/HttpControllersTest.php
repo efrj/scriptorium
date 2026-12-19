@@ -83,6 +83,7 @@ final class HttpControllersTest extends TestCase
         $body = (string) $response->getBody();
 
         self::assertSame(200, $response->getStatusCode());
+        self::assertSame('public, max-age=3600', $response->getHeaderLine('Cache-Control'));
         // Book 1 has 2 chapters in version 1, so c=999 clamps to chapter 2.
         self::assertStringContainsString('Segundo capítulo', $body);
         self::assertStringContainsString('rel="canonical"', $body);
@@ -97,6 +98,7 @@ final class HttpControllersTest extends TestCase
         $response = $controller->index(new ServerRequest(), $this->currentRoute);
 
         self::assertSame(503, $response->getStatusCode());
+        self::assertSame('no-store', $response->getHeaderLine('Cache-Control'));
     }
 
     public function testBibleCompareRendersBothModes(): void
@@ -108,6 +110,7 @@ final class HttpControllersTest extends TestCase
             $this->currentRoute,
         );
         self::assertSame(200, $columnsResponse->getStatusCode());
+        self::assertSame('public, max-age=3600', $columnsResponse->getHeaderLine('Cache-Control'));
         self::assertStringContainsString('No princípio Deus criou', (string) $columnsResponse->getBody());
 
         $versesResponse = $controller->compare(
@@ -137,6 +140,7 @@ final class HttpControllersTest extends TestCase
         );
         $matchBody = (string) $matchResponse->getBody();
         self::assertSame(200, $matchResponse->getStatusCode());
+        self::assertSame('public, max-age=300', $matchResponse->getHeaderLine('Cache-Control'));
         self::assertStringContainsString('<mark', $matchBody);
         self::assertStringContainsString('princípio', $matchBody);
     }
@@ -147,6 +151,7 @@ final class HttpControllersTest extends TestCase
 
         $ok = $controller->apiChapters(new ServerRequest(queryParams: ['b' => '1', 'v' => '1']));
         self::assertSame(200, $ok->getStatusCode());
+        self::assertSame('public, max-age=86400', $ok->getHeaderLine('Cache-Control'));
         self::assertSame(['bookId' => 1, 'chapters' => 2], json_decode((string) $ok->getBody(), true));
 
         $notFound = $controller->apiChapters(new ServerRequest(queryParams: ['b' => '999']));

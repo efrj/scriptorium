@@ -47,21 +47,23 @@ final class BibleController
 
         [$prevLink, $nextLink] = $this->prevNextLinks($books, $currentBook, $chapter, $totalChapters, $currentVersion);
 
-        return $this->viewRenderer->render('bible/index', [
-            'versions' => $versions,
-            'testaments' => $this->bibleRepo->getTestaments(),
-            'books' => $books,
-            'currentVersion' => $currentVersion,
-            'currentBook' => $currentBook,
-            'chapter' => $chapter,
-            'totalChapters' => $totalChapters,
-            'verses' => $this->bibleRepo->getVerses($currentVersion->id, $currentBook->id, $chapter),
-            'highlightVerse' => $highlightVerse,
-            'prevLink' => $prevLink,
-            'nextLink' => $nextLink,
-            'urlGenerator' => $this->urlGenerator,
-            'currentRoute' => $currentRoute,
-        ]);
+        return $this->viewRenderer
+            ->render('bible/index', [
+                'versions' => $versions,
+                'testaments' => $this->bibleRepo->getTestaments(),
+                'books' => $books,
+                'currentVersion' => $currentVersion,
+                'currentBook' => $currentBook,
+                'chapter' => $chapter,
+                'totalChapters' => $totalChapters,
+                'verses' => $this->bibleRepo->getVerses($currentVersion->id, $currentBook->id, $chapter),
+                'highlightVerse' => $highlightVerse,
+                'prevLink' => $prevLink,
+                'nextLink' => $nextLink,
+                'urlGenerator' => $this->urlGenerator,
+                'currentRoute' => $currentRoute,
+            ])
+            ->withHeader('Cache-Control', 'public, max-age=3600');
     }
 
     public function compare(ServerRequestInterface $request, CurrentRoute $currentRoute): ResponseInterface
@@ -120,26 +122,28 @@ final class BibleController
 
         $firstVersionId = $selectedVersionIds[0];
 
-        return $this->viewRenderer->render('bible/compare', [
-            'versions' => $versions,
-            'testaments' => $this->bibleRepo->getTestaments(),
-            'books' => $books,
-            'selectedVersions' => $selectedVersions,
-            'selectedVersionIds' => $selectedVersionIds,
-            'currentBook' => $currentBook,
-            'chapter' => $chapter,
-            'totalChapters' => $totalChapters,
-            'highlightVerse' => $highlightVerse,
-            'comparedVerses' => $comparedVerses,
-            'columnsData' => $columnsData,
-            'numColumns' => $numColumns,
-            'viewMode' => $viewMode,
-            'v1' => $versionIds['v1'] ?? $firstVersionId,
-            'v2' => $versionIds['v2'] ?? $firstVersionId,
-            'v3' => $versionIds['v3'] ?? $firstVersionId,
-            'urlGenerator' => $this->urlGenerator,
-            'currentRoute' => $currentRoute,
-        ]);
+        return $this->viewRenderer
+            ->render('bible/compare', [
+                'versions' => $versions,
+                'testaments' => $this->bibleRepo->getTestaments(),
+                'books' => $books,
+                'selectedVersions' => $selectedVersions,
+                'selectedVersionIds' => $selectedVersionIds,
+                'currentBook' => $currentBook,
+                'chapter' => $chapter,
+                'totalChapters' => $totalChapters,
+                'highlightVerse' => $highlightVerse,
+                'comparedVerses' => $comparedVerses,
+                'columnsData' => $columnsData,
+                'numColumns' => $numColumns,
+                'viewMode' => $viewMode,
+                'v1' => $versionIds['v1'] ?? $firstVersionId,
+                'v2' => $versionIds['v2'] ?? $firstVersionId,
+                'v3' => $versionIds['v3'] ?? $firstVersionId,
+                'urlGenerator' => $this->urlGenerator,
+                'currentRoute' => $currentRoute,
+            ])
+            ->withHeader('Cache-Control', 'public, max-age=3600');
     }
 
     public function search(ServerRequestInterface $request, CurrentRoute $currentRoute): ResponseInterface
@@ -172,18 +176,20 @@ final class BibleController
             );
         }
 
-        return $this->viewRenderer->render('bible/search', [
-            'versions' => $versions,
-            'currentVersion' => $currentVersion,
-            'query' => $query,
-            'queryTooShort' => $queryTooShort,
-            'results' => $results,
-            'total' => $total,
-            'page' => $page,
-            'totalPages' => $totalPages,
-            'urlGenerator' => $this->urlGenerator,
-            'currentRoute' => $currentRoute,
-        ]);
+        return $this->viewRenderer
+            ->render('bible/search', [
+                'versions' => $versions,
+                'currentVersion' => $currentVersion,
+                'query' => $query,
+                'queryTooShort' => $queryTooShort,
+                'results' => $results,
+                'total' => $total,
+                'page' => $page,
+                'totalPages' => $totalPages,
+                'urlGenerator' => $this->urlGenerator,
+                'currentRoute' => $currentRoute,
+            ])
+            ->withHeader('Cache-Control', 'public, max-age=300');
     }
 
     public function apiChapters(ServerRequestInterface $request): ResponseInterface
@@ -199,7 +205,7 @@ final class BibleController
         return $this->jsonResponse([
             'bookId' => $bookId,
             'chapters' => $this->bibleRepo->getChaptersCount($bookId, $versionId),
-        ]);
+        ])->withHeader('Cache-Control', 'public, max-age=86400');
     }
 
     /**
@@ -290,7 +296,8 @@ final class BibleController
     {
         return $this->viewRenderer
             ->render('site/no-data')
-            ->withStatus(Status::SERVICE_UNAVAILABLE);
+            ->withStatus(Status::SERVICE_UNAVAILABLE)
+            ->withHeader('Cache-Control', 'no-store');
     }
 
     /** @param array<string, mixed> $data */

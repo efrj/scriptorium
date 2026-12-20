@@ -227,18 +227,29 @@ final class HttpControllersTest extends TestCase
         self::assertSame(['error' => 'Book not found'], json_decode((string) $notFound->getBody(), true));
     }
 
-    public function testPickerControllerReturnsCachedFragments(): void
+    public function testPickerControllerReturnsCachedJsonPayloads(): void
     {
-        $controller = new PickerController($this->repo, $this->viewRenderer);
+        $controller = new PickerController($this->repo);
 
         $versions = $controller->version(new ServerRequest());
         self::assertSame(200, $versions->getStatusCode());
-        self::assertStringContainsString('max-age=300', $versions->getHeaderLine('Cache-Control'));
-        self::assertStringContainsString('ACRF', (string) $versions->getBody());
+        self::assertStringContainsString('application/json', $versions->getHeaderLine('Content-Type'));
+        self::assertSame('public, max-age=3600', $versions->getHeaderLine('Cache-Control'));
+        $versionsPayload = json_decode((string) $versions->getBody(), true);
+        self::assertIsArray($versionsPayload);
+        self::assertCount(4, $versionsPayload['groups']);
+        self::assertSame('ACRF', $versionsPayload['items'][0]['code']);
+        self::assertSame('pt', $versionsPayload['items'][0]['group']);
 
         $books = $controller->book(new ServerRequest(queryParams: ['v' => '1']));
         self::assertSame(200, $books->getStatusCode());
-        self::assertStringContainsString('Gênesis', (string) $books->getBody());
+        self::assertStringContainsString('application/json', $books->getHeaderLine('Content-Type'));
+        self::assertSame('public, max-age=3600', $books->getHeaderLine('Cache-Control'));
+        $booksPayload = json_decode((string) $books->getBody(), true);
+        self::assertIsArray($booksPayload);
+        self::assertCount(3, $booksPayload['groups']);
+        self::assertSame('Gênesis', $booksPayload['items'][0]['name']);
+        self::assertSame('at', $booksPayload['items'][0]['group']);
     }
 
     public function testNotFoundHandlerReturns404(): void

@@ -1,10 +1,14 @@
 # Scriptorium
 
+[![CI](https://github.com/efrj/scriptorium/actions/workflows/ci.yml/badge.svg)](https://github.com/efrj/scriptorium/actions/workflows/ci.yml)
 [![PHP](https://img.shields.io/badge/PHP-8.5%2B-777bb4?logo=php&logoColor=white)](https://www.php.net/)
 [![Yii3](https://img.shields.io/badge/Framework-Yii%203-0073bb?logo=yii)](https://www.yiiframework.com/)
+[![FrankenPHP](https://img.shields.io/badge/Server-FrankenPHP-00a8a8)](https://frankenphp.dev/)
 [![Bootstrap](https://img.shields.io/badge/Frontend-Bootstrap%205.3-7952b3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%20%7C%20MySQL%20%7C%20SQLite-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Database](https://img.shields.io/badge/Database-PostgreSQL%20%7C%20MySQL%20%7C%20SQLite-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+🌐 **Live:** [scriptorium.sbs](https://scriptorium.sbs) &bull; ✉️ **Contact:** [contato@scriptorium.sbs](mailto:contato@scriptorium.sbs)
 
 [English](#english) | [Português](#português)
 
@@ -14,9 +18,9 @@
 ## 📖 English
 
 ### Overview
-**Scriptorium** is a modern Biblical Study and Reading Platform built with **Yii 3** and **Bootstrap 5.3**. It provides a clean, fast interface for reading the Holy Scriptures, searching passages, and comparing **up to 3 Bible translations simultaneously** in parallel synchronized columns or line-by-line view.
+**Scriptorium** is a free, open-source Biblical Study and Reading Platform built with **PHP 8.5**, **Yii 3**, **FrankenPHP**, and **Bootstrap 5.3**. It provides a fast, distraction-free interface for reading the Holy Scriptures, running accent-insensitive searches, and comparing **up to 3 Bible translations simultaneously** in synchronized columns or verse-by-verse view.
 
-### Included Bible Translations (75 Versions & 2,163,000+ Verses & 73 Books)
+### Included Bible Translations (75 Versions & 2,162,000+ Verses & 73 Books)
 
 #### Portuguese (29 Versions)
 1. **[ARIB]** Almeida Revisada Imprensa Bíblica
@@ -102,19 +106,25 @@
 75. **[CHR]** Cherokee: Cherokee New Testament
 
 ### Key Features
-- **Single Reader Mode**: Fast navigation by Version, Book (Old and New Testaments), Chapter, and Verse, with previous/next chapter controls and verse clipboard copy.
-- **Multi-Version Comparison Mode**: Compare 1, 2, or 3 translations simultaneously side-by-side or line-by-line.
-- **Full Text Search**: Instant search across any translation.
+- **Single Reader Mode**: Clean friendly URLs (`/biblia/{version}/{book}/{chapter}` with `301` redirects from legacy query-string links), keyboard navigation (`←`/`→`), auto-scroll to `?verse=N`, touch-friendly verse actions, and one-click copy for both formatted verse text and direct passage links.
+- **Multi-Version Comparison Mode**: Compare 1, 2, or 3 translations simultaneously at `/comparar/{book}/{chapter}` in parallel columns or verse-by-verse view.
+- **Accent-Insensitive Paginated Search**: Fast, paginated, accent- and case-insensitive search across SQLite, PostgreSQL, and MySQL with accent-insensitive match highlighting.
+- **Localized Book Names (14 Languages)**: Native book names and abbreviations across `pt`, `en`, `es`, `fr`, `de`, `it`, `la`, `ru`, `nl`, `pl`, `zh`, `ja`, `ko`, and `he` (covering 60 of the 75 translations), with cross-language search inside the book picker.
 - **Modern UI & Reading Comfort**:
-  - Light, Warm Sepia, and Dark Night reading themes.
-  - Font size controls (decrease, reset, increase).
+  - Light, Warm Sepia, and Dark Night reading themes (applied before first paint to prevent flicker).
+  - Dynamic font size controls (decrease, reset, increase).
+  - Lazy-loaded JSON pickers for versions and books (~10 KB payloads) with accent-insensitive filtering.
   - Fully responsive on mobile, tablet, and desktop.
+- **Production Runtime, Security & SEO**:
+  - Production Docker image powered by **FrankenPHP** (`dunglas/frankenphp:1-php8.5-alpine`) running as non-root `nobody`, with automatic `zstd`/`br`/`gzip` compression, `Cache-Control` headers, and 1-year immutable caching for versioned assets.
+  - Baseline HTTP security headers middleware (`CSP`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`).
+  - Dynamic `meta description`, `canonical`, Open Graph / Twitter Cards, `robots.txt`, and `/sitemap.xml` (221 canonical URLs covering all 75 versions and 73 books).
 - **Multi-RDBMS Database Support**:
-  - PostgreSQL (Primary/Recommended)
-  - SQLite (Ready-to-use local fallback included in `data/bible.sqlite`)
-  - MySQL 5.7+
-  - ANSI SQL modular dumps included in `resources/sql/*.sql` (74 files)
-  - Yii 3 Migrations and Seeder CLI command (`php yii bible/import`).
+  - PostgreSQL 16+ (Primary/Recommended)
+  - SQLite (Ready-to-use local database included in `data/bible.sqlite`)
+  - MySQL 8.0+
+  - 76 modular ANSI SQL dumps in `resources/sql/*.sql` (`00_schema_and_books.sql` + 75 translations)
+  - Yii 3 Migrations (including `UNIQUE` verse constraint) and CLI tools (`php yii bible/import`, `php yii bible/audit`).
 
 ---
 
@@ -180,15 +190,17 @@ Most translations sourced from [open-bibles](https://github.com/seven1m/open-bib
 
 ---
 
-### Development
+### Development & CI
 
 ```bash
-composer run check        # PHPUnit + PHPStan + code style (same gates as CI)
-php yii migrate:up        # Apply Yii DB migrations (alternative to the SQL dumps)
-php yii bible/audit       # Data-quality audit: duplicates, orphans, chapter counts
+composer run check          # PHPUnit + PHPStan (level 8) + PHP-CS-Fixer (same gates as CI)
+php yii migrate:up          # Apply Yii DB migrations (alternative to the SQL dumps)
+php yii bible/audit --strict # Data-quality audit: duplicates, orphans, empty texts
 ```
 
-See [docs/data-quality.md](docs/data-quality.md) for known source-data issues.
+You can also run the repository test suite against a real PostgreSQL or MySQL instance via `TEST_DB_DRIVER=pgsql|mysql` (see `.github/workflows/ci.yml`). GitHub Actions CI validates SQLite + static analysis/style, **PostgreSQL 16**, **MySQL 8.0**, and the **FrankenPHP Docker build + smoke test**.
+
+See [docs/data-quality.md](docs/data-quality.md) for the data sanitization record and `UNIQUE` constraint details.
 
 ---
 
@@ -197,7 +209,7 @@ Contributions, feedback, and suggestions of any kind are very welcome!
 - 💡 Have ideas for new features, additional Bible translations, or UI enhancements?
 - 🐛 Found a typo in a verse or a bug in the application?
 
-Feel free to open an **[Issue](https://github.com/efrj/scriptorium/issues)** or submit a **[Pull Request](https://github.com/efrj/scriptorium/pulls)**. All community help to make Scriptorium even better is greatly appreciated!
+Feel free to open an **[Issue](https://github.com/efrj/scriptorium/issues)**, submit a **[Pull Request](https://github.com/efrj/scriptorium/pulls)**, or email **[contato@scriptorium.sbs](mailto:contato@scriptorium.sbs)**. All community help to make Scriptorium even better is greatly appreciated!
 
 ---
 
@@ -205,9 +217,9 @@ Feel free to open an **[Issue](https://github.com/efrj/scriptorium/issues)** or 
 ## 📖 Português
 
 ### Visão Geral
-**Scriptorium** é uma plataforma moderna para leitura e estudos bíblicos desenvolvida com o framework **Yii 3** e interface responsiva em **Bootstrap 5.3**. Oferece uma experiência fluida para leitura das Sagradas Escrituras, busca por termos/passagens e comparação simultânea de **até 3 versões da Bíblia** em colunas paralelas ou linha a linha.
+**Scriptorium** é uma plataforma gratuita e de código aberto para leitura e estudos bíblicos desenvolvida com **PHP 8.5**, **Yii 3**, **FrankenPHP** e **Bootstrap 5.3**. Oferece uma experiência rápida e confortável para leitura das Sagradas Escrituras, busca insensível a acentos e comparação simultânea de **até 3 versões da Bíblia** em colunas paralelas ou versículo a versículo.
 
-### Traduções Bíblicas Inclusas (75 Versões, 2.163.000+ Versículos e 73 Livros)
+### Traduções Bíblicas Inclusas (75 Versões, 2.162.000+ Versículos e 73 Livros)
 
 #### Português (29 Versões)
 1. **[ARIB]** Almeida Revisada Imprensa Bíblica
@@ -293,18 +305,25 @@ Feel free to open an **[Issue](https://github.com/efrj/scriptorium/issues)** or 
 75. **[CHR]** Cherokee: Cherokee New Testament
 
 ### Principais Recursos
-- **Modo Leitor Individual**: Navegação rápida por Tradução, Livro (Antigo e Novo Testamento), Capítulo e Versículo, botões de capítulo anterior/próximo e cópia de versículo com referência formatada.
-- **Modo Comparador Multi-Versão**: Comparação simultânea de 1, 2 ou 3 traduções bíblicas em colunas paralelas ou versículo a versículo.
-- **Busca Textual**: Pesquisa rápida de termos e frases em qualquer uma das versões bíblicas.
+- **Modo Leitor Individual**: URLs amigáveis (`/biblia/{versao}/{livro}/{capitulo}` com redirect `301` das URLs legadas), navegação por teclado (`←`/`→`), auto-scroll para `?verse=N`, ações ao toque no mobile e cópia rápida tanto do texto formatado quanto do link direto do versículo.
+- **Modo Comparador Multi-Versão**: Comparação simultânea de 1, 2 ou 3 traduções em `/comparar/{livro}/{capitulo}` em colunas paralelas ou versículo a versículo.
+- **Busca Textual Sem Acento e Paginada**: Pesquisa rápida, paginada e insensível a acentos/maiúsculas no SQLite, PostgreSQL e MySQL, com destaque visual insensível a acentos nos resultados.
+- **Nomes de Livros Localizados (14 Idiomas)**: Nomes e abreviações nativos em `pt`, `en`, `es`, `fr`, `de`, `it`, `la`, `ru`, `nl`, `pl`, `zh`, `ja`, `ko` e `he` (cobrindo 60 das 75 traduções), com busca multilíngue no seletor de livros.
 - **Interface e Conforto de Leitura**:
-  - Temas Claro, Sépia e Noturno.
+  - Temas Claro, Sépia e Noturno (aplicados antes do primeiro paint, sem piscar).
   - Ajuste dinâmico de tamanho de fonte.
+  - Seletores de tradução e livro carregados sob demanda em JSON (~10 KB) com busca sem acento.
   - Totalmente responsivo para Desktop, Tablets e Smartphones.
+- **Produção, Segurança e SEO**:
+  - Imagem Docker baseada em **FrankenPHP** (`dunglas/frankenphp:1-php8.5-alpine`) rodando como usuário não-root `nobody`, com compressão `zstd`/`br`/`gzip`, headers `Cache-Control` e cache imutável de 1 ano para assets versionados.
+  - Middleware de headers de segurança HTTP (`CSP`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`).
+  - `meta description` dinâmico, `canonical`, Open Graph / Twitter Cards, `robots.txt` e `/sitemap.xml` (221 URLs canônicas cobrindo todas as 75 traduções e 73 livros).
 - **Compatibilidade Multi-Banco (PostgreSQL, MySQL e SQLite)**:
-  - Banco de Dados PostgreSQL nativo.
+  - PostgreSQL 16+ nativo (Recomendado).
   - Banco SQLite local incluído e pré-gerado em `data/bible.sqlite`.
-  - Dumps SQL ANSI modulares por versão em `resources/sql/*.sql` (74 arquivos).
-  - Migrações do Yii 3 e comando de Seeder (`php yii bible/import`).
+  - MySQL 8.0+.
+  - 76 dumps SQL ANSI modulares em `resources/sql/*.sql` (`00_schema_and_books.sql` + 75 traduções).
+  - Migrações do Yii 3 (incluindo índice `UNIQUE` em versículos) e comandos CLI (`php yii bible/import`, `php yii bible/audit`).
 
 ---
 
@@ -370,15 +389,17 @@ composer run serve
 
 ---
 
-### Desenvolvimento
+### Desenvolvimento e CI
 
 ```bash
-composer run check        # PHPUnit + PHPStan + estilo de código (mesmos gates do CI)
-php yii migrate:up        # Aplica as migrations do Yii DB (alternativa aos dumps SQL)
-php yii bible/audit       # Auditoria de dados: duplicados, órfãos, contagem de capítulos
+composer run check          # PHPUnit + PHPStan (nível 8) + PHP-CS-Fixer (mesmos gates do CI)
+php yii migrate:up          # Aplica as migrations do Yii DB (alternativa aos dumps SQL)
+php yii bible/audit --strict # Auditoria de dados: duplicados, órfãos e textos vazios
 ```
 
-Consulte [docs/data-quality.md](docs/data-quality.md) para os problemas conhecidos dos dados-fonte.
+A suíte de testes de repositório também pode rodar contra PostgreSQL ou MySQL reais via `TEST_DB_DRIVER=pgsql|mysql` (veja `.github/workflows/ci.yml`). O CI no GitHub Actions valida SQLite + qualidade, **PostgreSQL 16**, **MySQL 8.0** e o **build/smoke test do Docker com FrankenPHP**.
+
+Consulte [docs/data-quality.md](docs/data-quality.md) para o histórico de saneamento dos dados e detalhes da constraint `UNIQUE`.
 
 ---
 
@@ -387,7 +408,7 @@ Toda sugestão, melhoria, correção e contribuição para com o projeto é muit
 - 💡 Tem ideias para novos recursos, inclusão de novas traduções da Bíblia ou melhorias de interface?
 - 🐛 Encontrou algum erro de digitação em algum versículo ou comportamento inesperado na aplicação?
 
-Sinta-se à vontade para abrir uma **[Issue](https://github.com/efrj/scriptorium/issues)** ou enviar um **[Pull Request](https://github.com/efrj/scriptorium/pulls)**. Toda ajuda da comunidade para tornar o Scriptorium ainda melhor é imensamente apreciada!
+Sinta-se à vontade para abrir uma **[Issue](https://github.com/efrj/scriptorium/issues)**, enviar um **[Pull Request](https://github.com/efrj/scriptorium/pulls)** ou escrever para **[contato@scriptorium.sbs](mailto:contato@scriptorium.sbs)**. Toda ajuda da comunidade para tornar o Scriptorium ainda melhor é imensamente apreciada!
 
 ---
 
@@ -396,8 +417,8 @@ Sinta-se à vontade para abrir uma **[Issue](https://github.com/efrj/scriptorium
 ### Tables (Tabelas em Inglês)
 - **`testaments`**: `id`, `name`, `name_pt`
 - **`books`**: `id`, `testament_id`, `position`, `name`, `abbreviation`, `name_pt`, `abbreviation_pt`, `chapters_count`
-- **`versions`**: `id`, `code`, `name`, `language`
-- **`verses`**: `id`, `version_id`, `book_id`, `chapter`, `verse`, `text`
+- **`versions`**: `id`, `code` (`UNIQUE`), `name`, `language`
+- **`verses`**: `id`, `version_id`, `book_id`, `chapter`, `verse`, `text` (`UNIQUE(version_id, book_id, chapter, verse)`)
 
 ---
 

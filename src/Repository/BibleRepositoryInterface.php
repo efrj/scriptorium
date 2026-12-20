@@ -30,6 +30,10 @@ interface BibleRepositoryInterface
 
     public function getBookById(int $id): ?Book;
 
+    public function getBookBySlug(string $slug): ?Book;
+
+    public function getFirstBookIdForVersion(int $versionId): ?int;
+
     /**
      * Number of chapters of a book. When $versionId is given, the count is
      * derived from the verses of that version (versification differs between

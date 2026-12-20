@@ -9,7 +9,7 @@ declare(strict_types=1);
 /** @var string $content */
 
 $routeName = $currentRoute->getName();
-$navActive = static fn(string $name): string => $routeName === $name ? 'active' : '';
+$navActive = static fn(string ...$names): string => in_array($routeName, $names, true) ? 'active' : '';
 $url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
 
 $pageTitle = $this->getTitle() !== '' ? $this->getTitle() . ' - Scriptorium' : 'Scriptorium';
@@ -84,12 +84,12 @@ $canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
             <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link <?= $navActive('bible.index') ?: $navActive('home') ?>" href="<?= $url('bible.index') ?>">
+                        <a class="nav-link <?= $navActive('bible.index', 'bible.read', 'bible.read.book', 'bible.read.version', 'home') ?>" href="<?= $url('bible.index') ?>">
                             <i class="bi bi-book me-1"></i> Leitor
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= $navActive('bible.compare') ?>" href="<?= $url('bible.compare') ?>">
+                        <a class="nav-link <?= $navActive('bible.compare', 'bible.compare.read', 'bible.compare.book') ?>" href="<?= $url('bible.compare') ?>">
                             <i class="bi bi-columns-gap me-1"></i> Comparador (até 3 versões)
                         </a>
                     </li>

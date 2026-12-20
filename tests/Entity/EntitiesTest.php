@@ -19,6 +19,13 @@ final class EntitiesTest extends TestCase
         self::assertSame('nt', new Book(40, 2, 1, 'Matthew', 'Mat')->canonGroup());
     }
 
+    public function testBookSlugDisambiguatesJobFromJohn(): void
+    {
+        self::assertSame('job', new Book(18, 1, 18, 'Job', 'Job', 'Jó', 'jó')->getSlug());
+        self::assertSame('jo', new Book(43, 2, 4, 'John', 'Joh', 'João', 'jo')->getSlug());
+        self::assertSame('gn', new Book(1, 1, 1, 'Genesis', 'Gen', 'Gênesis', 'gn')->getSlug());
+    }
+
     public function testTextNormalizerFoldsAccentsAndCase(): void
     {
         self::assertSame('principio fe acao coracao', TextNormalizer::normalize('Princípio FÉ Ação Coração'));

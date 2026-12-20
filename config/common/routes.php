@@ -14,6 +14,21 @@ return [
             Route::get('/')
                 ->action([SiteController::class, 'index'])
                 ->name('home'),
+            Route::get('/biblia/{version}/{book}/{chapter:\d+}')
+                ->action([BibleController::class, 'read'])
+                ->name('bible.read'),
+            Route::get('/biblia/{version}/{book}')
+                ->action([BibleController::class, 'read'])
+                ->name('bible.read.book'),
+            Route::get('/biblia/{version}')
+                ->action([BibleController::class, 'read'])
+                ->name('bible.read.version'),
+            Route::get('/comparar/{book}/{chapter:\d+}')
+                ->action([BibleController::class, 'compareFriendly'])
+                ->name('bible.compare.read'),
+            Route::get('/comparar/{book}')
+                ->action([BibleController::class, 'compareFriendly'])
+                ->name('bible.compare.book'),
             Route::get('/bible')
                 ->action([BibleController::class, 'index'])
                 ->name('bible.index'),

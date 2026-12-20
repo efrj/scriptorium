@@ -29,6 +29,11 @@ final class Version
         return sprintf('[%s] %s (%s)', $this->code, $this->name, strtoupper($this->language));
     }
 
+    public function getSlug(): string
+    {
+        return strtolower($this->code);
+    }
+
     public function getLanguageName(): string
     {
         return match (strtolower($this->language)) {

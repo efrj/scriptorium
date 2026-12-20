@@ -121,6 +121,49 @@ final class BibleRepository implements BibleRepositoryInterface
         return null;
     }
 
+    public function getBookBySlug(string $slug): ?Book
+    {
+        $needle = mb_strtolower(trim($slug), 'UTF-8');
+        if ($needle === '') {
+            return null;
+        }
+
+        $books = $this->getBooks();
+
+        foreach ($books as $book) {
+            if ($book->getSlug() === $needle) {
+                return $book;
+            }
+        }
+
+        foreach ($books as $book) {
+            if (mb_strtolower($book->abbreviationPt, 'UTF-8') === $needle) {
+                return $book;
+            }
+        }
+
+        foreach ($books as $book) {
+            if (mb_strtolower($book->abbreviation, 'UTF-8') === $needle) {
+                return $book;
+            }
+        }
+
+        return null;
+    }
+
+    public function getFirstBookIdForVersion(int $versionId): ?int
+    {
+        $bookId = $this->query()
+            ->select(['book_id'])
+            ->from('verses')
+            ->where(['version_id' => $versionId])
+            ->orderBy(['book_id' => SORT_ASC])
+            ->limit(1)
+            ->scalar();
+
+        return $bookId === null || $bookId === false ? null : (int) $bookId;
+    }
+
     public function getChaptersCount(int $bookId, ?int $versionId = null): int
     {
         $query = $this->query()

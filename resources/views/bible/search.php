@@ -16,7 +16,7 @@ declare(strict_types=1);
 $this->setTitle('Buscar nas Escrituras');
 $this->setParameter('metaRobots', 'noindex, follow');
 $this->setParameter('metaDescription', "Pesquise palavras e passagens na Bíblia ({$currentVersion->name}) no Scriptorium.");
-$url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
+$url = static fn(string $name, array $args = [], array $query = []): string => htmlspecialchars($urlGenerator->generate($name, $args, $query));
 ?>
 
 <div class="container-xl">
@@ -76,10 +76,10 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
                     ?>
                     <div class="verse-compare-row">
                         <div class="d-flex justify-content-between align-items-center mb-1">
-                            <a href="<?= $url('bible.index', ['v' => $currentVersion->id, 'b' => $book->id, 'c' => $verse->chapter, 'verse' => $verse->verse]) ?>" class="fw-bold text-decoration-none">
+                            <a href="<?= $url('bible.read', ['version' => $currentVersion->getSlug(), 'book' => $book->getSlug(), 'chapter' => (string) $verse->chapter], ['verse' => $verse->verse]) ?>" class="fw-bold text-decoration-none">
                                 <i class="bi bi-book me-1"></i> <?= htmlspecialchars($bookName) ?> <?= $verse->chapter ?>:<?= $verse->verse ?>
                             </a>
-                            <a href="<?= $url('bible.compare', ['b' => $book->id, 'c' => $verse->chapter, 'verse' => $verse->verse]) ?>" class="btn btn-xs btn-outline-primary py-0 px-2 small" title="Comparar em outras versões">
+                            <a href="<?= $url('bible.compare.read', ['book' => $book->getSlug(), 'chapter' => (string) $verse->chapter], ['verse' => $verse->verse]) ?>" class="btn btn-xs btn-outline-primary py-0 px-2 small" title="Comparar em outras versões">
                                 <i class="bi bi-columns-gap me-1"></i> Comparar
                             </a>
                         </div>
@@ -92,7 +92,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
 
             <?php if ($totalPages > 1): ?>
                 <?php
-                $searchUrl = static fn(int $p): string => $url('bible.search', ['q' => $query, 'v' => $currentVersion->id, 'p' => $p]);
+                $searchUrl = static fn(int $p): string => $url('bible.search', [], ['q' => $query, 'v' => $currentVersion->id, 'p' => $p]);
                 $window = range(max(1, $page - 2), min($totalPages, $page + 2));
                 ?>
                 <nav aria-label="Páginas da busca" class="mb-5">

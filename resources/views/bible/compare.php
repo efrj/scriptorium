@@ -18,20 +18,24 @@ declare(strict_types=1);
 /** @var int $v1 */
 /** @var int $v2 */
 /** @var int $v3 */
+/** @var array<string, string|int> $compareQuery */
 /** @var Yiisoft\View\WebView $this */
 /** @var Yiisoft\Router\UrlGeneratorInterface $urlGenerator */
 
 $this->setTitle("Comparar {$currentBook->getDisplayName()} {$chapter} em {$numColumns} versões");
 $versionCodes = implode(', ', array_map(static fn($v) => $v->code, $selectedVersions));
 $this->setParameter('metaDescription', "Compare {$currentBook->getDisplayName()} capítulo {$chapter} lado a lado nas traduções {$versionCodes} no Scriptorium.");
-$this->setParameter('canonicalPath', $urlGenerator->generate('bible.compare', [], ['b' => $currentBook->id, 'c' => $chapter, 'cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3]));
+$this->setParameter('canonicalPath', $urlGenerator->generate('bible.compare.read', [
+    'book' => $currentBook->getSlug(),
+    'chapter' => (string) $chapter,
+], $compareQuery));
 
 $colWidthClass = match($numColumns) {
     1 => 'col-12',
     2 => 'col-12 col-lg-6',
     default => 'col-12 col-lg-4',
 };
-$url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
+$url = static fn(string $name, array $args = [], array $query = []): string => htmlspecialchars($urlGenerator->generate($name, $args, $query));
 ?>
 
 <div class="container-fluid px-lg-4">
@@ -119,13 +123,13 @@ $ver3 = $versionMap[$v3] ?? ($versions[2] ?? $versions[0]);
 
         <div class="d-flex gap-2">
             <?php if ($chapter > 1): ?>
-                <a href="<?= $url('bible.compare', ['cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3, 'b' => $currentBook->id, 'c' => $chapter - 1, 'mode' => $viewMode]) ?>" class="btn btn-outline-secondary btn-sm" data-nav-prev="true" title="Capítulo anterior (seta ←)">
+                <a href="<?= $url('bible.compare.read', ['book' => $currentBook->getSlug(), 'chapter' => (string) ($chapter - 1)], $compareQuery) ?>" class="btn btn-outline-secondary btn-sm" data-nav-prev="true" title="Capítulo anterior (seta ←)">
                     <i class="bi bi-chevron-left me-1"></i> Cap. <?= $chapter - 1 ?>
                 </a>
             <?php endif; ?>
 
             <?php if ($chapter < $totalChapters): ?>
-                <a href="<?= $url('bible.compare', ['cols' => $numColumns, 'v1' => $v1, 'v2' => $v2, 'v3' => $v3, 'b' => $currentBook->id, 'c' => $chapter + 1, 'mode' => $viewMode]) ?>" class="btn btn-outline-secondary btn-sm" data-nav-next="true" title="Próximo capítulo (seta →)">
+                <a href="<?= $url('bible.compare.read', ['book' => $currentBook->getSlug(), 'chapter' => (string) ($chapter + 1)], $compareQuery) ?>" class="btn btn-outline-secondary btn-sm" data-nav-next="true" title="Próximo capítulo (seta →)">
                     Cap. <?= $chapter + 1 ?> <i class="bi bi-chevron-right ms-1"></i>
                 </a>
             <?php endif; ?>

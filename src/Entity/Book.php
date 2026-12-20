@@ -60,4 +60,18 @@ final class Book
         }
         return $this->abbreviationPt ?: $this->abbreviation;
     }
+
+    /**
+     * Canonical lowercase ASCII URL slug (unique across all 73 books).
+     * Maps Portuguese "jó" (Job) to "job" so it never collides with "jo" (João).
+     */
+    public function getSlug(): string
+    {
+        $raw = mb_strtolower(trim($this->abbreviationPt !== '' ? $this->abbreviationPt : $this->abbreviation), 'UTF-8');
+        if ($raw === 'jó') {
+            return 'job';
+        }
+
+        return $raw;
+    }
 }

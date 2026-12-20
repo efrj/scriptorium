@@ -20,8 +20,17 @@ $bookName = $currentBook->getDisplayName($currentVersion->language);
 $title = "{$bookName} {$chapter} - {$currentVersion->name}";
 $this->setTitle($title);
 $this->setParameter('metaDescription', "Leia {$bookName} capítulo {$chapter} na tradução {$currentVersion->name} ({$currentVersion->code}) no Scriptorium.");
-$this->setParameter('canonicalPath', $urlGenerator->generate('bible.index', [], ['v' => $currentVersion->id, 'b' => $currentBook->id, 'c' => $chapter]));
-$url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
+$this->setParameter('canonicalPath', $urlGenerator->generate('bible.read', [
+    'version' => $currentVersion->getSlug(),
+    'book' => $currentBook->getSlug(),
+    'chapter' => (string) $chapter,
+]));
+$url = static fn(string $name, array $args = [], array $query = []): string => htmlspecialchars($urlGenerator->generate($name, $args, $query));
+$readUrl = static fn(array $link, array $query = []): string => $url('bible.read', [
+    'version' => (string) $link['version'],
+    'book' => (string) $link['book'],
+    'chapter' => (string) $link['chapter'],
+], $query);
 ?>
 
 <div class="container-xl">
@@ -79,7 +88,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
 
             <!-- Compare Shortcut -->
             <div class="col-12 col-md-1 d-flex align-items-end">
-                <a href="<?= $url('bible.compare', ['b' => $currentBook->id, 'c' => $chapter, 'v1' => $currentVersion->id]) ?>"
+                <a href="<?= $url('bible.compare.read', ['book' => $currentBook->getSlug(), 'chapter' => (string) $chapter]) ?>"
                     class="btn btn-sm btn-outline-primary w-100" title="Comparar este capítulo com outras versões"
                     aria-label="Comparar este capítulo com outras versões">
                     <i class="bi bi-columns-gap"></i>
@@ -92,7 +101,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <?php if ($prevLink): ?>
-                <a href="<?= $url('bible.index', $prevLink) ?>"
+                <a href="<?= $readUrl($prevLink) ?>"
                     class="btn btn-outline-secondary btn-sm px-3" data-nav-prev="true" title="Capítulo anterior (seta ←)">
                     <i class="bi bi-chevron-left me-1"></i> Anterior
                 </a>
@@ -112,7 +121,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
 
         <div>
             <?php if ($nextLink): ?>
-                <a href="<?= $url('bible.index', $nextLink) ?>"
+                <a href="<?= $readUrl($nextLink) ?>"
                     class="btn btn-outline-secondary btn-sm px-3" data-nav-next="true" title="Próximo capítulo (seta →)">
                     Próximo <i class="bi bi-chevron-right ms-1"></i>
                 </a>
@@ -135,7 +144,11 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
                     <?php
                     $isHighlighted = ($highlightVerse !== null && $highlightVerse === $verse->verse);
                     $verseRef = "{$bookName} {$chapter}:{$verse->verse} ({$currentVersion->code})";
-                    $verseLink = $url('bible.index', ['v' => $currentVersion->id, 'b' => $currentBook->id, 'c' => $chapter, 'verse' => $verse->verse]);
+                    $verseLink = $url('bible.read', [
+                        'version' => $currentVersion->getSlug(),
+                        'book' => $currentBook->getSlug(),
+                        'chapter' => (string) $chapter,
+                    ], ['verse' => $verse->verse]);
                     ?>
                     <div class="verse-item <?= $isHighlighted ? 'highlighted' : '' ?>" id="v-<?= $verse->verse ?>">
                         <span class="verse-number"><?= $verse->verse ?></span>
@@ -152,7 +165,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
                                 data-verse-url="<?= $verseLink ?>">
                                 <i class="bi bi-link-45deg"></i>
                             </button>
-                            <a href="<?= $url('bible.compare', ['b' => $currentBook->id, 'c' => $chapter, 'verse' => $verse->verse]) ?>"
+                            <a href="<?= $url('bible.compare.read', ['book' => $currentBook->getSlug(), 'chapter' => (string) $chapter], ['verse' => $verse->verse]) ?>"
                                 class="btn btn-xs btn-outline-primary py-0 px-1 ms-1"
                                 title="Comparar este versículo em até 3 versões"
                                 aria-label="Comparar versículo <?= $verse->verse ?> em até 3 versões">
@@ -168,7 +181,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
     <!-- Bottom Navigation -->
     <div class="d-flex justify-content-between align-items-center mb-5">
         <?php if ($prevLink): ?>
-            <a href="<?= $url('bible.index', $prevLink) ?>"
+            <a href="<?= $readUrl($prevLink) ?>"
                 class="btn btn-outline-secondary">
                 <i class="bi bi-chevron-left me-1"></i> Capítulo Anterior
             </a>
@@ -181,7 +194,7 @@ $url = static fn(string $name, array $query = []): string => htmlspecialchars($u
         </a>
 
         <?php if ($nextLink): ?>
-            <a href="<?= $url('bible.index', $nextLink) ?>"
+            <a href="<?= $readUrl($nextLink) ?>"
                 class="btn btn-outline-secondary">
                 Próximo Capítulo <i class="bi bi-chevron-right ms-1"></i>
             </a>

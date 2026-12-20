@@ -20,6 +20,7 @@ use Yiisoft\Aliases\Aliases;
 use Yiisoft\Db\Driver\Pdo\AbstractPdoConnection;
 use Yiisoft\Router\CurrentRoute;
 use Yiisoft\Router\FastRoute\UrlGenerator;
+use Yiisoft\Router\Route;
 use Yiisoft\Router\RouteCollection;
 use Yiisoft\Router\RouteCollector;
 use Yiisoft\View\WebView;
@@ -38,18 +39,18 @@ final class HttpControllersTest extends TestCase
         [$this->viewRenderer, $this->urlGenerator, $this->currentRoute] = $this->createWebStack();
     }
 
-    public function testSiteIndexRedirectsToBible(): void
+    public function testSiteIndexRedirectsToFriendlyBibleUrl(): void
     {
-        $controller = new SiteController($this->urlGenerator, $this->viewRenderer);
+        $controller = new SiteController($this->urlGenerator, $this->viewRenderer, $this->repo);
         $response = $controller->index();
 
         self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/bible', $response->getHeaderLine('Location'));
+        self::assertSame('/biblia/acrf/gn/1', $response->getHeaderLine('Location'));
     }
 
     public function testSiteAboutRendersOpenGraphCanonicalAndCacheControl(): void
     {
-        $controller = new SiteController($this->urlGenerator, $this->viewRenderer);
+        $controller = new SiteController($this->urlGenerator, $this->viewRenderer, $this->repo);
         $response = $controller->about();
         $body = (string) $response->getBody();
 
@@ -61,37 +62,84 @@ final class HttpControllersTest extends TestCase
         self::assertStringContainsString('contato@scriptorium.sbs', $body);
     }
 
-    public function testSiteSitemapReturnsValidXml(): void
+    public function testSiteSitemapIncludesFriendlyVersionsBooksAndCompareUrls(): void
     {
-        $controller = new SiteController($this->urlGenerator, $this->viewRenderer);
+        $controller = new SiteController($this->urlGenerator, $this->viewRenderer, $this->repo);
         $request = new ServerRequest(uri: new Uri('https://scriptorium.sbs/sitemap.xml'));
         $response = $controller->sitemap($request);
         $body = (string) $response->getBody();
 
         self::assertSame(200, $response->getStatusCode());
         self::assertStringContainsString('application/xml', $response->getHeaderLine('Content-Type'));
-        self::assertStringContainsString('<loc>https://scriptorium.sbs/bible</loc>', $body);
-        self::assertStringContainsString('<loc>https://scriptorium.sbs/bible/compare</loc>', $body);
+        self::assertStringContainsString('<loc>https://scriptorium.sbs/biblia/acrf/gn/1</loc>', $body);
+        self::assertStringContainsString('<loc>https://scriptorium.sbs/biblia/kjv/gn/1</loc>', $body);
+        self::assertStringContainsString('<loc>https://scriptorium.sbs/biblia/acrf/job/1</loc>', $body);
+        self::assertStringContainsString('<loc>https://scriptorium.sbs/comparar/gn/1</loc>', $body);
         self::assertStringContainsString('<loc>https://scriptorium.sbs/about</loc>', $body);
     }
 
-    public function testBibleIndexClampsChapterAndRendersMeta(): void
+    public function testLegacyBibleIndexRedirects301ToFriendlyUrlWithClampedChapter(): void
     {
         $controller = new BibleController($this->repo, $this->viewRenderer, $this->urlGenerator);
-        $request = new ServerRequest(queryParams: ['v' => '1', 'b' => '1', 'c' => '999']);
+        $request = new ServerRequest(queryParams: ['v' => '1', 'b' => '1', 'c' => '999', 'verse' => '1']);
         $response = $controller->index($request, $this->currentRoute);
+
+        self::assertSame(301, $response->getStatusCode());
+        self::assertSame('/biblia/acrf/gn/2?verse=1', $response->getHeaderLine('Location'));
+    }
+
+    public function testFriendlyBibleReadRendersCanonicalPassageAndFriendlyLinks(): void
+    {
+        $controller = new BibleController($this->repo, $this->viewRenderer, $this->urlGenerator);
+        $route = $this->matchedRoute('bible.read', ['version' => 'acrf', 'book' => 'gn', 'chapter' => '2']);
+        $response = $controller->read(new ServerRequest(), $route);
         $body = (string) $response->getBody();
 
         self::assertSame(200, $response->getStatusCode());
         self::assertSame('public, max-age=3600', $response->getHeaderLine('Cache-Control'));
-        // Book 1 has 2 chapters in version 1, so c=999 clamps to chapter 2.
         self::assertStringContainsString('Segundo capítulo', $body);
-        self::assertStringContainsString('rel="canonical"', $body);
+        self::assertStringContainsString('href="https://scriptorium.sbs/biblia/acrf/gn/2"', $body);
         self::assertStringContainsString('Gênesis capítulo 2', $body);
         self::assertStringContainsString('btn-copy-verse-link', $body);
+        self::assertStringContainsString('data-verse-url="/biblia/acrf/gn/2?verse=1"', $body);
         self::assertStringContainsString('data-nav-prev="true"', $body);
+        self::assertStringContainsString('href="/biblia/acrf/gn/1"', $body);
         self::assertStringNotContainsString('onchange=', $body);
         self::assertStringNotContainsString('onclick=', $body);
+    }
+
+    public function testFriendlyBibleReadRedirectsNonCanonicalCaseAliasAndOutOfRangeChapter(): void
+    {
+        $controller = new BibleController($this->repo, $this->viewRenderer, $this->urlGenerator);
+
+        // Uppercase version + English book abbreviation + chapter overflow -> 301 to canonical URL.
+        $route = $this->matchedRoute('bible.read', ['version' => 'ACRF', 'book' => 'Gen', 'chapter' => '99']);
+        $response = $controller->read(new ServerRequest(), $route);
+        self::assertSame(301, $response->getStatusCode());
+        self::assertSame('/biblia/acrf/gn/2', $response->getHeaderLine('Location'));
+
+        // Accented "jó" redirects cleanly to canonical "job".
+        $jobRoute = $this->matchedRoute('bible.read', ['version' => 'acrf', 'book' => 'jó', 'chapter' => '1']);
+        $jobResponse = $controller->read(new ServerRequest(), $jobRoute);
+        self::assertSame(301, $jobResponse->getStatusCode());
+        self::assertSame('/biblia/acrf/job/1', $jobResponse->getHeaderLine('Location'));
+    }
+
+    public function testFriendlyBibleReadReturns404ForUnknownVersionOrBook(): void
+    {
+        $controller = new BibleController($this->repo, $this->viewRenderer, $this->urlGenerator);
+
+        $badVersion = $controller->read(
+            new ServerRequest(),
+            $this->matchedRoute('bible.read', ['version' => 'unknown', 'book' => 'gn', 'chapter' => '1']),
+        );
+        self::assertSame(404, $badVersion->getStatusCode());
+
+        $badBook = $controller->read(
+            new ServerRequest(),
+            $this->matchedRoute('bible.read', ['version' => 'acrf', 'book' => 'nonexistent', 'chapter' => '1']),
+        );
+        self::assertSame(404, $badBook->getStatusCode());
     }
 
     public function testBibleIndexReturns503WhenDatabaseHasNoData(): void
@@ -105,27 +153,42 @@ final class HttpControllersTest extends TestCase
         self::assertSame('no-store', $response->getHeaderLine('Cache-Control'));
     }
 
-    public function testBibleCompareRendersBothModes(): void
+    public function testLegacyCompareRedirects301ToFriendlyCompareUrl(): void
     {
         $controller = new BibleController($this->repo, $this->viewRenderer, $this->urlGenerator);
-
-        $columnsResponse = $controller->compare(
-            new ServerRequest(queryParams: ['b' => '1', 'c' => '1', 'cols' => '99', 'mode' => 'columns']),
+        $response = $controller->compare(
+            new ServerRequest(queryParams: ['b' => '1', 'c' => '1', 'cols' => '2', 'v1' => '1', 'v2' => '2', 'mode' => 'verses']),
             $this->currentRoute,
         );
+
+        self::assertSame(301, $response->getStatusCode());
+        self::assertSame('/comparar/gn/1?v=acrf%2Ckjv&mode=verses', $response->getHeaderLine('Location'));
+    }
+
+    public function testFriendlyCompareRendersBothModes(): void
+    {
+        $controller = new BibleController($this->repo, $this->viewRenderer, $this->urlGenerator);
+        $route = $this->matchedRoute('bible.compare.read', ['book' => 'gn', 'chapter' => '1']);
+
+        $columnsResponse = $controller->compareFriendly(
+            new ServerRequest(queryParams: ['v' => 'acrf,kjv', 'mode' => 'columns']),
+            $route,
+        );
+        $columnsBody = (string) $columnsResponse->getBody();
         self::assertSame(200, $columnsResponse->getStatusCode());
         self::assertSame('public, max-age=3600', $columnsResponse->getHeaderLine('Cache-Control'));
-        self::assertStringContainsString('No princípio Deus criou', (string) $columnsResponse->getBody());
+        self::assertStringContainsString('No princípio Deus criou', $columnsBody);
+        self::assertStringContainsString('rel="canonical"', $columnsBody);
 
-        $versesResponse = $controller->compare(
-            new ServerRequest(queryParams: ['b' => '1', 'c' => '1', 'cols' => '2', 'mode' => 'verses']),
-            $this->currentRoute,
+        $versesResponse = $controller->compareFriendly(
+            new ServerRequest(queryParams: ['v' => 'acrf,kjv', 'mode' => 'verses']),
+            $route,
         );
         self::assertSame(200, $versesResponse->getStatusCode());
         self::assertStringContainsString('In the beginning', (string) $versesResponse->getBody());
     }
 
-    public function testBibleSearchEnforcesMinLengthAndNoindexAndHighlights(): void
+    public function testBibleSearchEnforcesMinLengthAndNoindexAndLinksToFriendlyUrls(): void
     {
         $controller = new BibleController($this->repo, $this->viewRenderer, $this->urlGenerator);
 
@@ -146,7 +209,8 @@ final class HttpControllersTest extends TestCase
         self::assertSame(200, $matchResponse->getStatusCode());
         self::assertSame('public, max-age=300', $matchResponse->getHeaderLine('Cache-Control'));
         self::assertStringContainsString('<mark', $matchBody);
-        self::assertStringContainsString('princípio', $matchBody);
+        self::assertStringContainsString('href="/biblia/acrf/gn/1?verse=1"', $matchBody);
+        self::assertStringContainsString('href="/comparar/gn/1?verse=1"', $matchBody);
     }
 
     public function testApiChaptersReturnsJsonAnd404ForUnknownBook(): void
@@ -186,6 +250,16 @@ final class HttpControllersTest extends TestCase
         self::assertStringContainsString('404', (string) $response->getBody());
     }
 
+    /**
+     * @param array<string, string> $arguments
+     */
+    private function matchedRoute(string $name, array $arguments): CurrentRoute
+    {
+        $currentRoute = new CurrentRoute();
+        $currentRoute->setRouteWithArguments(Route::get('/')->name($name), $arguments);
+        return $currentRoute;
+    }
+
     private function createSeededRepository(bool $seedData): BibleRepository
     {
         $connection = ConnectionFactory::create([
@@ -207,9 +281,9 @@ final class HttpControllersTest extends TestCase
 
         if ($seedData) {
             $pdo->exec("INSERT INTO testaments VALUES (1,'Old','Antigo'),(2,'New','Novo')");
-            $pdo->exec("INSERT INTO books VALUES (1,1,1,'Genesis','Gen','Gênesis','gn',2)");
+            $pdo->exec("INSERT INTO books VALUES (1,1,1,'Genesis','Gen','Gênesis','gn',2),(18,1,18,'Job','Job','Jó','jó',1)");
             $pdo->exec("INSERT INTO versions VALUES (1,'ACRF','Almeida Fiel','pt'),(2,'KJV','King James','en')");
-            $pdo->exec("INSERT INTO verses VALUES (1,1,1,1,1,'No princípio Deus criou'),(2,1,1,2,1,'Segundo capítulo'),(3,2,1,1,1,'In the beginning')");
+            $pdo->exec("INSERT INTO verses VALUES (1,1,1,1,1,'No princípio Deus criou'),(2,1,1,2,1,'Segundo capítulo'),(3,2,1,1,1,'In the beginning'),(4,1,18,1,1,'Havia um homem na terra de Uz')");
         }
 
         return new BibleRepository($connection);

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\I18n\BookTranslations;
+
 final class Book
 {
     public function __construct(
@@ -47,18 +49,39 @@ final class Book
 
     public function getDisplayName(string $lang = 'pt'): string
     {
-        if ($lang === 'en') {
+        $base = self::baseLanguage($lang);
+        if ($base === 'pt') {
+            return $this->namePt ?: $this->name;
+        }
+        if ($base === 'en') {
             return $this->name ?: $this->namePt;
         }
-        return $this->namePt ?: $this->name;
+
+        return BookTranslations::getName($this->id, $base) ?? ($this->namePt ?: $this->name);
     }
 
     public function getDisplayAbbreviation(string $lang = 'pt'): string
     {
-        if ($lang === 'en') {
+        $base = self::baseLanguage($lang);
+        if ($base === 'pt') {
+            return $this->abbreviationPt ?: $this->abbreviation;
+        }
+        if ($base === 'en') {
             return $this->abbreviation ?: $this->abbreviationPt;
         }
-        return $this->abbreviationPt ?: $this->abbreviation;
+
+        return BookTranslations::getAbbreviation($this->id, $base) ?? ($this->abbreviationPt ?: $this->abbreviation);
+    }
+
+    private static function baseLanguage(string $lang): string
+    {
+        $normalized = strtolower(trim(str_replace('_', '-', $lang)));
+        if ($normalized === '') {
+            return 'pt';
+        }
+        $dashPos = strpos($normalized, '-');
+
+        return $dashPos === false ? $normalized : substr($normalized, 0, $dashPos);
     }
 
     /**

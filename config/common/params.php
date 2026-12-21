@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Environment;
 use App\Web\AssetHelper;
+use App\Web\LayoutHelper;
 use Yiisoft\Aliases\Aliases;
 use Yiisoft\Definitions\Reference;
 use Yiisoft\Router\CurrentRoute;
@@ -36,6 +37,7 @@ return [
         'parameters' => [
             'aliases' => Reference::to(Aliases::class),
             'asset' => Reference::to(AssetHelper::class),
+            'layout' => Reference::to(LayoutHelper::class),
             'urlGenerator' => Reference::to(UrlGeneratorInterface::class),
             'currentRoute' => Reference::to(CurrentRoute::class),
         ],

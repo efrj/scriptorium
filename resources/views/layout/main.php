@@ -4,48 +4,33 @@ declare(strict_types=1);
 
 /** @var Yiisoft\View\WebView $this */
 /** @var App\Web\AssetHelper $asset */
-/** @var Yiisoft\Router\UrlGeneratorInterface $urlGenerator */
-/** @var Yiisoft\Router\CurrentRoute $currentRoute */
+/** @var App\Web\LayoutHelper $layout */
 /** @var string $content */
-
-$routeName = $currentRoute->getName();
-$navActive = static fn(string ...$names): string => in_array($routeName, $names, true) ? 'active' : '';
-$url = static fn(string $name, array $query = []): string => htmlspecialchars($urlGenerator->generate($name, [], $query));
-
-$pageTitle = $this->getTitle() !== '' ? $this->getTitle() . ' - Scriptorium' : 'Scriptorium';
-$metaDescription = (string) $this->getParameter(
-    'metaDescription',
-    'Scriptorium: leitura e estudos bíblicos com 75 traduções, comparação de até 3 versões lado a lado e busca textual.',
-);
-$metaRobots = (string) $this->getParameter('metaRobots', '');
-$canonicalPath = (string) $this->getParameter('canonicalPath', '');
-$baseUrl = rtrim((string) App\Environment::get('APP_URL', 'https://scriptorium.sbs'), '/');
-$canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" data-bs-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="<?= htmlspecialchars($metaDescription) ?>">
-    <?php if ($metaRobots !== ''): ?>
-        <meta name="robots" content="<?= htmlspecialchars($metaRobots) ?>">
+    <meta name="description" content="<?= htmlspecialchars($layout->metaDescription($this)) ?>">
+    <?php if ($layout->metaRobots($this) !== ''): ?>
+        <meta name="robots" content="<?= htmlspecialchars($layout->metaRobots($this)) ?>">
     <?php endif; ?>
-    <title><?= htmlspecialchars($pageTitle) ?></title>
-    <?php if ($canonicalUrl !== ''): ?>
-        <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>">
+    <title><?= htmlspecialchars($layout->pageTitle($this)) ?></title>
+    <?php if ($layout->canonicalUrl($this) !== ''): ?>
+        <link rel="canonical" href="<?= htmlspecialchars($layout->canonicalUrl($this)) ?>">
     <?php endif; ?>
     <meta property="og:site_name" content="Scriptorium">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="<?= htmlspecialchars($pageTitle) ?>">
-    <meta property="og:description" content="<?= htmlspecialchars($metaDescription) ?>">
-    <?php if ($canonicalUrl !== ''): ?>
-        <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>">
+    <meta property="og:title" content="<?= htmlspecialchars($layout->pageTitle($this)) ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($layout->metaDescription($this)) ?>">
+    <?php if ($layout->canonicalUrl($this) !== ''): ?>
+        <meta property="og:url" content="<?= htmlspecialchars($layout->canonicalUrl($this)) ?>">
     <?php endif; ?>
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="<?= htmlspecialchars($pageTitle) ?>">
-    <meta name="twitter:description" content="<?= htmlspecialchars($metaDescription) ?>">
+    <meta name="twitter:title" content="<?= htmlspecialchars($layout->pageTitle($this)) ?>">
+    <meta name="twitter:description" content="<?= htmlspecialchars($layout->metaDescription($this)) ?>">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <script>
         // Apply the saved theme/font size before first paint (avoids a flash of the light theme).
@@ -72,7 +57,7 @@ $canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
     <!-- Main Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-bible sticky-top">
         <div class="container-fluid px-lg-4">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="<?= $url('bible.index') ?>">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="<?= htmlspecialchars($layout->url('bible.index')) ?>">
                 <i class="bi bi-book-half fs-4"></i>
                 <span>Scriptorium</span>
             </a>
@@ -84,22 +69,22 @@ $canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
             <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link <?= $navActive('bible.index', 'bible.read', 'bible.read.book', 'bible.read.version', 'home') ?>" href="<?= $url('bible.index') ?>">
+                        <a class="nav-link <?= $layout->navActive('bible.index', 'bible.read', 'bible.read.book', 'bible.read.version', 'home') ?>" href="<?= htmlspecialchars($layout->url('bible.index')) ?>">
                             <i class="bi bi-book me-1"></i> Leitor
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= $navActive('bible.compare', 'bible.compare.read', 'bible.compare.book') ?>" href="<?= $url('bible.compare') ?>">
+                        <a class="nav-link <?= $layout->navActive('bible.compare', 'bible.compare.read', 'bible.compare.book') ?>" href="<?= htmlspecialchars($layout->url('bible.compare')) ?>">
                             <i class="bi bi-columns-gap me-1"></i> Comparador (até 3 versões)
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= $navActive('bible.search') ?>" href="<?= $url('bible.search') ?>">
+                        <a class="nav-link <?= $layout->navActive('bible.search') ?>" href="<?= htmlspecialchars($layout->url('bible.search')) ?>">
                             <i class="bi bi-search me-1"></i> Buscar
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= $navActive('site.about') ?>" href="<?= $url('site.about') ?>">
+                        <a class="nav-link <?= $layout->navActive('site.about') ?>" href="<?= htmlspecialchars($layout->url('site.about')) ?>">
                             <i class="bi bi-info-circle me-1"></i> Sobre
                         </a>
                     </li>
@@ -141,7 +126,7 @@ $canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
             <div class="row g-4 pb-4">
                 <!-- Brand & Description -->
                 <div class="col-lg-5">
-                    <a class="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-2" href="<?= $url('bible.index') ?>">
+                    <a class="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-2" href="<?= htmlspecialchars($layout->url('bible.index')) ?>">
                         <i class="bi bi-book-half fs-4"></i>
                         <span>Scriptorium</span>
                     </a>
@@ -159,16 +144,16 @@ $canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
                     <h6 class="footer-heading text-uppercase small fw-bold mb-3">Navegação</h6>
                     <ul class="list-unstyled small mb-0 footer-links">
                         <li class="mb-2">
-                            <a href="<?= $url('bible.index') ?>"><i class="bi bi-book me-2"></i>Leitor Bíblico</a>
+                            <a href="<?= htmlspecialchars($layout->url('bible.index')) ?>"><i class="bi bi-book me-2"></i>Leitor Bíblico</a>
                         </li>
                         <li class="mb-2">
-                            <a href="<?= $url('bible.compare') ?>"><i class="bi bi-columns-gap me-2"></i>Comparador de Versões</a>
+                            <a href="<?= htmlspecialchars($layout->url('bible.compare')) ?>"><i class="bi bi-columns-gap me-2"></i>Comparador de Versões</a>
                         </li>
                         <li class="mb-2">
-                            <a href="<?= $url('bible.search') ?>"><i class="bi bi-search me-2"></i>Buscar nas Escrituras</a>
+                            <a href="<?= htmlspecialchars($layout->url('bible.search')) ?>"><i class="bi bi-search me-2"></i>Buscar nas Escrituras</a>
                         </li>
                         <li>
-                            <a href="<?= $url('site.about') ?>"><i class="bi bi-info-circle me-2"></i>Sobre o Projeto</a>
+                            <a href="<?= htmlspecialchars($layout->url('site.about')) ?>"><i class="bi bi-info-circle me-2"></i>Sobre o Projeto</a>
                         </li>
                     </ul>
                 </div>
@@ -197,7 +182,7 @@ $canonicalUrl = $canonicalPath !== '' ? $baseUrl . $canonicalPath : '';
                     &copy; <?= date('Y') ?> <strong>Scriptorium</strong> &bull; Código aberto sob licença MIT
                 </div>
                 <div class="d-flex align-items-center gap-3">
-                    <a href="<?= $url('site.about') ?>" class="footer-bottom-link text-decoration-none">Sobre</a>
+                    <a href="<?= htmlspecialchars($layout->url('site.about')) ?>" class="footer-bottom-link text-decoration-none">Sobre</a>
                     <a href="mailto:contato@scriptorium.sbs" class="footer-bottom-link text-decoration-none" title="E-mail de contato">
                         <i class="bi bi-envelope me-1"></i>Contato
                     </a>

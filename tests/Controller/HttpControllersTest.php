@@ -10,6 +10,7 @@ use App\Controller\SiteController;
 use App\Db\ConnectionFactory;
 use App\Repository\BibleRepository;
 use App\Web\AssetHelper;
+use App\Web\LayoutHelper;
 use App\Web\NotFound\NotFoundHandler;
 use HttpSoft\Message\ResponseFactory;
 use HttpSoft\Message\ServerRequest;
@@ -324,6 +325,7 @@ final class HttpControllersTest extends TestCase
             ->setParameters([
                 'aliases' => $aliases,
                 'asset' => new AssetHelper($aliases),
+                'layout' => new LayoutHelper($urlGenerator, $currentRoute),
                 'urlGenerator' => $urlGenerator,
                 'currentRoute' => $currentRoute,
             ]);

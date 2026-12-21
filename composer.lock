@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b4e7012d1600c6c36691fec731546ef3",
+    "content-hash": "ff19a2eb638ff259ab5d5c0c2423594a",
     "packages": [
         {
             "name": "alexkart/curl-builder",
@@ -2591,23 +2591,23 @@
         },
         {
             "name": "yiisoft/db-pgsql",
-            "version": "2.0.1",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/db-pgsql.git",
-                "reference": "4dae087d210f2833085c49e9bc7d8a2ef6e7dc60"
+                "reference": "c94aeb1bacb4c6345156da10a2bfa365c4b02b8a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/db-pgsql/zipball/4dae087d210f2833085c49e9bc7d8a2ef6e7dc60",
-                "reference": "4dae087d210f2833085c49e9bc7d8a2ef6e7dc60",
+                "url": "https://api.github.com/repos/yiisoft/db-pgsql/zipball/c94aeb1bacb4c6345156da10a2bfa365c4b02b8a",
+                "reference": "c94aeb1bacb4c6345156da10a2bfa365c4b02b8a",
                 "shasum": ""
             },
             "require": {
                 "ext-pdo": "*",
                 "ext-pdo_pgsql": "*",
                 "php": "8.1 - 8.5",
-                "yiisoft/db": "^2.0"
+                "yiisoft/db": "^2.0.1"
             },
             "provide": {
                 "yiisoft/db-implementation": "1.0.0"
@@ -2615,12 +2615,12 @@
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.8.3",
                 "friendsofphp/php-cs-fixer": "^3.89.1",
-                "maglnet/composer-require-checker": "^4.7.1",
                 "phpunit/phpunit": "^10.5.45",
+                "psr/log": "^3.0",
                 "rector/rector": "^2.0.10",
+                "shipmonk/composer-dependency-analyser": "^1.8",
                 "spatie/phpunit-watcher": "^1.24",
                 "vlucas/phpdotenv": "^5.6.1",
-                "yiisoft/aliases": "^2.0",
                 "yiisoft/psr-dummy-provider": "^1.0",
                 "yiisoft/test-support": "^3.0",
                 "yiisoft/var-dumper": "^1.7"
@@ -2670,8 +2670,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-02-07T06:51:27+00:00",
-            "published-time": "2026-02-07T06:52:07+00:00"
+            "time": "2026-12-21T12:27:41+00:00",
+            "published-time": "2026-12-21T12:29:03+00:00"
         },
         {
             "name": "yiisoft/db-sqlite",

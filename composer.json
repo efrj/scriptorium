@@ -43,7 +43,7 @@
         "yiisoft/db": "^2.0",
         "yiisoft/db-migration": "^2.0",
         "yiisoft/db-mysql": "^2.0",
-        "yiisoft/db-pgsql": "^2.0",
+        "yiisoft/db-pgsql": "^2.1",
         "yiisoft/db-sqlite": "^2.0",
         "yiisoft/definitions": "^3.4.1",
         "yiisoft/di": "^1.4.1",
